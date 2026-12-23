@@ -73,17 +73,51 @@ Pola yang dipakai pengguna (lihat `viteTS/frontend/player.html` dan `viteTS/fron
 
 ---
 
-## 3. Usulan Fitur Versi Baru (menunggu keputusan)
+## 3. Usulan Fitur Versi Baru (revisi 2, menunggu keputusan)
 
-| Halaman | Isi |
+> Revisi 2: dicocokkan dengan chat diskusi awal (folder `projeck uRG`, 20-21 Desember 2026).
+> Revisi 1 sempat menunda Stok Opname, Data Lama, dan Cetak Harga. Itu **salah**, karena ketiganya diminta pengguna sendiri.
+
+### Kebutuhan dari diskusi awal (kata-kata pengguna)
+| Kebutuhan | Dijawab oleh |
 |---|---|
-| **Beranda** | 3 tombol besar (Tutup Hari, Laporan, Barang) + angka penjualan kemarin |
-| **Tutup Hari** | Satu halaman berurutan: (1) uang dibawa pagi, (2) uang keluar hari ini dengan tombol jenis (Kulakan, Makan/Rokok, Biaya Toko, Bayar Utang, Retur), (3) setoran malam + receh ditinggal + QRIS, (4) hasil penjualan dalam huruf sangat besar |
-| **Laporan** | Pilih minggu/bulan: penjualan, uang keluar per jenis, perkiraan untung (diberi label "perkiraan") |
-| **Barang** | Tabel CRUD persis pola template: nama, harga modal, harga jual |
-| **Supplier & Utang** | Tabel supplier, sisa utang, tombol bayar |
+| "masuk berapa, keluar berapa" | Tutup Hari + Laporan |
+| "uang yang jadi barang berapa" | Laporan (total kulakan, pasti) |
+| "barang di toko total berapa" | Laporan (perkiraan nilai barang) + **Stok Opname** untuk koreksi |
+| "utang ke toko lain dan pembayaran utangnya" | Supplier & Utang |
+| Uang yang sudah dihitung ibu terpakai lagi malamnya (rokok) | Tutup Hari: uang keluar bisa "dari laci" atau "dari uang di rumah" |
+| Untung (7000 - 5000 = 2000) | Laporan: perkiraan untung, butuh harga modal & jual di Barang |
+| Opsional: bantu ayah melayani pembeli | **Cetak Daftar Harga** (dari data Barang) |
+| Catatan buku ibu berbulan-bulan | **Data Lama**, juga bahan data untuk skripsi (prediksi/deteksi hari janggal) |
+| Ayah tidak pakai komputer | Ayah tidak punya halaman. Ibu yang mengisi |
 
-Ditunda: kasbon, stok opname, data lama, impor QRIS, cetak harga, ekspor Excel, grafik, AI.
+### Halaman
+| Halaman | Isi | Status |
+|---|---|---|
+| **Beranda** | Tombol besar ke semua menu + penjualan kemarin + pengingat utang jatuh tempo | Wajib |
+| **Tutup Hari** | Satu halaman berurutan: (1) uang dibawa pagi, (2) uang keluar dengan tombol jenis (Kulakan, Makan/Rokok, Biaya Toko, Bayar Utang, Retur) + "dari laci / dari uang di rumah", (3) setoran malam + receh ditinggal + QRIS, (4) hasil penjualan huruf sangat besar. **Menggantikan halaman Catat Kejadian yang dobel** | Wajib |
+| **Laporan** | Penjualan, uang keluar per jenis, uang jadi barang, utang, saldo, perkiraan untung & nilai barang (label "perkiraan") | Wajib |
+| **Barang** | Tabel CRUD pola template: nama, kategori, modal, jual | Wajib |
+| **Supplier & Utang** | Supplier, sisa utang, jatuh tempo, bayar | Wajib |
+| **Stok Opname** | 1 form: tanggal + nilai hasil hitung, tampil selisih | Wajib (kecil) |
+| **Data Lama** | Isi banyak tanggal + setoran sekaligus | Wajib (kecil) |
+| **Cetak Harga** | Daftar harga huruf besar siap cetak | Opsional (murah, datanya dari Barang) |
+
+Dihapus / ditunda: Kasbon (tidak pernah disebut pengguna, ditambahkan Claude sendiri waktu itu, **tanya dulu**),
+impor QRIS CSV (QRIS jarang, cukup isian angka di Tutup Hari), Pengaturan, mode gelap, tombol A+, sidebar, ekspor Excel, grafik.
+
+### Yang TIDAK boleh disederhanakan
+- **Rumus penjualan** di `02_SOLUSI_TOKO.md` bagian 4 dan **metode laba kotor** di `03_...txt`. Tes wajib: contoh 1,5 juta.
+- **Struktur data kejadian di database** (jenis, dari kantong, ke kantong, `sumber`, `status`) dan tabel `log_cerita_ai`.
+  Tahap 2 skripsi (AI memecah cerita ayah menjadi kejadian) mengisi tabel ini. Yang disederhanakan hanya **tampilan**, bukan datanya.
+  Istilah "kantong" boleh tetap dipakai di kode, tapi jangan diperlihatkan ke Ibu.
+
+### Konflik yang harus diputuskan: pola MVC
+- Di diskusi awal pengguna memilih **pilihan A: MVC klasik, View dibuat server (EJS)**, supaya mudah dijelaskan ke dosen.
+- Antigravity tidak mengikuti itu (ia memakai Vite + API).
+- Template `viteTS/` juga **Vite + API**, sama dengan pilihan B di diskusi awal.
+- Pengguna harus memilih: tetap A (EJS), atau pindah ke gaya `viteTS/`. Kalau pindah, di skripsi ditulis
+  "backend MVC (Model, Controller, Routes), View berupa halaman HTML + TypeScript yang terpisah".
 
 ---
 

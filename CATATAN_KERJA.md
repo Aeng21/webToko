@@ -20,6 +20,17 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Revisi rencana: dicocokkan dengan diskusi awal
+**Dikerjakan:**
+- Membaca riwayat chat diskusi awal di folder `projeck uRG` (20-21 Desember 2026).
+- Merevisi bagian 3 `RENCANA_BUAT_ULANG.md`: Stok Opname, Data Lama, dan Cetak Harga dikembalikan. Ditambah daftar "yang tidak boleh disederhanakan" dan konflik pilihan MVC (EJS vs gaya viteTS).
+
+**File diubah:**
+- `RENCANA_BUAT_ULANG.md`, `CATATAN_KERJA.md`
+
+**Belum selesai / Untuk AI berikutnya:**
+- Pengguna belum memutuskan: (1) Kasbon dipakai atau tidak, (2) MVC EJS atau gaya viteTS, (3) login, (4) siapa yang mengerjakan.
+
 ### 2026-12-23 — [Claude] — Analisis versi sekarang + rencana buat ulang
 **Dikerjakan:**
 - Menganalisis web buatan Antigravity (fitur, ukuran kode, ukuran huruf, warna) dan template `viteTS/`.

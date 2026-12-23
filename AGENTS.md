@@ -43,6 +43,10 @@ Dokumen acuan (baca jika menyentuh logika bisnis):
 - `03_PEGANGAN_METODE_LABA_KOTOR.txt` — cara hitung perkiraan laba
 - `README.md` — cara install & menjalankan (**ini yang sesuai kondisi kode sekarang**)
 - `MANUAL_BOOK_APLIKASI_TOKO.txt` — panduan untuk pengguna toko
+- `RENCANA_BUAT_ULANG.md` — rencana versi sederhana (sedang dibahas)
+
+Diskusi awal soal masalah & solusi berlangsung dengan Claude di folder `C:\Users\Aeng\Downloads\projeck uRG`
+(20-21 Desember 2026). Ringkasan kebutuhan dari diskusi itu ada di `RENCANA_BUAT_ULANG.md` bagian 3.
 
 > Catatan: `05_PROMPT_ANTIGRAVITY.md` adalah prompt awal (menyebut EJS/ORM). Kode yang sebenarnya
 > dibangun memakai Vite + API Express + SQL murni. Ikuti kondisi kode & `README.md`, bukan prompt lama itu.
