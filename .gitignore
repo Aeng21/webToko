@@ -1,0 +1,11 @@
+node_modules/
+dist/
+backend/.env
+backend/uploads/nota/*
+!backend/uploads/nota/.gitkeep
+*.log
+.env
+**/.env
+!**/.env.example
+.vscode/
+backup_*.sql

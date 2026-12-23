@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasbon Pembeli — Catatan Uang Toko</title>
+  <script>if(localStorage.getItem('toko_plastik_theme')==='dark'||(!localStorage.getItem('toko_plastik_theme')&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="appHeader"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-xl font-extrabold text-slate-900">Kasbon Pembeli</h1>
+          <span class="badge-pasti">✓ PASTI</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">Pembeli yang membawa barang tapi belum bayar. Fitur ini bisa disembunyikan di menu Pengaturan.</p>
+      </div>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-right">
+        <p class="text-xs font-semibold text-amber-800">Total Kasbon Belum Lunas</p>
+        <p id="totalKasbon" class="text-2xl font-extrabold text-amber-900">Rp0</p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="formPembeliTitle" class="font-bold text-base text-slate-900">+ Tambah Pembeli Kasbon</h2>
+        <button type="button" id="btnBatalPembeli" class="hidden text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-600">Batal Ubah</button>
+      </div>
+      <form id="formPembeli" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <input type="hidden" id="pembeliId" value="" />
+        <div class="lg:col-span-2">
+          <label for="pemNama" class="block text-xs font-bold text-slate-700 mb-1">Nama Pembeli</label>
+          <input type="text" id="pemNama" required placeholder="Contoh: Bu Sri (Warung Bakso)" class="w-full h-11 px-3 rounded-xl border border-slate-300 text-sm font-medium" />
+        </div>
+        <div>
+          <label for="pemKontak" class="block text-xs font-bold text-slate-700 mb-1">No HP (opsional)</label>
+          <input type="text" id="pemKontak" placeholder="0812..." class="w-full h-11 px-3 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label for="pemKasbonAwal" class="block text-xs font-bold text-slate-700 mb-1">Kasbon Awal</label>
+          <input type="text" id="pemKasbonAwal" data-rupiah placeholder="0" class="w-full h-11 px-3 rounded-xl border border-slate-300 text-sm font-bold" />
+        </div>
+        <button type="submit" class="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+          Simpan Pembeli
+        </button>
+      </form>
+    </section>
+
+    <section id="listPembeli" class="space-y-3"></section>
+
+    <!-- Modal Catat Kasbon / Pelunasan -->
+    <div id="modalKasbon" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h3 id="modalKasbonTitle" class="font-bold text-base text-slate-900">Catat Kasbon</h3>
+          <button type="button" id="btnTutupModalKasbon" class="text-2xl text-slate-400 hover:text-slate-700">&times;</button>
+        </div>
+        <form id="formTxKasbon" class="space-y-3">
+          <input type="hidden" id="txPembeliId" />
+          <input type="hidden" id="txKasbonJenis" />
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+            <input type="date" id="txKasbonTanggal" required class="w-full h-11 px-3 rounded-xl border border-slate-300 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah (Rp)</label>
+            <input type="text" id="txKasbonJumlah" data-rupiah required placeholder="30.000" class="w-full h-11 px-3 rounded-xl border border-slate-300 text-base font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Catatan (opsional)</label>
+            <input type="text" id="txKasbonCatatan" placeholder="Contoh: Ambil kresek 3 pak" class="w-full h-11 px-3 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+            Simpan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Riwayat Pembeli -->
+    <div id="modalRiwayatPembeli" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h3 id="modalRiwayatPembeliTitle" class="font-bold text-base text-slate-900">Riwayat Kasbon</h3>
+          <button type="button" id="btnTutupRiwayatPembeli" class="text-2xl text-slate-400 hover:text-slate-700">&times;</button>
+        </div>
+        <div id="modalRiwayatPembeliBody" class="p-5 overflow-y-auto space-y-2.5 text-sm"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/pages/kasbon.ts"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutup Hari — Catatan Uang Toko</title>
+  <script>if(localStorage.getItem('toko_plastik_theme')==='dark'||(!localStorage.getItem('toko_plastik_theme')&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="appHeader"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+    <!-- Pemilih Tanggal & Status -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-extrabold text-slate-900">Tutup Hari</h1>
+          <p class="text-sm text-slate-500">Isi uang pagi, setoran malam, dan kejadian hari ini. Sistem otomatis menghitung penjualan.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnPrevDay" class="h-11 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700">◀</button>
+          <input type="date" id="inputTanggal" class="h-11 px-3 rounded-xl border border-slate-300 font-semibold text-slate-800" />
+          <button type="button" id="btnNextDay" class="h-11 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700">▶</button>
+        </div>
+      </div>
+      <div id="bannerStatus" class="mt-3"></div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Kolom Kiri: Form Isi Laci & Tutup Hari -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <h2 class="font-bold text-base text-slate-900 border-b border-slate-100 pb-2">1. Isi Uang Laci Hari Ini</h2>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-500">Receh ditinggal kemarin</p>
+            <p class="text-[11px] text-slate-400">Otomatis dari hari sebelumnya</p>
+          </div>
+          <p id="textRecehKemarin" class="font-extrabold text-slate-800 text-base">Rp0</p>
+        </div>
+
+        <form id="formTutupHari" class="space-y-4">
+          <div>
+            <label for="uangDibawaPagi" class="block text-sm font-semibold text-slate-700 mb-1">
+              Uang dibawa pagi (dari Kas Ibu ke Laci)
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">Rp</span>
+              <input
+                type="text"
+                id="uangDibawaPagi"
+                data-rupiah
+                placeholder="200.000"
+                class="w-full pl-12 pr-4 rounded-xl border border-slate-300 text-xl font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="setoranMalam" class="block text-sm font-semibold text-slate-700 mb-1">
+              Setoran malam (diserahkan ke Ibu)
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">Rp</span>
+              <input
+                type="text"
+                id="setoranMalam"
+                data-rupiah
+                placeholder="1.380.000"
+                class="w-full pl-12 pr-4 rounded-xl border border-slate-300 text-xl font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="recehDitinggal" class="block text-sm font-semibold text-slate-700 mb-1">
+              Receh ditinggal di laci malam ini
+            </label>
+            <p class="text-xs text-slate-500 mb-1.5">Default sama dengan kemarin. Ubah hanya jika receh dihitung ulang.</p>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">Rp</span>
+              <input
+                type="text"
+                id="recehDitinggal"
+                data-rupiah
+                placeholder="50.000"
+                class="w-full pl-12 pr-4 rounded-xl border border-slate-300 text-xl font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="catatanTutupHari" class="block text-sm font-semibold text-slate-700 mb-1">
+              Catatan hari ini (opsional)
+            </label>
+            <input
+              type="text"
+              id="catatanTutupHari"
+              placeholder="Contoh: Pasar ramai, hujan sore"
+              class="w-full h-11 px-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <button
+              type="submit"
+              id="btnTutupHari"
+              class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-sm transition"
+            >
+              ✓ Simpan & Tutup Hari
+            </button>
+            <button
+              type="button"
+              id="btnSimpanTerbuka"
+              class="w-full py-3 px-5 rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm transition"
+            >
+              Simpan Sementara (Belum Ditutup)
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Kolom Kanan: Rincian Perhitungan Penjualan -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="font-bold text-base text-slate-900">2. Hasil Hitungan Penjualan Hari Ini</h2>
+          <span class="badge-pasti">✓ ANGKA PASTI</span>
+        </div>
+
+        <div id="boxPeringatan" class="hidden rounded-xl bg-rose-50 border-2 border-rose-300 p-4 text-rose-800">
+          <p class="font-bold text-base">⚠️ Peringatan!</p>
+          <p id="textPeringatan" class="text-sm mt-0.5"></p>
+        </div>
+
+        <!-- Ringkasan Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+            <p class="text-xs font-semibold text-emerald-700">Penjualan Tunai (Laci)</p>
+            <p id="resPenjualanTunai" class="text-2xl font-extrabold text-emerald-900 mt-1">Rp0</p>
+          </div>
+          <div class="rounded-xl bg-teal-50 border border-teal-200 p-4">
+            <p class="text-xs font-semibold text-teal-700">Total Penjualan (Tunai + QRIS + Kasbon)</p>
+            <p id="resPenjualanTotal" class="text-2xl font-extrabold text-teal-900 mt-1">Rp0</p>
+          </div>
+        </div>
+
+        <!-- Penjelasan langkah demi langkah dengan bahasa ibu -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Dari mana angka penjualan ini berasal?</h3>
+          <div id="listRincianLangkah" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bagian 3: Daftar & Form Cepat Kejadian Hari Ini -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="font-bold text-base text-slate-900">3. Kejadian Uang Keluar / Masuk Hari Ini</h2>
+          <p class="text-xs text-slate-500">Catat semua kulakan, makan/rokok, biaya toko, retur, QRIS, atau kasbon di sini.</p>
+        </div>
+        <button
+          type="button"
+          id="btnToggleFormKejadian"
+          class="h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm shrink-0"
+        >
+          + Tambah Kejadian Hari Ini
+        </button>
+      </div>
+
+      <!-- Form Tambah/Edit Kejadian Cepat -->
+      <form id="formKejadianCepat" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3" enctype="multipart/form-data">
+        <div class="flex items-center justify-between">
+          <h3 id="judulFormKejadian" class="font-bold text-sm text-slate-800">Tambah Kejadian Baru</h3>
+          <button type="button" id="btnBatalKejadian" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Batal</button>
+        </div>
+
+        <input type="hidden" id="editKejadianId" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="kjJenis" class="block text-xs font-bold text-slate-700 mb-1">Jenis Kejadian</label>
+            <select id="kjJenis" required class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm font-medium"></select>
+            <p id="kjDeskripsi" class="text-[11px] text-slate-500 mt-1"></p>
+          </div>
+
+          <div>
+            <label for="kjDariKantong" class="block text-xs font-bold text-slate-700 mb-1">Uang Diambil Dari</label>
+            <select id="kjDariKantong" required class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm font-medium"></select>
+          </div>
+
+          <div>
+            <label for="kjJumlah" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Uang (Rp)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">Rp</span>
+              <input type="text" id="kjJumlah" data-rupiah required placeholder="300.000" class="w-full pl-11 pr-3 rounded-xl border border-slate-300 bg-white text-lg font-extrabold" />
+            </div>
+          </div>
+
+          <div id="wrapSupplier" class="hidden">
+            <label for="kjSupplier" class="block text-xs font-bold text-slate-700 mb-1">Supplier</label>
+            <select id="kjSupplier" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm"></select>
+          </div>
+
+          <div id="wrapPembeli" class="hidden">
+            <label for="kjPembeli" class="block text-xs font-bold text-slate-700 mb-1">Pembeli (Kasbon)</label>
+            <select id="kjPembeli" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm"></select>
+          </div>
+
+          <div id="wrapJatuhTempo" class="hidden">
+            <label for="kjJatuhTempo" class="block text-xs font-bold text-slate-700 mb-1">Jatuh Tempo Bayar</label>
+            <input type="date" id="kjJatuhTempo" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm" />
+          </div>
+
+          <div>
+            <label for="kjKategori" class="block text-xs font-bold text-slate-700 mb-1">Kategori (opsional)</label>
+            <input type="text" id="kjKategori" list="listKategoriSaran" placeholder="Contoh: Makan, Retribusi, Kresek" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm" />
+            <datalist id="listKategoriSaran"></datalist>
+          </div>
+
+          <div>
+            <label for="kjCatatan" class="block text-xs font-bold text-slate-700 mb-1">Catatan (opsional)</label>
+            <input type="text" id="kjCatatan" placeholder="Keterangan singkat" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm" />
+          </div>
+
+          <div id="wrapFotoNota" class="sm:col-span-2 hidden">
+            <label for="kjFotoNota" class="block text-xs font-bold text-slate-700 mb-1">Foto Nota (opsional, maks 5MB)</label>
+            <input type="file" id="kjFotoNota" accept="image/*" class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="submit" class="h-11 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+            Simpan Kejadian
+          </button>
+        </div>
+      </form>
+
+      <!-- Daftar Kejadian Hari Ini -->
+      <div id="listKejadianHariIni" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/pages/tutupHari.ts"></script>
+</body>
+</html>

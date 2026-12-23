@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan — Catatan Uang Toko</title>
+  <script>if(localStorage.getItem('toko_plastik_theme')==='dark'||(!localStorage.getItem('toko_plastik_theme')&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="appHeader"></div>
+
+  <main class="max-w-3xl mx-auto px-4 py-5 space-y-5">
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
+      <div>
+        <h1 class="text-xl font-extrabold text-slate-900">Pengaturan Toko</h1>
+        <p class="text-sm text-slate-500">Atur identitas toko, saldo awal kantong, kasbon pembeli, dan perkiraan margin laba.</p>
+      </div>
+
+      <form id="formPengaturan" class="space-y-5">
+        <div>
+          <label for="namaToko" class="block text-sm font-semibold text-slate-700 mb-1">Nama Toko</label>
+          <input type="text" id="namaToko" required class="w-full h-11 px-3.5 rounded-xl border border-slate-300 text-base font-medium" />
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-bold text-sm text-slate-800">Aktifkan Fitur Kasbon Pembeli</p>
+            <p class="text-xs text-slate-500">Matikan jika toko tidak mencatat kasbon pembeli agar menu lebih ringkas.</p>
+          </div>
+          <input type="checkbox" id="fiturKasbonAktif" class="w-6 h-6 accent-emerald-600 rounded" />
+        </div>
+
+        <div class="border-t border-slate-100 pt-4 space-y-3">
+          <h2 class="font-bold text-sm text-slate-900">Perkiraan Laba (Metode Laba Kotor)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="periodeBobotBulan" class="block text-xs font-bold text-slate-700 mb-1">Periode Hitung Bobot Kulakan (Bulan)</label>
+              <input type="number" id="periodeBobotBulan" min="1" max="24" required class="w-full h-11 px-3.5 rounded-xl border border-slate-300 text-base font-semibold" />
+              <p class="text-[11px] text-slate-500 mt-1">Default: 3 bulan terakhir.</p>
+            </div>
+            <div>
+              <label for="marginManualPersen" class="block text-xs font-bold text-slate-700 mb-1">Margin Rata-rata Manual (% — opsional)</label>
+              <input type="number" id="marginManualPersen" step="0.1" min="0" max="99" placeholder="Kosongkan agar otomatis" class="w-full h-11 px-3.5 rounded-xl border border-slate-300 text-base font-semibold" />
+              <p class="text-[11px] text-slate-500 mt-1">Jika diisi (mis. 24), akan menimpa hitungan otomatis dari daftar barang.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4 space-y-3">
+          <h2 class="font-bold text-sm text-slate-900">Saldo Awal Kantong Uang (Saat Mulai Pakai Aplikasi)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label for="recehAwalLaci" class="block text-xs font-bold text-slate-700 mb-1">Receh Awal di Laci</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">Rp</span>
+                <input type="text" id="recehAwalLaci" data-rupiah class="w-full pl-11 pr-3 rounded-xl border border-slate-300 text-lg font-extrabold" />
+              </div>
+            </div>
+            <div>
+              <label for="saldoAwalKasIbu" class="block text-xs font-bold text-slate-700 mb-1">Saldo Awal Kas Ibu</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">Rp</span>
+                <input type="text" id="saldoAwalKasIbu" data-rupiah class="w-full pl-11 pr-3 rounded-xl border border-slate-300 text-lg font-extrabold" />
+              </div>
+            </div>
+            <div>
+              <label for="saldoAwalQris" class="block text-xs font-bold text-slate-700 mb-1">Saldo Awal QRIS</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-base">Rp</span>
+                <input type="text" id="saldoAwalQris" data-rupiah class="w-full pl-11 pr-3 rounded-xl border border-slate-300 text-lg font-extrabold" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full sm:w-auto h-12 px-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-sm">
+          Simpan Pengaturan
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/src/pages/pengaturan.ts"></script>
+</body>
+</html>

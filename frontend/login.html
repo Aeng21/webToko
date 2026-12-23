@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — Catatan Keuangan Toko Plastik</title>
+  <script>
+    if (localStorage.getItem('toko_plastik_theme') === 'dark' || (!localStorage.getItem('toko_plastik_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+  <!-- Dekorasi latar lembut warna hijau -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-emerald-400/15 blur-3xl"></div>
+    <div class="absolute -bottom-32 -right-24 w-96 h-96 rounded-full bg-teal-400/15 blur-3xl"></div>
+  </div>
+
+  <!-- Tombol Dark Mode di pojok kanan atas -->
+  <button
+    type="button"
+    id="btnLoginTheme"
+    class="fixed top-4 right-4 h-10 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-2 shadow-sm transition"
+  >
+    Mode Gelap
+  </button>
+
+  <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 p-7 sm:p-9">
+    <div class="text-center mb-7">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-lg shadow-emerald-600/30 mb-4">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+      </div>
+      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Catatan Uang Toko</h1>
+      <p class="text-sm text-slate-500 mt-1">Masuk menggunakan akun Ibu atau Anak</p>
+    </div>
+
+    <div id="errorBox" class="hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm font-semibold"></div>
+
+    <form id="formLogin" class="space-y-4">
+      <div>
+        <label for="username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
+        <input
+          id="username"
+          type="text"
+          autocomplete="username"
+          placeholder="ibu atau anak"
+          required
+          class="w-full h-12 px-4 rounded-xl border border-slate-300 text-base font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
+        />
+      </div>
+
+      <div>
+        <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Masukkan password"
+          required
+          class="w-full h-12 px-4 rounded-xl border border-slate-300 text-base font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
+        />
+      </div>
+
+      <button
+        type="submit"
+        id="btnSubmit"
+        class="w-full h-12 mt-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold text-base shadow-md shadow-emerald-600/25 transition"
+      >
+        Masuk ke Aplikasi
+      </button>
+    </form>
+
+    <div class="mt-6 pt-5 border-t border-slate-100 text-xs text-slate-500 text-center">
+      <p>Akun default: <span class="font-bold text-emerald-700">ibu / ibu123</span> atau <span class="font-bold text-emerald-700">anak / anak123</span></p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/login.ts"></script>
+</body>
+</html>
