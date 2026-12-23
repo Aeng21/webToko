@@ -64,7 +64,9 @@ Diskusi awal soal masalah & solusi berlangsung dengan Claude di folder `C:\Users
 - **Frontend** `frontend/`: Vite Multi-Page App, satu file HTML per halaman + Vanilla TypeScript di `frontend/src/<halaman>.ts`
   (5 bagian berkomentar seperti `viteTS/frontend/src/player.ts`). CSS sendiri di `src/umum.css` + `<style>` halaman. **Tanpa Tailwind / CDN.** Port `2000`.
 - **Database**: MySQL `toko_plastik_v2` (skema di `backend/sql/schema.sql`), zona waktu `Asia/Jakarta`. **Semua uang = INT Rupiah, jangan pernah float.**
-- **Aturan tampilan wajib** (huruf ≥18px, kontras tinggi, tombol ≥56px): `RENCANA_BUAT_ULANG.md` bagian 4.
+- **Tampilan** (keputusan pengguna 2026-12-23, menggantikan aturan huruf besar di `RENCANA_BUAT_ULANG.md` bagian 4):
+  gaya aplikasi web modern, nama toko **Berkah Jaya**, tema **hijau tua**, ukuran normal (huruf 15px), sidebar yang bisa
+  buka/tutup + header + footer (`src/layout.ts`), isi selebar layar. Setiap halaman: `<body data-halaman data-judul>` + `<div class="konten">`.
 - **Test**: Vitest di `backend/tests/`.
 
 ### Struktur backend (pola MVC)

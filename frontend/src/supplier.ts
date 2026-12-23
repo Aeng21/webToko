@@ -98,29 +98,30 @@ async function loadRiwayat(id: number) {
 function renderData() {
     totalUtang.textContent = formatRupiah(semuaSupplier.reduce((t, s) => t + s.sisa, 0));
     if (semuaSupplier.length === 0) {
-        daftarSupplier.innerHTML = '<p>Belum ada supplier.</p>';
+        daftarSupplier.innerHTML = '<p class="keterangan">Belum ada supplier. Tambahkan lewat form di kiri.</p>';
         return;
     }
     // Yang masih punya utang ditaruh di atas
     const urut = [...semuaSupplier].sort((a, b) => Number(b.sisa > 0) - Number(a.sisa > 0) || a.nama.localeCompare(b.nama));
     const hari = hariIni();
-    daftarSupplier.innerHTML = urut.map((s) => {
-        const tempo = s.jatuh_tempo_terdekat
-            ? `<div class="${s.jatuh_tempo_terdekat < hari ? 'lewat' : ''}">Jatuh tempo: ${escapeHtml(formatTanggal(s.jatuh_tempo_terdekat))}${s.jatuh_tempo_terdekat < hari ? ' (SUDAH LEWAT)' : ''}</div>`
-            : '';
-        return `
-          <div class="item-supplier ${s.sisa > 0 ? 'ada-utang' : ''}">
-            <div class="atas"><span>${escapeHtml(s.nama)}</span><span>${s.sisa > 0 ? formatRupiah(s.sisa) : 'Lunas'}</span></div>
-            ${tempo}
-            ${s.telepon ? `<div>HP: ${escapeHtml(s.telepon)}</div>` : ''}
-            ${s.catatan ? `<div class="keterangan">${escapeHtml(s.catatan)}</div>` : ''}
-            <div class="aksi">
-              <button class="btn-kecil btn-biasa riwayat-btn" data-id="${s.id}">Riwayat</button>
-              <button class="btn-kecil edit-btn" data-id="${s.id}">Ubah</button>
-              <button class="btn-kecil btn-hapus delete-btn" data-id="${s.id}">Hapus</button>
-            </div>
-          </div>`;
-    }).join('');
+    daftarSupplier.innerHTML = `
+      <div class="tabel-wrap"><table>
+        <thead><tr><th>Toko</th><th class="angka">Sisa utang</th><th>Jatuh tempo</th><th></th></tr></thead>
+        <tbody>${urut.map((s) => {
+            const lewat = s.jatuh_tempo_terdekat !== null && s.jatuh_tempo_terdekat < hari;
+            return `
+              <tr>
+                <td><b>${escapeHtml(s.nama)}</b>${s.telepon || s.catatan ? `<div class="keterangan">${escapeHtml([s.telepon, s.catatan].filter(Boolean).join(', '))}</div>` : ''}</td>
+                <td class="angka">${s.sisa > 0 ? `<b>${formatRupiah(s.sisa)}</b>` : '<span class="label-pasti">Lunas</span>'}</td>
+                <td>${s.jatuh_tempo_terdekat ? `${escapeHtml(formatTanggal(s.jatuh_tempo_terdekat, false))}${lewat ? ' <span class="label-perkiraan" style="background:var(--merah-50);color:var(--merah)">lewat</span>' : ''}` : '-'}</td>
+                <td class="aksi">
+                  <button class="btn-kecil btn-biasa riwayat-btn" data-id="${s.id}">Riwayat</button>
+                  <button class="btn-kecil edit-btn" data-id="${s.id}">Ubah</button>
+                  <button class="btn-kecil btn-hapus delete-btn" data-id="${s.id}">Hapus</button>
+                </td>
+              </tr>`;
+        }).join('')}</tbody>
+      </table></div>`;
 
     document.querySelectorAll('.riwayat-btn').forEach((btn) => {
         btn.addEventListener('click', () => openRiwayat(Number((btn as HTMLButtonElement).dataset.id)));

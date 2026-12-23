@@ -4,200 +4,197 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Toko Plastik - Beranda</title>
+    <title>Beranda - Berkah Jaya</title>
     <style>
-        .sambutan {
-            background: var(--biru-tua);
-            color: #fff;
-            padding: 26px 0 30px;
-            border-radius: 0 0 32px 32px;
-        }
-
-        .sambutan-isi {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 0 14px;
-        }
-
-        .nama-toko {
+        .sapaan {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            font-size: 1.7rem;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            border-radius: var(--sudut);
+            background: var(--hijau-700);
             color: #fff;
         }
 
-        .logo {
-            display: grid;
-            place-items: center;
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
-            background: var(--kuning);
-            font-size: 1.7rem;
-        }
-
-        .tanggal-hari-ini {
-            margin: 10px 0 20px;
-            font-size: 1.05rem;
-        }
-
-        .sambutan .btn-tutup-hari {
-            width: 100%;
-            min-height: 92px;
+        .sapaan h2 {
             font-size: 1.35rem;
-            color: var(--tinta);
-            background: var(--kuning);
-            border-radius: var(--sudut-besar);
+            margin: 0 0 4px;
         }
 
-        .sambutan .btn-tutup-hari.sudah {
+        .sapaan p {
+            margin: 0;
+            color: #cfe7d8;
+        }
+
+        .sapaan .tombol {
             background: #fff;
+            color: var(--hijau-700);
+            min-height: 44px;
+            padding: 10px 20px;
         }
 
-        .bagian-bawah {
-            margin-top: 18px;
+        .sapaan .tombol:hover {
+            background: var(--hijau-50);
         }
 
-        .menu {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .menu .tombol {
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: space-between;
-            min-height: 132px;
-            padding: 16px;
-            font-size: 1.05rem;
-            text-align: left;
-            border-radius: var(--sudut-besar);
-        }
-
-        .menu .ikon {
-            display: grid;
-            place-items: center;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: #fff;
-            font-size: 1.6rem;
-        }
-
-        .menu .w-biru { background: var(--biru); }
-        .menu .w-merah { background: var(--merah); }
-        .menu .w-hijau { background: var(--hijau); }
-        .menu .w-tosca { background: #0a5c5c; }
-        .menu .w-kuning { background: var(--kuning); color: var(--tinta); }
-        .menu .w-oranye { background: #ff9f1c; color: var(--tinta); }
-
-        .uang-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        .grafik {
+            display: flex;
+            align-items: flex-end;
             gap: 10px;
+            height: 220px;
+            padding-top: 10px;
         }
 
-        .uang-grid > div {
-            padding: 14px;
-            border-radius: var(--sudut);
-            background: var(--latar);
+        .grafik .batang {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            min-width: 0;
         }
 
-        .uang-grid .nilai {
-            display: block;
-            font-size: 1.15rem;
-            font-weight: 800;
+        .grafik .isi-batang {
+            width: 100%;
+            max-width: 56px;
+            min-height: 3px;
+            border-radius: 6px 6px 2px 2px;
+            background: var(--hijau-600);
+        }
+
+        .grafik .isi-batang.kosong {
+            background: var(--garis);
+        }
+
+        .grafik .nilai-batang {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--tinta-2);
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+
+        .grafik .label-batang {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--tinta-3);
         }
 
         .daftar-hari {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
+            gap: 6px;
+            margin-top: 8px;
         }
 
         .daftar-hari .tombol {
+            min-height: 32px;
+            padding: 4px 10px;
+            font-size: 0.85rem;
             background: #fff;
-            color: var(--tinta);
-            border-color: #c99400;
-            min-height: 48px;
-            font-size: 18px;
+            color: #6b4a0b;
+            border-color: #f1d38a;
         }
 
-        @media (max-width: 380px) {
-            .menu, .uang-grid {
-                grid-template-columns: 1fr;
-            }
+        .semua-aman {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--hijau-700);
+            font-weight: 600;
         }
     </style>
 </head>
 
-<body>
-    <div class="sambutan">
-        <div class="sambutan-isi">
-            <h1 class="nama-toko"><span class="logo" aria-hidden="true">🏪</span>Toko Plastik</h1>
-            <p class="tanggal-hari-ini" id="teksHariIni"></p>
-            <a href="tutup-hari.html" class="tombol btn-tutup-hari tersembunyi" id="btnTutupHari">🌙 Tutup hari ini</a>
-        </div>
-    </div>
-
-    <div class="container bagian-bawah">
+<body data-halaman="beranda" data-judul="Beranda">
+    <div class="konten">
         <div id="pesanMuat" class="pesan pesan-peringatan">Memuat...</div>
 
         <!-- Saat pertama kali dipakai -->
-        <div id="bagianAwal" class="kartu tersembunyi">
+        <div id="bagianAwal" class="kartu tersembunyi" style="max-width: 640px;">
             <h2>Mulai pakai aplikasi</h2>
-            <p>Isi sekali saja. Hitung dulu uang yang ada sekarang.</p>
+            <p class="keterangan">Isi sekali saja. Hitung dulu uang yang ada sekarang.</p>
             <form id="formAwal">
-                <div class="form-group">
-                    <label for="recehAwal">Receh di laci toko sekarang</label>
-                    <input type="text" id="recehAwal" placeholder="0" />
-                </div>
-                <div class="form-group">
-                    <label for="uangAwalIbu">Uang toko yang dipegang Ibu sekarang</label>
-                    <input type="text" id="uangAwalIbu" placeholder="0" />
+                <div class="form-baris">
+                    <div class="form-group">
+                        <label for="recehAwal">Receh di laci toko sekarang</label>
+                        <input type="text" id="recehAwal" />
+                    </div>
+                    <div class="form-group">
+                        <label for="uangAwalIbu">Uang toko yang dipegang Ibu</label>
+                        <input type="text" id="uangAwalIbu" />
+                    </div>
                 </div>
                 <div class="form-group">
                     <label for="tanggalMulai">Mulai mencatat tanggal</label>
                     <input type="date" id="tanggalMulai" required />
                 </div>
-                <button type="submit" class="btn-simpan btn-penuh">Simpan dan mulai</button>
+                <button type="submit" class="btn-simpan">Simpan dan mulai</button>
             </form>
         </div>
 
         <!-- Beranda biasa -->
         <div id="bagianUtama" class="tersembunyi">
-            <div id="kotakUtang"></div>
-            <div id="kotakBelumDitutup"></div>
-
-            <div class="kartu">
-                <h2>Penjualan terakhir</h2>
-                <div id="penjualanTerakhir"></div>
+            <div class="sapaan">
+                <div>
+                    <h2>Selamat datang di Berkah Jaya</h2>
+                    <p id="teksHariIni"></p>
+                </div>
+                <a href="tutup-hari.html" class="tombol" id="btnTutupHari">Tutup hari ini</a>
             </div>
 
-            <div class="menu">
-                <a href="laporan.html" class="tombol w-biru"><span class="ikon">📊</span>Laporan</a>
-                <a href="supplier.html" class="tombol w-merah"><span class="ikon">🧾</span>Supplier &amp; utang</a>
-                <a href="barang.html" class="tombol w-hijau"><span class="ikon">📦</span>Barang &amp; harga</a>
-                <a href="stok-opname.html" class="tombol w-kuning"><span class="ikon">🔢</span>Stok opname</a>
-                <a href="data-lama.html" class="tombol w-tosca"><span class="ikon">📒</span>Data lama</a>
-                <a href="cetak-harga.html" class="tombol w-oranye"><span class="ikon">🖨️</span>Cetak harga</a>
-            </div>
-
-            <div class="kartu">
-                <h2>Uang sekarang</h2>
-                <div class="uang-grid">
-                    <div>Di laci toko<span class="nilai" id="saldoLaci"></span></div>
-                    <div>Dipegang Ibu<span class="nilai" id="saldoIbu"></span></div>
-                    <div>QRIS (rekening)<span class="nilai" id="saldoQris"></span></div>
-                    <div>Utang supplier<span class="nilai" id="totalUtang"></span></div>
+            <div class="grid grid-4 mb">
+                <div class="kartu statistik">
+                    <span class="ikon-bulat" id="ikonPenjualan"></span>
+                    <div id="penjualanTerakhir"></div>
+                </div>
+                <div class="kartu statistik">
+                    <span class="ikon-bulat biru" id="ikonIbu"></span>
+                    <div>
+                        <div class="judul-stat">Dipegang Ibu</div>
+                        <div class="nilai-stat" id="saldoIbu">-</div>
+                        <div class="sub-stat">uang toko di rumah</div>
+                    </div>
+                </div>
+                <div class="kartu statistik">
+                    <span class="ikon-bulat kuning" id="ikonLaci"></span>
+                    <div>
+                        <div class="judul-stat">Di laci toko</div>
+                        <div class="nilai-stat" id="saldoLaci">-</div>
+                        <div class="sub-stat">QRIS di rekening: <span id="saldoQris">-</span></div>
+                    </div>
+                </div>
+                <div class="kartu statistik">
+                    <span class="ikon-bulat merah" id="ikonUtang"></span>
+                    <div>
+                        <div class="judul-stat">Utang ke supplier</div>
+                        <div class="nilai-stat" id="totalUtang">-</div>
+                        <div class="sub-stat"><a href="supplier.html">Lihat rincian</a></div>
+                    </div>
                 </div>
             </div>
 
-            <button type="button" class="btn-biasa btn-penuh" id="btnUbahAwal">Ubah uang awal</button>
+            <div class="grid grid-utama">
+                <div class="kartu">
+                    <div class="kartu-kepala">
+                        <h2>Penjualan 7 hari terakhir</h2>
+                        <a href="laporan.html">Buka laporan</a>
+                    </div>
+                    <div class="grafik" id="grafikPenjualan"></div>
+                </div>
+                <div class="kartu">
+                    <h2>Perlu perhatian</h2>
+                    <div id="kotakUtang"></div>
+                    <div id="kotakBelumDitutup"></div>
+                    <div id="kotakAman" class="semua-aman tersembunyi">✓ Semua beres. Tidak ada yang perlu ditindaklanjuti.</div>
+                    <hr style="border:none;border-top:1px solid var(--garis);margin:16px 0;" />
+                    <button type="button" class="btn-biasa btn-kecil" id="btnUbahAwal">Ubah uang awal</button>
+                </div>
+            </div>
         </div>
     </div>
 

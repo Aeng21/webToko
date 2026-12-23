@@ -4,121 +4,98 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tutup Hari</title>
+    <title>Tutup Hari - Berkah Jaya</title>
     <style>
-        body {
-            padding-bottom: 120px;
+        .baris-tanggal {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
-        /* Langkah 1-4 berurutan: lingkaran nomor disambung garis */
-        .langkah {
-            position: relative;
+        .baris-tanggal .form-group {
+            margin: 0;
+            min-width: 220px;
         }
 
-        .langkah + .langkah::before {
-            content: '';
-            position: absolute;
-            top: -18px;
-            left: 37px;
-            width: 6px;
-            height: 20px;
-            background: var(--biru);
+        #statusHari {
+            flex: 1;
+            min-width: 240px;
         }
 
-        .langkah h2 {
+        .baris-tanggal .pesan {
+            margin: 0;
+            flex: 1;
+        }
+
+        .langkah-kepala {
             display: flex;
             align-items: center;
             gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .langkah-kepala h2 {
+            margin: 0;
+        }
+
+        .langkah-kepala .keterangan {
+            margin: 2px 0 0;
         }
 
         .nomor {
-            display: inline-grid;
+            display: grid;
             place-items: center;
             flex: none;
-            width: 44px;
-            height: 44px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
-            background: var(--biru);
-            color: #fff;
-            font-size: 1.15rem;
+            background: var(--hijau-100);
+            color: var(--hijau-700);
+            font-weight: 700;
         }
 
         .info-kecil {
-            padding: 12px 14px;
-            margin-bottom: 16px;
-            background: var(--biru-muda);
-            border-radius: var(--sudut);
+            display: inline-block;
+            padding: 6px 12px;
+            margin-bottom: 14px;
+            border-radius: 999px;
+            background: var(--latar);
+            font-size: 0.87rem;
         }
 
-        .item-keluar {
-            border: 1px solid var(--garis);
-            border-left: 8px solid var(--biru);
-            border-radius: var(--sudut);
-            padding: 14px;
-            margin-bottom: 10px;
-            background: #f8fafc;
+        .item-keluar td:first-child b {
+            display: block;
         }
 
-        .item-keluar.j-KULAKAN_TUNAI, .item-keluar.j-KULAKAN_UTANG { border-left-color: var(--hijau); }
-        .item-keluar.j-PRIVE { border-left-color: #c99400; }
-        .item-keluar.j-BAYAR_UTANG { border-left-color: var(--merah); }
-        .item-keluar.j-RETUR { border-left-color: var(--garis-tegas); }
-
-        .item-keluar .atas {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            font-weight: 800;
+        .baris-total td {
+            font-weight: 700;
+            background: var(--latar);
         }
 
-        .item-keluar .aksi {
-            margin-top: 10px;
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            align-items: center;
+        .ringkasan {
+            position: sticky;
+            top: 84px;
         }
 
-        .total-keluar {
-            font-weight: 800;
-            text-align: right;
+        .ringkasan .angka-besar {
+            color: var(--hijau-700);
+        }
+
+        .ringkasan details {
             margin: 8px 0 16px;
         }
 
-        .kartu.kotak-hasil {
-            background: var(--hijau);
-            border-color: var(--hijau);
-            color: #fff;
-        }
-
-        .kotak-hasil .nomor {
-            background: #fff;
-            color: var(--hijau);
-        }
-
-        .kotak-hasil .angka-besar {
-            font-size: 2.7rem;
-        }
-
-        .kotak-hasil details {
-            margin-top: 8px;
-            padding: 4px 14px 8px;
-            border-radius: var(--sudut);
-            background: #fff;
-            color: var(--tinta);
-        }
-
-        .kotak-hasil .pesan {
-            color: var(--tinta);
-        }
-
-        .pilihan-jenis {
-            grid-template-columns: 1fr 1fr;
+        details summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--hijau-600);
+            padding: 6px 0;
         }
 
         .baris-rincian {
             display: grid;
-            grid-template-columns: 1fr 160px 56px;
+            grid-template-columns: 1fr 160px 40px;
             gap: 8px;
             margin-bottom: 8px;
         }
@@ -133,136 +110,147 @@
             gap: 8px;
         }
 
-        details summary {
-            min-height: 56px;
-            display: flex;
-            align-items: center;
-            font-weight: 800;
-            cursor: pointer;
-            color: var(--biru);
-        }
-
-        /* Bilah bawah yang selalu terlihat: penjualan + tombol simpan */
         .bilah-simpan {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 60;
-            background: var(--biru-tua);
-            color: #fff;
-            padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+            display: none;
         }
 
-        .bilah-simpan-isi {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 0 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        @media (max-width: 1023px) {
+            .ringkasan {
+                position: static;
+            }
 
-        .bilah-simpan .ringkas {
-            flex: 1;
-            min-width: 0;
-            font-size: 18px;
-            line-height: 1.2;
-        }
+            body {
+                padding-bottom: 76px;
+            }
 
-        .bilah-simpan .ringkas b {
-            display: block;
-            font-size: 1.35rem;
-            white-space: nowrap;
-        }
+            .bilah-simpan {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 60;
+                padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+                background: var(--hijau-900);
+                color: #fff;
+            }
 
-        .bilah-simpan button {
-            min-height: 64px;
-            padding: 10px 22px;
-            color: var(--tinta);
-            background: var(--kuning);
-        }
+            .bilah-simpan .ringkas {
+                flex: 1;
+                font-size: 0.85rem;
+                color: #cfe7d8;
+            }
 
-        @media (max-width: 420px) {
-            .baris-rincian {
-                grid-template-columns: 1fr 120px 56px;
+            .bilah-simpan .ringkas b {
+                display: block;
+                font-size: 1.2rem;
+                color: #fff;
+            }
+
+            .bilah-simpan button {
+                background: var(--aksen);
+                color: var(--hijau-900);
             }
         }
     </style>
 </head>
 
-<body>
-    <header class="appbar ">
-        <div class="appbar-isi">
-            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
-            <h1>Tutup Hari</h1>
-        </div>
-    </header>
-    <div class="container">
-
+<body data-halaman="tutup-hari" data-judul="Tutup Hari">
+    <div class="konten">
         <div class="kartu">
-            <div class="form-group">
-                <label for="tanggal">Tanggal</label>
-                <input type="date" id="tanggal" />
-            </div>
-            <div id="statusHari" class="keterangan"></div>
-        </div>
-
-        <!-- 1. PAGI -->
-        <div class="kartu langkah">
-            <h2><span class="nomor">1</span>Pagi</h2>
-            <div class="info-kecil">Receh yang ditinggal di laci kemarin: <b id="recehKemarin">-</b></div>
-            <div class="form-group">
-                <label for="bawaPagi">Uang yang dibawa ke toko pagi ini (untuk kembalian)</label>
-                <input type="text" id="bawaPagi" placeholder="0" />
+            <div class="baris-tanggal">
+                <div class="form-group">
+                    <label for="tanggal">Tanggal</label>
+                    <input type="date" id="tanggal" />
+                </div>
+                <div id="statusHari"></div>
             </div>
         </div>
 
-        <!-- 2. UANG KELUAR -->
-        <div class="kartu langkah">
-            <h2><span class="nomor">2</span>Uang keluar hari ini</h2>
-            <p class="keterangan">Tanya Bapak: tadi keluar uang untuk apa saja? Masukkan satu per satu. Langsung tersimpan.</p>
-            <div id="daftarKeluar"></div>
-            <div id="totalKeluar" class="total-keluar"></div>
-            <button type="button" class="btn-penuh" id="btnTambahKeluar">+ Tambah uang keluar</button>
-        </div>
+        <div class="grid grid-utama">
+            <div>
+                <!-- 1. PAGI -->
+                <div class="kartu">
+                    <div class="langkah-kepala">
+                        <span class="nomor">1</span>
+                        <div>
+                            <h2>Pagi</h2>
+                            <p class="keterangan">Uang kembalian yang dibawa ke toko.</p>
+                        </div>
+                    </div>
+                    <span class="info-kecil">Receh ditinggal di laci kemarin: <b id="recehKemarin">-</b></span>
+                    <div class="form-group" style="max-width: 360px;">
+                        <label for="bawaPagi">Uang dibawa pagi ini</label>
+                        <input type="text" id="bawaPagi" />
+                    </div>
+                </div>
 
-        <!-- 3. MALAM -->
-        <div class="kartu langkah">
-            <h2><span class="nomor">3</span>Malam</h2>
-            <div class="form-group">
-                <label for="setoranMalam">Uang yang diserahkan Bapak malam ini (setoran)</label>
-                <input type="text" id="setoranMalam" placeholder="0" />
-            </div>
-            <div class="form-group">
-                <label for="recehDitinggal">Receh yang ditinggal di laci</label>
-                <input type="text" id="recehDitinggal" placeholder="0" />
-                <div class="keterangan">Sudah diisi sama dengan kemarin. Ubah kalau berbeda.</div>
-            </div>
-            <div class="form-group">
-                <label for="qris">Uang masuk QRIS hari ini</label>
-                <input type="text" id="qris" placeholder="0" />
-                <div class="keterangan">Kosongkan kalau tidak ada.</div>
-            </div>
-        </div>
+                <!-- 2. UANG KELUAR -->
+                <div class="kartu">
+                    <div class="kartu-kepala">
+                        <div class="langkah-kepala" style="margin:0">
+                            <span class="nomor">2</span>
+                            <div>
+                                <h2>Uang keluar hari ini</h2>
+                                <p class="keterangan">Tanya Bapak: tadi keluar uang untuk apa saja? Langsung tersimpan.</p>
+                            </div>
+                        </div>
+                        <button type="button" id="btnTambahKeluar">+ Tambah uang keluar</button>
+                    </div>
+                    <div id="daftarKeluar"></div>
+                    <div id="totalKeluar"></div>
+                </div>
 
-        <!-- 4. HASIL -->
-        <div class="kartu langkah kotak-hasil">
-            <h2><span class="nomor">4</span>Penjualan hari ini</h2>
-            <div id="kotakPeringatan"></div>
-            <div class="angka-besar" id="angkaPenjualan">-</div>
-            <details>
-                <summary>Lihat cara hitungnya</summary>
-                <div id="rincianHitung"></div>
-            </details>
+                <!-- 3. MALAM -->
+                <div class="kartu">
+                    <div class="langkah-kepala">
+                        <span class="nomor">3</span>
+                        <div>
+                            <h2>Malam</h2>
+                            <p class="keterangan">Uang yang diserahkan Bapak dan yang ditinggal di laci.</p>
+                        </div>
+                    </div>
+                    <div class="form-baris">
+                        <div class="form-group">
+                            <label for="setoranMalam">Setoran malam</label>
+                            <input type="text" id="setoranMalam" />
+                        </div>
+                        <div class="form-group">
+                            <label for="recehDitinggal">Receh ditinggal di laci</label>
+                            <input type="text" id="recehDitinggal" />
+                            <div class="keterangan">Terisi sama dengan kemarin.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="qris">QRIS hari ini</label>
+                            <input type="text" id="qris" />
+                            <div class="keterangan">Kosongkan kalau tidak ada.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. RINGKASAN -->
+            <div class="kartu ringkasan">
+                <div class="langkah-kepala">
+                    <span class="nomor">4</span>
+                    <h2>Penjualan hari ini</h2>
+                </div>
+                <div id="kotakPeringatan"></div>
+                <div class="angka-besar" id="angkaPenjualan">-</div>
+                <details>
+                    <summary>Lihat cara hitungnya</summary>
+                    <div id="rincianHitung"></div>
+                </details>
+                <button type="button" class="btn-simpan btn-penuh" id="btnSimpan">Simpan tutup hari</button>
+            </div>
         </div>
     </div>
 
-    <div class="bilah-simpan">
-        <div class="bilah-simpan-isi">
-            <div class="ringkas">Penjualan hari ini<b id="bilahPenjualan">-</b></div>
-            <button type="button" id="btnSimpan">💾 Simpan</button>
-        </div>
+    <div class="bilah-simpan no-print">
+        <div class="ringkas">Penjualan hari ini<b id="bilahPenjualan">-</b></div>
+        <button type="button" id="btnSimpanBilah">Simpan</button>
     </div>
 
     <!-- MODAL TAMBAH UANG KELUAR -->
@@ -272,24 +260,24 @@
             <h3>Tambah uang keluar</h3>
             <form id="formKeluar">
                 <div class="form-group">
-                    <span class="label">Uang keluar untuk apa?</span>
-                    <div class="pilihan pilihan-jenis" id="pilihanJenis">
-                        <button type="button" data-jenis="KULAKAN_TUNAI">Kulakan<br />bayar tunai</button>
-                        <button type="button" data-jenis="KULAKAN_UTANG">Kulakan<br />utang</button>
-                        <button type="button" data-jenis="PRIVE">Makan / rokok<br />/ pribadi</button>
-                        <button type="button" data-jenis="BIAYA_TOKO">Biaya toko<br />(retribusi, dll)</button>
+                    <span class="label">Untuk apa?</span>
+                    <div class="pilihan" id="pilihanJenis">
+                        <button type="button" data-jenis="KULAKAN_TUNAI">Kulakan bayar tunai</button>
+                        <button type="button" data-jenis="KULAKAN_UTANG">Kulakan utang</button>
+                        <button type="button" data-jenis="PRIVE">Makan / rokok / pribadi</button>
+                        <button type="button" data-jenis="BIAYA_TOKO">Biaya toko</button>
                         <button type="button" data-jenis="BAYAR_UTANG">Bayar utang</button>
-                        <button type="button" data-jenis="RETUR">Retur /<br />uang kembali</button>
+                        <button type="button" data-jenis="RETUR">Retur / uang kembali</button>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="jumlahKeluar">Jumlah uang</label>
-                    <input type="text" id="jumlahKeluar" placeholder="0" />
+                    <input type="text" id="jumlahKeluar" />
                 </div>
 
                 <div class="form-group" id="grupDari">
-                    <span class="label">Uangnya diambil dari?</span>
+                    <span class="label">Diambil dari</span>
                     <div class="pilihan" id="pilihanDari">
                         <button type="button" data-dari="LACI">Laci toko</button>
                         <button type="button" data-dari="KAS_IBU">Uang di rumah</button>
@@ -305,23 +293,24 @@
                 </div>
 
                 <div class="form-group tersembunyi" id="grupJatuhTempo">
-                    <label for="jatuhTempo">Harus dibayar paling lambat (tidak wajib)</label>
+                    <label for="jatuhTempo">Bayar paling lambat (tidak wajib)</label>
                     <input type="date" id="jatuhTempo" />
                 </div>
 
-                <div class="form-group">
-                    <label for="catatanKeluar">Catatan (tidak wajib)</label>
-                    <input type="text" id="catatanKeluar" maxlength="255" placeholder="misal: kresek 10 pak" />
-                </div>
-
-                <div class="form-group">
-                    <label for="fotoNota">Foto nota (tidak wajib)</label>
-                    <input type="file" id="fotoNota" accept="image/*" capture="environment" />
+                <div class="form-baris">
+                    <div class="form-group">
+                        <label for="catatanKeluar">Catatan (tidak wajib)</label>
+                        <input type="text" id="catatanKeluar" maxlength="255" placeholder="misal: kresek 10 pak" />
+                    </div>
+                    <div class="form-group">
+                        <label for="fotoNota">Foto nota (tidak wajib)</label>
+                        <input type="file" id="fotoNota" accept="image/*" capture="environment" />
+                    </div>
                 </div>
 
                 <details id="grupRincian" class="tersembunyi">
                     <summary>Rincian barang yang dikulak (tidak wajib)</summary>
-                    <p class="keterangan">Kalau diisi, perkiraan untung jadi lebih tepat. Tulis harga total per barang.</p>
+                    <p class="keterangan">Kalau diisi, perkiraan untung lebih tepat. Tulis harga total per barang.</p>
                     <div id="daftarRincian"></div>
                     <button type="button" class="btn-biasa btn-kecil" id="btnTambahRincian">+ Tambah barang</button>
                 </details>

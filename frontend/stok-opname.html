@@ -4,62 +4,60 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stok Opname</title>
+    <title>Stok Opname - Berkah Jaya</title>
 </head>
 
-<body>
-    <header class="appbar ">
-        <div class="appbar-isi">
-            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
-            <h1>Stok Opname</h1>
-        </div>
-    </header>
-    <div class="container">
-        <p>Menghitung nilai semua barang di toko (jumlah barang × harga modal), misalnya sebulan sekali saat libur.
-            Hasilnya untuk membetulkan perkiraan nilai barang.</p>
-
-        <div class="kartu">
-            <h2>Perkiraan nilai barang sekarang <span class="label-perkiraan">PERKIRAAN</span></h2>
-            <div id="perkiraanSekarang"></div>
-        </div>
-
-        <div class="kartu">
-            <h2>Catat hasil hitung</h2>
-            <form id="formTambah">
-                <div class="form-group">
-                    <label for="tanggalTambah">Tanggal menghitung</label>
-                    <input type="date" id="tanggalTambah" required />
-                </div>
-                <div class="form-group">
-                    <label for="nilaiTambah">Total nilai barang (harga modal)</label>
-                    <input type="text" id="nilaiTambah" required />
-                </div>
-                <div class="form-group">
-                    <label for="catatanTambah">Catatan (tidak wajib)</label>
-                    <input type="text" id="catatanTambah" maxlength="255" />
-                </div>
-                <button type="submit" class="btn-simpan btn-penuh">Simpan</button>
-            </form>
-        </div>
-
-        <div class="kartu">
-            <h2>Riwayat stok opname</h2>
-            <div class="tabel-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tanggal</th>
-                            <th class="angka">Hasil hitung</th>
-                            <th class="angka">Perkiraan</th>
-                            <th class="angka">Selisih</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbodyOpname"></tbody>
-                </table>
+<body data-halaman="stok-opname" data-judul="Stok Opname"
+    data-keterangan="Hitung nilai semua barang di toko (jumlah barang × harga modal), misalnya sebulan sekali saat libur. Hasilnya membetulkan perkiraan nilai barang.">
+    <div class="konten">
+        <div class="grid grid-form">
+            <div class="kartu">
+                <h2>Catat hasil hitung</h2>
+                <form id="formTambah">
+                    <div class="form-group">
+                        <label for="tanggalTambah">Tanggal menghitung</label>
+                        <input type="date" id="tanggalTambah" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="nilaiTambah">Total nilai barang (harga modal)</label>
+                        <input type="text" id="nilaiTambah" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="catatanTambah">Catatan (tidak wajib)</label>
+                        <input type="text" id="catatanTambah" maxlength="255" />
+                    </div>
+                    <button type="submit" class="btn-simpan btn-penuh">Simpan</button>
+                </form>
             </div>
-            <p class="keterangan">Selisih kecil berarti perkiraan untung sudah cukup tepat. Selisih besar bisa karena ada
-                uang keluar yang lupa dicatat, barang rusak/hilang, atau harga di menu Barang belum diperbarui.</p>
+
+            <div>
+                <div class="kartu">
+                    <div class="kartu-kepala">
+                        <h2>Perkiraan nilai barang sekarang</h2>
+                        <span class="label-perkiraan">Perkiraan</span>
+                    </div>
+                    <div id="perkiraanSekarang"></div>
+                </div>
+                <div class="kartu">
+                    <h2>Riwayat stok opname</h2>
+                    <div class="tabel-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th class="angka">Hasil hitung</th>
+                                    <th class="angka">Perkiraan</th>
+                                    <th class="angka">Selisih</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyOpname"></tbody>
+                        </table>
+                    </div>
+                    <p class="keterangan" style="margin-top:10px">Selisih kecil berarti perkiraan untung sudah cukup tepat. Selisih besar bisa karena
+                        uang keluar lupa dicatat, barang rusak/hilang, atau harga di Barang &amp; Harga belum diperbarui.</p>
+                </div>
+            </div>
         </div>
     </div>
 

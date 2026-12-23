@@ -20,6 +20,27 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Rombak tampilan: web modern, sidebar, tema hijau tua, "Berkah Jaya"
+**Dikerjakan:**
+- Permintaan pengguna: tampilan seperti web modern (sidebar buka/tutup, header, footer), ukuran normal (tidak kebesaran),
+  tema hijau tua, nama toko **Berkah Jaya**, isi halaman selebar layar. Aturan huruf besar (RENCANA bagian 4) dinyatakan diganti.
+- `frontend/src/layout.ts` (baru): sidebar + header + footer dipasang otomatis dari `umum.ts`. Sidebar diciutkan jadi ikon
+  di laptop (disimpan di localStorage), jadi menu geser di layar < 1024px. Ikon SVG sendiri.
+- `umum.css` ditulis ulang (huruf 15px, grid `grid-4`, `grid-2`, `grid-utama`, `grid-form`, kartu `statistik`).
+- Beranda jadi dashboard (kartu angka, grafik penjualan 7 hari dari `/api/laporan`, panel "Perlu perhatian").
+  Tutup Hari 2 kolom (ringkasan menempel di kanan, bilah bawah di HP). Laporan: kartu angka + 2 kolom.
+  Barang, Supplier, Stok Opname, Data Lama, Cetak Harga: form kiri + tabel kanan.
+- Manual book, README, AGENTS.md, RENCANA bagian 4 disesuaikan. Backend tidak diubah.
+
+**File diubah:**
+- semua `frontend/*.html`, `frontend/src/layout.ts` (baru), `umum.css`, `umum.ts`, `beranda.ts`, `tutup-hari.ts`,
+  `laporan.ts`, `barang.ts`, `supplier.ts`, `MANUAL_BOOK_APLIKASI_TOKO.txt`, `README.md`, `AGENTS.md`, `RENCANA_BUAT_ULANG.md`
+
+**Untuk AI berikutnya:**
+- Halaman baru: `<body data-halaman="id" data-judul="..." data-keterangan="...">` + `<div class="konten">`, lalu tambahkan
+  menunya di array `MENU` di `layout.ts`. Catatan soal urutan CSS (umum.css dimuat setelah `<style>` halaman) masih berlaku.
+- Dicek lewat screenshot Edge headless (1440px dan 520px) memakai data yang ada; tidak ada data uji yang ditambahkan.
+
 ### 2026-12-23 — [Claude] — Tampilan lebih modern (tema warna barang plastik)
 **Dikerjakan:**
 - `frontend/src/umum.css` ditulis ulang: variabel warna (biru ember, hijau, merah, kuning), bilah judul atas (`.appbar`)

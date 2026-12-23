@@ -129,7 +129,10 @@ impor QRIS CSV (QRIS jarang, cukup isian angka di Tutup Hari), Pengaturan, mode 
 
 ---
 
-## 4. Aturan Tampilan (WAJIB, untuk orang tua)
+## 4. Aturan Tampilan (DIGANTI)
+
+> **Tidak berlaku lagi sejak 2026-12-23.** Pengguna meminta tampilan web modern: sidebar buka/tutup, header, footer,
+> ukuran normal, tema hijau tua, nama toko Berkah Jaya. Lihat `AGENTS.md` bagian Teknologi. Aturan lama di bawah disimpan sebagai arsip.
 
 - Ukuran huruf dasar **20px**. Tidak ada tulisan di bawah **18px**.
 - Angka uang penting (penjualan, untung): minimal **32px**, tebal.

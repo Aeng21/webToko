@@ -135,7 +135,7 @@ async function simpanTutupHari() {
     try {
         const result = await panggilApi<HasilHitung>(`/tutup-hari/${inputTanggal.value}`, { method: 'PUT', body: ambilIsian() });
         renderHasil(result.data);
-        statusHari.innerHTML = '<div class="pesan pesan-oke">✅ Sudah ditutup. Angka masih bisa diubah lalu disimpan lagi.</div>';
+        statusHari.innerHTML = '<div class="pesan pesan-oke">Sudah ditutup. Angka masih bisa diubah lalu disimpan lagi.</div>';
         alert(`Tersimpan!\nPenjualan ${formatTanggal(inputTanggal.value)}:\n${formatRupiah(result.data.penjualan_total)}`);
     } catch (error) {
         alert('Gagal: ' + pesanError(error));
@@ -218,7 +218,7 @@ function renderHari(d: DataTutupHari) {
     if (t && t.data_lama) {
         statusHari.innerHTML = '<div class="pesan pesan-peringatan">Tanggal ini diisi sebagai Data Lama (hanya setoran). Hapus dulu di menu Data Lama kalau mau diisi lengkap.</div>';
     } else if (t) {
-        statusHari.innerHTML = '<div class="pesan pesan-oke">✅ Sudah ditutup. Angka masih bisa diubah lalu disimpan lagi.</div>';
+        statusHari.innerHTML = '<div class="pesan pesan-oke">Sudah ditutup. Angka masih bisa diubah lalu disimpan lagi.</div>';
     } else {
         statusHari.innerHTML = '<div class="pesan pesan-peringatan">Belum ditutup.</div>';
     }
@@ -241,29 +241,37 @@ function renderHari(d: DataTutupHari) {
 
 function renderUangKeluar(daftar: UangKeluar[]) {
     if (daftar.length === 0) {
-        daftarKeluar.innerHTML = '<p><b>Belum ada uang keluar.</b> Kalau memang tidak ada, lewati saja.</p>';
-        totalKeluar.textContent = '';
+        daftarKeluar.innerHTML = '<p class="keterangan">Belum ada uang keluar. Kalau memang tidak ada, lewati saja.</p>';
+        totalKeluar.innerHTML = '';
         return;
     }
-    daftarKeluar.innerHTML = daftar.map((k) => {
-        const rincian = k.rincian && k.rincian.length
-            ? `<div class="keterangan">Rincian: ${k.rincian.map((r) => `${escapeHtml(r.barang_nama)} ${formatRupiah(r.subtotal)}`).join(', ')}</div>`
-            : '';
-        return `
-          <div class="item-keluar j-${escapeHtml(k.jenis)}">
-            <div class="atas"><span>${escapeHtml(NAMA_JENIS[k.jenis] ?? k.jenis)}</span><span>${formatRupiah(k.jumlah)}</span></div>
-            <div>${escapeHtml(NAMA_DARI[k.dari_kantong] ?? '')}${k.supplier_nama ? ' · ' + escapeHtml(k.supplier_nama) : ''}${k.jatuh_tempo ? ' · bayar paling lambat ' + escapeHtml(formatTanggal(k.jatuh_tempo, false)) : ''}</div>
-            ${k.catatan ? `<div class="keterangan">${escapeHtml(k.catatan)}</div>` : ''}
-            ${rincian}
-            <div class="aksi">
-              ${k.foto_nota ? `<a href="/uploads/${escapeHtml(k.foto_nota)}" target="_blank" rel="noopener">📷 Lihat nota</a>` : ''}
-              <button type="button" class="btn-hapus btn-kecil hapus-keluar" data-id="${k.id}">Hapus</button>
-            </div>
-          </div>`;
-    }).join('');
-
     const total = daftar.reduce((t, k) => t + k.jumlah, 0);
-    totalKeluar.textContent = `Total uang keluar: ${formatRupiah(total)}`;
+    daftarKeluar.innerHTML = `
+      <div class="tabel-wrap">
+        <table>
+          <thead><tr><th>Untuk</th><th>Keterangan</th><th class="angka">Jumlah</th><th></th></tr></thead>
+          <tbody>
+            ${daftar.map((k) => {
+                const ket = [
+                    NAMA_DARI[k.dari_kantong] ?? '',
+                    k.supplier_nama ?? '',
+                    k.jatuh_tempo ? 'bayar paling lambat ' + formatTanggal(k.jatuh_tempo, false) : '',
+                    k.catatan ?? '',
+                    k.rincian && k.rincian.length ? 'rincian: ' + k.rincian.map((r) => `${r.barang_nama} ${formatRupiah(r.subtotal)}`).join(', ') : '',
+                ].filter(Boolean).map(escapeHtml).join('<br />');
+                return `
+                  <tr class="item-keluar">
+                    <td><b>${escapeHtml(NAMA_JENIS[k.jenis] ?? k.jenis)}</b></td>
+                    <td class="keterangan">${ket}${k.foto_nota ? `<br /><a href="/uploads/${escapeHtml(k.foto_nota)}" target="_blank" rel="noopener">Lihat foto nota</a>` : ''}</td>
+                    <td class="angka">${formatRupiah(k.jumlah)}</td>
+                    <td class="aksi"><button type="button" class="btn-hapus btn-kecil hapus-keluar" data-id="${k.id}">Hapus</button></td>
+                  </tr>`;
+            }).join('')}
+            <tr class="baris-total"><td colspan="2">Total uang keluar</td><td class="angka">${formatRupiah(total)}</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    totalKeluar.innerHTML = '';
 
     document.querySelectorAll('.hapus-keluar').forEach((btn) => {
         btn.addEventListener('click', () => hapusUangKeluar((btn as HTMLButtonElement).dataset.id!));
@@ -390,6 +398,7 @@ formKeluar.addEventListener('submit', (e) => {
 });
 
 btnSimpan.addEventListener('click', simpanTutupHari);
+(document.getElementById('btnSimpanBilah') as HTMLButtonElement).addEventListener('click', simpanTutupHari);
 modalClose.addEventListener('click', tutupModal);
 btnBatalKeluar.addEventListener('click', tutupModal);
 modalKeluar.addEventListener('click', (e) => {

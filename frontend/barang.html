@@ -4,110 +4,55 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Barang &amp; Harga</title>
+    <title>Barang &amp; Harga - Berkah Jaya</title>
     <style>
-        .dua-kolom {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0 12px;
-        }
-
-        .item-barang {
-            border: 1px solid var(--garis);
-            border-radius: var(--sudut);
-            padding: 14px;
-            margin-bottom: 10px;
-            background: #f8fafc;
-        }
-
-        .item-barang .atas {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 1.1rem;
-            font-weight: 800;
-        }
-
-        .item-barang .harga {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin: 10px 0;
-        }
-
-        .item-barang .harga div {
-            padding: 8px 10px;
-            border-radius: var(--sudut-kecil);
-            background: #fff;
-            border: 1px solid var(--garis);
-            font-size: 18px;
-        }
-
-        .item-barang .harga b {
-            display: block;
-            font-size: 1rem;
-        }
-
-        .item-barang .aksi {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-        }
-
-        @media (max-width: 480px) {
-            .dua-kolom {
-                grid-template-columns: 1fr;
-            }
+        .cari {
+            width: 260px;
+            max-width: 100%;
         }
     </style>
 </head>
 
-<body>
-    <header class="appbar ">
-        <div class="appbar-isi">
-            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
-            <h1>Barang &amp; Harga</h1>
-        </div>
-    </header>
-    <div class="container">
-        <p class="keterangan">Harga modal dan harga jual dipakai untuk memperkirakan untung, dan untuk Cetak Harga.</p>
-
-        <div class="kartu">
-            <h2>Tambah barang</h2>
-            <form id="formTambah">
-                <div class="form-group">
-                    <label for="namaTambah">Nama barang</label>
-                    <input type="text" id="namaTambah" maxlength="100" required />
-                </div>
-                <div class="dua-kolom">
+<body data-halaman="barang" data-judul="Barang &amp; Harga"
+    data-keterangan="Harga modal dan harga jual dipakai untuk memperkirakan untung dan untuk Cetak Harga.">
+    <div class="konten">
+        <div class="grid grid-form">
+            <div class="kartu">
+                <h2>Tambah barang</h2>
+                <form id="formTambah">
                     <div class="form-group">
-                        <label for="kategoriTambah">Kategori</label>
-                        <input type="text" id="kategoriTambah" list="daftarKategori" maxlength="50" placeholder="misal: Kantong" />
+                        <label for="namaTambah">Nama barang</label>
+                        <input type="text" id="namaTambah" maxlength="100" required />
                     </div>
-                    <div class="form-group">
-                        <label for="satuanTambah">Satuan</label>
-                        <input type="text" id="satuanTambah" maxlength="30" placeholder="pcs / pak / lusin" />
+                    <div class="form-baris" style="grid-template-columns:1fr 1fr">
+                        <div class="form-group">
+                            <label for="kategoriTambah">Kategori</label>
+                            <input type="text" id="kategoriTambah" list="daftarKategori" maxlength="50" placeholder="Kantong" />
+                        </div>
+                        <div class="form-group">
+                            <label for="satuanTambah">Satuan</label>
+                            <input type="text" id="satuanTambah" maxlength="30" placeholder="pcs / pak" />
+                        </div>
+                        <div class="form-group">
+                            <label for="modalTambah">Harga modal</label>
+                            <input type="text" id="modalTambah" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="jualTambah">Harga jual</label>
+                            <input type="text" id="jualTambah" required />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="modalTambah">Harga modal (beli)</label>
-                        <input type="text" id="modalTambah" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="jualTambah">Harga jual</label>
-                        <input type="text" id="jualTambah" required />
-                    </div>
-                </div>
-                <button type="submit" class="btn-simpan btn-penuh">Tambah Barang</button>
-            </form>
-        </div>
-
-        <div class="kartu">
-            <h2>Daftar barang</h2>
-            <div class="form-group">
-                <label for="cari">Cari barang</label>
-                <input type="search" id="cari" placeholder="ketik nama atau kategori" />
+                    <button type="submit" class="btn-simpan btn-penuh">Tambah barang</button>
+                </form>
             </div>
-            <div id="tbodyBarang"></div>
+
+            <div class="kartu">
+                <div class="kartu-kepala">
+                    <h2>Daftar barang</h2>
+                    <input type="search" id="cari" class="cari" placeholder="Cari nama atau kategori" aria-label="Cari barang" />
+                </div>
+                <div id="tbodyBarang"></div>
+            </div>
         </div>
         <datalist id="daftarKategori"></datalist>
     </div>

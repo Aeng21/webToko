@@ -4,86 +4,43 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Supplier &amp; Utang</title>
-    <style>
-        .item-supplier {
-            border: 1px solid var(--garis);
-            border-radius: var(--sudut);
-            padding: 14px;
-            margin-bottom: 12px;
-        }
-
-        .item-supplier.ada-utang {
-            border-left: 8px solid var(--merah);
-        }
-
-        .item-supplier .atas {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 1.1rem;
-            font-weight: 800;
-        }
-
-        .item-supplier .aksi {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .lewat {
-            color: var(--merah);
-            font-weight: 800;
-        }
-
-        .total-utang {
-            font-size: 1.3rem;
-            font-weight: 800;
-        }
-    </style>
+    <title>Supplier &amp; Utang - Berkah Jaya</title>
 </head>
 
-<body>
-    <header class="appbar ">
-        <div class="appbar-isi">
-            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
-            <h1>Supplier &amp; Utang</h1>
-        </div>
-    </header>
-    <div class="container">
+<body data-halaman="supplier" data-judul="Supplier &amp; Utang"
+    data-keterangan="Ambil barang utang dan bayar utang dicatat di menu Tutup Hari, lewat tombol Tambah uang keluar.">
+    <div class="konten">
+        <div class="grid grid-form">
+            <div class="kartu">
+                <h2>Tambah supplier</h2>
+                <form id="formTambah">
+                    <div class="form-group">
+                        <label for="namaTambah">Nama toko</label>
+                        <input type="text" id="namaTambah" maxlength="100" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="teleponTambah">Nomor HP (tidak wajib)</label>
+                        <input type="tel" id="teleponTambah" maxlength="30" />
+                    </div>
+                    <div class="form-group">
+                        <label for="utangAwalTambah">Utang sebelum pakai aplikasi</label>
+                        <input type="text" id="utangAwalTambah" />
+                    </div>
+                    <div class="form-group">
+                        <label for="catatanTambah">Catatan (tidak wajib)</label>
+                        <input type="text" id="catatanTambah" maxlength="255" />
+                    </div>
+                    <button type="submit" class="btn-simpan btn-penuh">Tambah supplier</button>
+                </form>
+            </div>
 
-        <div class="kartu">
-            <div class="baris-angka"><span class="total-utang">Total utang</span><span class="total-utang" id="totalUtang">-</span></div>
-            <p class="keterangan">Ambil barang utang dan bayar utang dicatat di menu <b>Tutup Hari</b> → Tambah uang keluar.</p>
-        </div>
-
-        <div class="kartu">
-            <h2>Daftar toko / supplier</h2>
-            <div id="daftarSupplier"></div>
-        </div>
-
-        <div class="kartu">
-            <h2>Tambah toko / supplier</h2>
-            <form id="formTambah">
-                <div class="form-group">
-                    <label for="namaTambah">Nama toko</label>
-                    <input type="text" id="namaTambah" maxlength="100" required />
+            <div class="kartu">
+                <div class="kartu-kepala">
+                    <h2>Daftar supplier</h2>
+                    <span>Total utang: <b id="totalUtang">-</b></span>
                 </div>
-                <div class="form-group">
-                    <label for="teleponTambah">Nomor HP (tidak wajib)</label>
-                    <input type="tel" id="teleponTambah" maxlength="30" />
-                </div>
-                <div class="form-group">
-                    <label for="utangAwalTambah">Utang yang sudah ada sebelum pakai aplikasi</label>
-                    <input type="text" id="utangAwalTambah" placeholder="0" />
-                </div>
-                <div class="form-group">
-                    <label for="catatanTambah">Catatan (tidak wajib)</label>
-                    <input type="text" id="catatanTambah" maxlength="255" />
-                </div>
-                <button type="submit" class="btn-simpan btn-penuh">Tambah Supplier</button>
-            </form>
+                <div id="daftarSupplier"></div>
+            </div>
         </div>
     </div>
 

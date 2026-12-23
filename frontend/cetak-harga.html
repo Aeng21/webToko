@@ -4,19 +4,24 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cetak Daftar Harga</title>
+    <title>Cetak Daftar Harga - Berkah Jaya</title>
     <style>
         .lembar {
             background: #fff;
             border: 1px solid var(--garis);
-            border-radius: var(--sudut-besar);
-            padding: 20px;
+            border-radius: var(--sudut);
+            padding: 28px;
         }
 
-        .lembar h1 {
+        .lembar-judul {
             text-align: center;
-            font-size: 2rem;
-            margin: 0 0 16px;
+            margin-bottom: 20px;
+        }
+
+        .lembar-judul b {
+            display: block;
+            font-size: 1.6rem;
+            color: var(--hijau-700);
         }
 
         .kelompok {
@@ -25,36 +30,49 @@
         }
 
         .kelompok h2 {
-            font-size: 1.5rem;
-            background: #111;
+            font-size: 1.05rem;
+            background: var(--hijau-700);
             color: #fff;
             padding: 6px 12px;
-            margin: 0 0 6px;
+            border-radius: 6px;
+            margin: 0 0 4px;
         }
 
         .harga-baris {
             display: flex;
             justify-content: space-between;
             gap: 12px;
-            font-size: 1.4rem;
-            padding: 8px 4px;
-            border-bottom: 2px dotted #444;
+            font-size: 1.1rem;
+            padding: 6px 4px;
+            border-bottom: 1px dotted var(--garis-2);
         }
 
         .harga-baris .harga {
-            font-weight: 800;
+            font-weight: 700;
             white-space: nowrap;
         }
 
-        .pengaturan-cetak {
+        .isi-harga {
+            columns: 2;
+            column-gap: 32px;
+        }
+
+        .centang {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 14px;
         }
 
-        .pengaturan-cetak label {
+        .centang label {
             margin: 0;
+            font-weight: 500;
+        }
+
+        @media (max-width: 700px) {
+            .isi-harga {
+                columns: 1;
+            }
         }
 
         @media print {
@@ -63,46 +81,39 @@
                 margin: 12mm;
             }
 
-            .container {
-                max-width: none;
-                padding: 0;
+            .grid-form {
+                display: block;
             }
 
             .lembar {
                 border: none;
                 padding: 0;
-                columns: 2;
-                column-gap: 24px;
             }
 
-            .lembar h1 {
-                column-span: all;
+            .harga-baris {
+                font-size: 1.25rem;
             }
         }
     </style>
 </head>
 
-<body>
-    <header class="appbar no-print">
-        <div class="appbar-isi">
-            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
-            <h1>Cetak Harga</h1>
-        </div>
-    </header>
-    <div class="container">
-        <div class="kartu no-print">
-            <h2>🖨️ Cetak daftar harga</h2>
-            <p>Harga diambil dari menu Barang &amp; Harga. Tempel di toko supaya Bapak tidak lupa harga.</p>
-            <div class="pengaturan-cetak">
-                <input type="checkbox" id="pakaiSatuan" checked />
-                <label for="pakaiSatuan">Tampilkan satuan (per pcs, per pak, ...)</label>
+<body data-halaman="cetak-harga" data-judul="Cetak Harga"
+    data-keterangan="Daftar harga diambil dari Barang &amp; Harga. Cetak dan tempel di toko supaya Bapak tidak lupa harga.">
+    <div class="konten">
+        <div class="grid grid-form">
+            <div class="kartu no-print">
+                <h2>Pengaturan cetak</h2>
+                <div class="centang">
+                    <input type="checkbox" id="pakaiSatuan" checked />
+                    <label for="pakaiSatuan">Tampilkan satuan (per pcs, per pak)</label>
+                </div>
+                <button type="button" class="btn-penuh" id="btnCetak">Cetak</button>
             </div>
-            <button type="button" class="btn-penuh" id="btnCetak">Cetak</button>
-        </div>
 
-        <div class="lembar">
-            <h1>DAFTAR HARGA</h1>
-            <div id="isiHarga"><p>Memuat...</p></div>
+            <div class="lembar">
+                <div class="lembar-judul"><b>TOKO BERKAH JAYA</b>Daftar harga</div>
+                <div id="isiHarga" class="isi-harga"><p>Memuat...</p></div>
+            </div>
         </div>
     </div>
 

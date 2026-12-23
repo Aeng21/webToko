@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Data Lama</title>
+    <title>Data Lama - Berkah Jaya</title>
     <style>
-        .baris-isi {
+        .baris-isi,
+        .kepala-isi {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
@@ -14,58 +15,56 @@
         }
 
         .kepala-isi {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            font-weight: 800;
-            margin-bottom: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--tinta-2);
+            margin-bottom: 4px;
         }
 
         .tombol-baris {
-            display: grid;
-            grid-template-columns: 1fr;
+            display: flex;
             gap: 10px;
             margin-top: 12px;
+        }
+
+        .tombol-baris button {
+            flex: 1;
         }
     </style>
 </head>
 
-<body>
-    <header class="appbar ">
-        <div class="appbar-isi">
-            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
-            <h1>Data Lama</h1>
-        </div>
-    </header>
-    <div class="container">
-        <p>Untuk memindahkan catatan buku Ibu (setoran malam) sebelum memakai aplikasi.
-            Data ini ditandai <b>"data lama, tanpa rincian pengeluaran"</b> dan tidak dihitung sebagai penjualan.</p>
-
-        <div class="kartu">
-            <h2>Isi banyak tanggal sekaligus</h2>
-            <p class="keterangan">Isi tanggal pertama, tanggal berikutnya terisi otomatis. Baris yang setorannya kosong tidak disimpan.</p>
-            <div class="kepala-isi"><span>Tanggal</span><span>Setoran</span></div>
-            <div id="daftarIsi"></div>
-            <div class="tombol-baris">
-                <button type="button" class="btn-biasa" id="btnTambahBaris">+ Tambah 7 baris</button>
-                <button type="button" class="btn-simpan" id="btnSimpan">Simpan Semua</button>
+<body data-halaman="data-lama" data-judul="Data Lama"
+    data-keterangan="Memindahkan setoran dari buku catatan Ibu sebelum memakai aplikasi. Data ini tidak dihitung sebagai penjualan karena tidak punya rincian uang keluar.">
+    <div class="konten">
+        <div class="grid grid-form">
+            <div class="kartu">
+                <h2>Isi banyak tanggal</h2>
+                <p class="keterangan">Isi tanggal pertama, tanggal berikutnya terisi otomatis. Baris tanpa setoran tidak disimpan.</p>
+                <div class="kepala-isi"><span>Tanggal</span><span>Setoran</span></div>
+                <div id="daftarIsi"></div>
+                <div class="tombol-baris">
+                    <button type="button" class="btn-biasa" id="btnTambahBaris">+ 7 baris</button>
+                    <button type="button" class="btn-simpan" id="btnSimpan">Simpan semua</button>
+                </div>
             </div>
-        </div>
 
-        <div class="kartu">
-            <h2>Data lama tersimpan</h2>
-            <p id="ringkasan"></p>
-            <div class="tabel-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tanggal</th>
-                            <th class="angka">Setoran</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbodyDataLama"></tbody>
-                </table>
+            <div class="kartu">
+                <div class="kartu-kepala">
+                    <h2>Data lama tersimpan</h2>
+                    <span class="keterangan" id="ringkasan"></span>
+                </div>
+                <div class="tabel-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th class="angka">Setoran</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyDataLama"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

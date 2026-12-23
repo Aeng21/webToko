@@ -4,82 +4,96 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Laporan</title>
+    <title>Laporan - Berkah Jaya</title>
     <style>
-        .pilihan-periode {
-            grid-template-columns: 1fr 1fr;
-            margin-bottom: 14px;
+        .filter {
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
-        .rentang {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        .filter .pilihan {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter .pilihan button {
+            min-height: 40px;
+        }
+
+        .filter form {
+            display: flex;
+            align-items: flex-end;
             gap: 10px;
+            flex-wrap: wrap;
+            margin-left: auto;
         }
 
-        .judul-bagian {
+        .filter .form-group {
+            margin: 0;
+        }
+
+        .judul-periode {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 8px;
+            margin: 4px 0 16px;
         }
 
-        .judul-bagian h2 {
+        .judul-periode h2 {
             margin: 0;
         }
 
         .baris-angka.baris-total {
-            font-weight: 800;
+            font-weight: 700;
             border-top: 2px solid var(--tinta);
-            border-bottom-style: solid;
+            border-bottom: none;
         }
 
         @media print {
             .kartu {
                 break-inside: avoid;
-                border: 1px solid #000;
             }
         }
     </style>
 </head>
 
-<body>
-    <header class="appbar no-print">
-        <div class="appbar-isi">
-            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
-            <h1>Laporan</h1>
-        </div>
-    </header>
-    <div class="container">
-
+<body data-halaman="laporan" data-judul="Laporan">
+    <div class="konten">
         <div class="kartu no-print">
-            <div class="pilihan pilihan-periode" id="pilihanPeriode">
-                <button type="button" data-periode="minggu-ini">Minggu ini</button>
-                <button type="button" data-periode="minggu-lalu">Minggu lalu</button>
-                <button type="button" data-periode="bulan-ini">Bulan ini</button>
-                <button type="button" data-periode="bulan-lalu">Bulan lalu</button>
-            </div>
-            <form id="formRentang">
-                <div class="rentang">
+            <div class="filter">
+                <div>
+                    <span class="label">Periode</span>
+                    <div class="pilihan" id="pilihanPeriode">
+                        <button type="button" data-periode="minggu-ini">Minggu ini</button>
+                        <button type="button" data-periode="minggu-lalu">Minggu lalu</button>
+                        <button type="button" data-periode="bulan-ini">Bulan ini</button>
+                        <button type="button" data-periode="bulan-lalu">Bulan lalu</button>
+                    </div>
+                </div>
+                <form id="formRentang">
                     <div class="form-group">
-                        <label for="dari">Dari tanggal</label>
+                        <label for="dari">Dari</label>
                         <input type="date" id="dari" required />
                     </div>
                     <div class="form-group">
-                        <label for="sampai">Sampai tanggal</label>
+                        <label for="sampai">Sampai</label>
                         <input type="date" id="sampai" required />
                     </div>
-                </div>
-                <button type="submit" class="btn-penuh">Tampilkan</button>
-            </form>
+                    <button type="submit">Tampilkan</button>
+                </form>
+            </div>
         </div>
 
-        <h2 id="judulPeriode"></h2>
+        <div class="judul-periode">
+            <h2 id="judulPeriode"></h2>
+            <button type="button" class="btn-biasa no-print" id="btnCetak">Cetak laporan</button>
+        </div>
         <div id="isiLaporan"><p>Memuat...</p></div>
-
-        <button type="button" class="btn-biasa btn-penuh no-print" id="btnCetak">🖨️ Cetak laporan</button>
     </div>
 
     <script type="module" src="/src/laporan.ts"></script>

@@ -1,4 +1,4 @@
-# Aplikasi Pencatatan Keuangan Toko Plastik (versi sederhana)
+# Aplikasi Pencatatan Keuangan Toko Berkah Jaya (toko plastik, versi sederhana)
 
 Aplikasi web untuk mencatat uang toko plastik di pasar tradisional (Tahap 1, tanpa AI).
 Konsep: **Kantong & Mutasi** dan **Metode Laba Kotor** (`02_SOLUSI_TOKO.md`, `03_PEGANGAN_METODE_LABA_KOTOR.txt`).
@@ -74,6 +74,7 @@ backend/
 frontend/
   <halaman>.html                 tampilan + <style> khusus halaman
   src/<halaman>.ts               5 bagian: DOM, API, UI, event, inisialisasi
+  src/layout.ts                  sidebar (buka/tutup), header, footer, dipasang otomatis
   src/umum.ts, src/umum.css      fungsi & gaya dasar yang dipakai semua halaman
 ```
 

@@ -1,5 +1,5 @@
 ============================================================
-MANUAL BOOK - APLIKASI CATATAN UANG TOKO PLASTIK
+MANUAL BOOK - APLIKASI CATATAN UANG TOKO BERKAH JAYA
 ============================================================
 
 Isi:
@@ -27,7 +27,9 @@ HP     : laptop harus menyala dan aplikasi sudah jalan.
          Buka  http://IP-LAPTOP:2000  (minta Anak mengatur sekali).
          Simpan ke layar utama HP supaya tinggal sentuh.
 
-Semua halaman punya tombol "← Kembali ke Beranda" di atas.
+Semua menu ada di SIDEBAR hijau di kiri. Tombol ☰ di kiri atas untuk
+membuka / menutup sidebar (di HP sidebar tersembunyi, tekan ☰ dulu).
+Tombol hijau "Tutup Hari" selalu ada di kanan atas.
 
 
 ------------------------------------------------------------
@@ -37,19 +39,19 @@ Beranda akan meminta 3 hal. Hitung uangnya dulu:
   - Receh di laci toko sekarang
   - Uang toko yang dipegang Ibu sekarang
   - Mulai mencatat tanggal (biasanya hari ini)
-Tekan "Simpan dan Mulai".
+Tekan "Simpan dan mulai".
 
-Kalau salah, bisa dibetulkan di Beranda > "Ubah uang awal".
+Kalau salah, bisa dibetulkan di Beranda > kotak "Perlu perhatian" > "Ubah uang awal".
 
 
 ------------------------------------------------------------
 3. SETIAP MALAM: TUTUP HARI  (5-10 menit)
 ------------------------------------------------------------
 Siapkan: uang setoran dari Bapak + nota-nota hari ini.
-Beranda > tombol hijau "TUTUP HARI INI".
+Tekan "Tutup Hari" (sidebar atau tombol hijau kanan atas).
 
 LANGKAH 1 - PAGI
-  Isi "Uang yang dibawa ke toko pagi ini" (uang kembalian).
+  Isi "Uang dibawa pagi ini" (uang kembalian).
   Receh kemarin sudah terisi sendiri.
 
 LANGKAH 2 - UANG KELUAR
@@ -80,19 +82,20 @@ LANGKAH 2 - UANG KELUAR
                     (misal malam hari Ibu belikan rokok dari uang setoran)
 
 LANGKAH 3 - MALAM
-  - Uang yang diserahkan Bapak (setoran)  -> hitung lalu isi
-  - Receh yang ditinggal di laci          -> sudah terisi sama dengan
+  - Setoran malam (uang dari Bapak)       -> hitung lalu isi
+  - Receh ditinggal di laci               -> sudah terisi sama dengan
                                              kemarin, ubah kalau beda
-  - Uang masuk QRIS hari ini              -> kosongkan kalau tidak ada
+  - QRIS hari ini                         -> kosongkan kalau tidak ada
 
 LANGKAH 4 - LIHAT HASIL
-  Angka besar hijau = PENJUALAN HARI INI. Muncul sendiri.
+  Kotak "Penjualan hari ini" (kanan di laptop, bawah di HP) langsung
+  menghitung sendiri. Di HP angkanya juga tampil di bilah bawah layar.
   Tekan "Lihat cara hitungnya" kalau ingin tahu asalnya.
-  Kalau muncul tulisan merah "Penjualan minus": biasanya ada
+  Kalau muncul peringatan "Penjualan minus": biasanya ada
   uang keluar yang lupa dicatat atau salah ketik setoran.
 
 LANGKAH 5 - SIMPAN
-  Tekan "SIMPAN TUTUP HARI". Selesai.
+  Tekan "Simpan tutup hari" (di HP: "Simpan" di bilah bawah). Selesai.
 
 Contoh:
   Receh kemarin 50.000, pagi dibawa 200.000
@@ -105,7 +108,7 @@ Contoh:
 4. KALAU SALAH ISI / LUPA MENUTUP
 ------------------------------------------------------------
 - Uang keluar salah  : tekan "Hapus" pada barisnya, lalu tambah lagi.
-- Angka setoran salah: ubah angkanya, tekan "SIMPAN TUTUP HARI" lagi.
+- Angka setoran salah: ubah angkanya, tekan "Simpan tutup hari" lagi.
 - Hari lain          : di Tutup Hari, ganti kotak "Tanggal".
 - Lupa menutup       : Beranda menampilkan "Ada hari yang belum
                        ditutup". Tekan tanggalnya untuk mengisi.
@@ -128,7 +131,7 @@ Contoh:
 ------------------------------------------------------------
 6. SETIAP MINGGU: LAPORAN
 ------------------------------------------------------------
-Beranda > Laporan > pilih "Minggu ini" / "Bulan ini" / tanggal sendiri.
+Menu Laporan > pilih "Minggu ini" / "Bulan ini" / tanggal sendiri.
 
   Bagian                   | Artinya
   -------------------------+---------------------------------------
@@ -157,7 +160,7 @@ Tombol "Cetak laporan" ada di bawah.
 7. BARANG & HARGA  (biasanya oleh Anak)
 ------------------------------------------------------------
 - Isi nama, kategori, satuan, harga modal (beli), harga jual.
-  Tekan "Tambah Barang".
+  Tekan "Tambah barang". Daftar barang tampil di tabel sebelah kanan.
 - Harga berubah? Tekan "Ubah". Harga lama tersimpan otomatis
   (lihat "Riwayat").
 - Cukup isi barang yang paling sering dijual dulu.
@@ -187,8 +190,8 @@ Untuk memindahkan setoran dari buku catatan sebelum pakai aplikasi.
 1. Menu Data Lama.
 2. Isi tanggal di baris pertama, baris berikutnya terisi otomatis.
 3. Isi setoran tiap tanggal. Hari libur: kosongkan setorannya.
-4. Perlu lebih banyak baris: "+ Tambah 7 baris".
-5. Tekan "Simpan Semua".
+4. Perlu lebih banyak baris: "+ 7 baris".
+5. Tekan "Simpan semua".
 Data lama tidak dihitung sebagai penjualan (tidak ada rincian
 uang keluar), tapi tersimpan untuk dilihat dan dianalisis.
 

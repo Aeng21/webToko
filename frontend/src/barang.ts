@@ -109,24 +109,26 @@ function renderData() {
     daftarKategori.innerHTML = kategori.map((k) => `<option value="${escapeHtml(k)}"></option>`).join('');
 
     if (data.length === 0) {
-        tbody.innerHTML = `<p>${semuaBarang.length ? 'Tidak ada barang yang cocok.' : 'Belum ada barang. Tambahkan lewat form di atas.'}</p>`;
+        tbody.innerHTML = `<p>${semuaBarang.length ? 'Tidak ada barang yang cocok.' : 'Belum ada barang. Tambahkan lewat form di kiri.'}</p>`;
         return;
     }
-    tbody.innerHTML = data.map((b) => `
-      <div class="item-barang">
-        <div class="atas"><span>${escapeHtml(b.nama)}</span><span>${persenUntung(b)}</span></div>
-        <div class="keterangan">${escapeHtml(b.kategori)} · per ${escapeHtml(b.satuan)}</div>
-        <div class="harga">
-          <div>Modal<b>${formatRupiah(b.harga_modal)}</b></div>
-          <div>Jual<b>${formatRupiah(b.harga_jual)}</b></div>
-          <div>Untung<b>${formatRupiah(b.harga_jual - b.harga_modal)}</b></div>
-        </div>
-        <div class="aksi">
-          <button class="btn-kecil edit-btn" data-id="${b.id}">Ubah</button>
-          <button class="btn-kecil btn-biasa riwayat-btn" data-id="${b.id}">Riwayat</button>
-          <button class="btn-kecil btn-hapus delete-btn" data-id="${b.id}">Hapus</button>
-        </div>
-      </div>`).join('');
+    tbody.innerHTML = `
+      <div class="tabel-wrap"><table>
+        <thead><tr><th>Nama barang</th><th>Satuan</th><th class="angka">Modal</th><th class="angka">Jual</th><th class="angka">Untung</th><th></th></tr></thead>
+        <tbody>${data.map((b) => `
+          <tr>
+            <td><b>${escapeHtml(b.nama)}</b><div class="keterangan">${escapeHtml(b.kategori)}</div></td>
+            <td>${escapeHtml(b.satuan)}</td>
+            <td class="angka">${formatRupiah(b.harga_modal)}</td>
+            <td class="angka">${formatRupiah(b.harga_jual)}</td>
+            <td class="angka">${formatRupiah(b.harga_jual - b.harga_modal)}<div class="keterangan">${persenUntung(b)}</div></td>
+            <td class="aksi">
+              <button class="btn-kecil btn-biasa riwayat-btn" data-id="${b.id}">Riwayat</button>
+              <button class="btn-kecil edit-btn" data-id="${b.id}">Ubah</button>
+              <button class="btn-kecil btn-hapus delete-btn" data-id="${b.id}">Hapus</button>
+            </td>
+          </tr>`).join('')}</tbody>
+      </table></div>`;
 
     document.querySelectorAll('.edit-btn').forEach((btn) => {
         btn.addEventListener('click', () => openEditModal(Number((btn as HTMLButtonElement).dataset.id)));

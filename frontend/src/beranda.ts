@@ -2,9 +2,10 @@
 // 1. KONFIGURASI & DEKLARASI ELEMEN DOM
 // ==========================================
 import {
-    panggilApi, pesanError, escapeHtml, formatRupiah, formatTanggal, hariIni,
+    panggilApi, pesanError, escapeHtml, formatRupiah, formatTanggal, hariIni, tambahHari,
     pasangInputUang, isiInputUang, ambilAngka,
 } from './umum';
+import { ikon } from './layout';
 
 interface Pengaturan { receh_awal_laci: number; uang_awal_ibu: number; tanggal_mulai: string; }
 interface DataBeranda {
@@ -18,6 +19,7 @@ interface DataBeranda {
     total_utang?: number;
     saldo?: { laci: number; uang_di_ibu: number; qris: number };
 }
+interface PerHari { tanggal: string; penjualan_total: number; }
 
 const teksHariIni = document.getElementById('teksHariIni') as HTMLParagraphElement;
 const pesanMuat = document.getElementById('pesanMuat') as HTMLDivElement;
@@ -32,11 +34,13 @@ const tanggalMulai = document.getElementById('tanggalMulai') as HTMLInputElement
 const btnTutupHari = document.getElementById('btnTutupHari') as HTMLAnchorElement;
 const kotakUtang = document.getElementById('kotakUtang') as HTMLDivElement;
 const kotakBelumDitutup = document.getElementById('kotakBelumDitutup') as HTMLDivElement;
+const kotakAman = document.getElementById('kotakAman') as HTMLDivElement;
 const penjualanTerakhir = document.getElementById('penjualanTerakhir') as HTMLDivElement;
-const saldoLaci = document.getElementById('saldoLaci') as HTMLSpanElement;
-const saldoIbu = document.getElementById('saldoIbu') as HTMLSpanElement;
-const saldoQris = document.getElementById('saldoQris') as HTMLSpanElement;
-const totalUtang = document.getElementById('totalUtang') as HTMLSpanElement;
+const grafikPenjualan = document.getElementById('grafikPenjualan') as HTMLDivElement;
+const saldoLaci = document.getElementById('saldoLaci') as HTMLElement;
+const saldoIbu = document.getElementById('saldoIbu') as HTMLElement;
+const saldoQris = document.getElementById('saldoQris') as HTMLElement;
+const totalUtang = document.getElementById('totalUtang') as HTMLElement;
 
 const btnUbahAwal = document.getElementById('btnUbahAwal') as HTMLButtonElement;
 const modalAwal = document.getElementById('modalAwal') as HTMLDivElement;
@@ -57,9 +61,20 @@ async function loadData() {
         const result = await panggilApi<DataBeranda>('/beranda');
         pesanMuat.classList.add('tersembunyi');
         renderData(result.data);
+        if (result.data.sudah_diatur) loadGrafik(result.data.hari_ini);
     } catch (error) {
         pesanMuat.className = 'pesan pesan-bahaya';
         pesanMuat.textContent = pesanError(error);
+    }
+}
+
+async function loadGrafik(hari: string) {
+    const dari = tambahHari(hari, -6);
+    try {
+        const result = await panggilApi<{ per_hari: PerHari[] }>(`/laporan?dari=${dari}&sampai=${hari}`);
+        renderGrafik(dari, result.data.per_hari);
+    } catch (error) {
+        grafikPenjualan.innerHTML = `<p class="keterangan">${escapeHtml(pesanError(error))}</p>`;
     }
 }
 
@@ -77,6 +92,12 @@ async function simpanPengaturan(data: Pengaturan) {
 // ==========================================
 // 3. FUNGSI UI & TAMPILAN
 // ==========================================
+function ringkasRupiah(n: number): string {
+    if (n >= 1_000_000) return `${(n / 1_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt`;
+    if (n >= 1_000) return `${Math.round(n / 1_000)} rb`;
+    return String(n);
+}
+
 function renderData(d: DataBeranda) {
     teksHariIni.textContent = formatTanggal(d.hari_ini);
 
@@ -90,39 +111,55 @@ function renderData(d: DataBeranda) {
     bagianUtama.classList.remove('tersembunyi');
     pengaturanSekarang = d.pengaturan ?? null;
 
-    btnTutupHari.classList.remove('tersembunyi');
-    btnTutupHari.classList.toggle('sudah', Boolean(d.hari_ini_sudah_ditutup));
-    btnTutupHari.textContent = d.hari_ini_sudah_ditutup ? '✅ Hari ini sudah ditutup (lihat / ubah)' : '🌙 Tutup hari ini';
-
-    // Utang yang jatuh tempo (3 hari lagi atau sudah lewat)
-    const utang = d.utang_jatuh_tempo ?? [];
-    kotakUtang.innerHTML = utang.length === 0 ? '' : `
-        <div class="pesan pesan-bahaya">
-          ⚠️ Utang yang harus segera dibayar:
-          ${utang.map((u) => `<div>• ${escapeHtml(u.nama)}: ${formatRupiah(u.sisa)}, jatuh tempo ${escapeHtml(formatTanggal(u.jatuh_tempo))}${u.jatuh_tempo < d.hari_ini ? ' <u>(SUDAH LEWAT)</u>' : ''}</div>`).join('')}
-        </div>`;
-
-    // Hari yang belum ditutup
-    const belum = d.hari_belum_ditutup ?? [];
-    kotakBelumDitutup.innerHTML = belum.length === 0 ? '' : `
-        <div class="pesan pesan-peringatan">
-          Ada hari yang belum ditutup. Tekan tanggalnya untuk mengisi. Kalau toko libur, abaikan saja.
-          <div class="daftar-hari">
-            ${belum.map((t) => `<a class="tombol" href="tutup-hari.html?tanggal=${escapeHtml(t)}">${escapeHtml(formatTanggal(t))}</a>`).join('')}
-          </div>
-        </div>`;
+    btnTutupHari.textContent = d.hari_ini_sudah_ditutup ? 'Lihat tutup hari ini' : 'Tutup hari ini';
 
     const p = d.penjualan_terakhir;
-    penjualanTerakhir.innerHTML = p
-        ? `<p>${escapeHtml(formatTanggal(p.tanggal))}</p>
-           <div class="angka-besar">${formatRupiah(p.total)}</div>
-           <p class="keterangan">Tunai ${formatRupiah(p.tunai)} + QRIS ${formatRupiah(p.qris)}</p>`
-        : '<p>Belum ada hari yang ditutup.</p>';
+    penjualanTerakhir.innerHTML = `
+      <div class="judul-stat">Penjualan terakhir</div>
+      <div class="nilai-stat">${p ? formatRupiah(p.total) : '-'}</div>
+      <div class="sub-stat">${p ? escapeHtml(formatTanggal(p.tanggal)) : 'Belum ada hari yang ditutup'}</div>`;
 
     saldoLaci.textContent = formatRupiah(d.saldo?.laci);
     saldoIbu.textContent = formatRupiah(d.saldo?.uang_di_ibu);
     saldoQris.textContent = formatRupiah(d.saldo?.qris);
     totalUtang.textContent = formatRupiah(d.total_utang);
+
+    const utang = d.utang_jatuh_tempo ?? [];
+    kotakUtang.innerHTML = utang.length === 0 ? '' : `
+        <div class="pesan pesan-bahaya">
+          <b>Utang harus segera dibayar</b>
+          ${utang.map((u) => `<div>${escapeHtml(u.nama)}: ${formatRupiah(u.sisa)}, jatuh tempo ${escapeHtml(formatTanggal(u.jatuh_tempo, false))}${u.jatuh_tempo < d.hari_ini ? ' <b>(sudah lewat)</b>' : ''}</div>`).join('')}
+        </div>`;
+
+    const belum = d.hari_belum_ditutup ?? [];
+    kotakBelumDitutup.innerHTML = belum.length === 0 ? '' : `
+        <div class="pesan pesan-peringatan">
+          <b>${belum.length} hari belum ditutup.</b> Pilih tanggal untuk mengisi. Kalau toko libur, abaikan.
+          <div class="daftar-hari">
+            ${belum.map((t) => `<a class="tombol" href="tutup-hari.html?tanggal=${escapeHtml(t)}">${escapeHtml(formatTanggal(t, false))}</a>`).join('')}
+          </div>
+        </div>`;
+
+    kotakAman.classList.toggle('tersembunyi', utang.length > 0 || belum.length > 0);
+}
+
+function renderGrafik(dari: string, perHari: PerHari[]) {
+    const peta = new Map(perHari.map((p) => [p.tanggal, p.penjualan_total]));
+    const hari = Array.from({ length: 7 }, (_, i) => tambahHari(dari, i));
+    const maks = Math.max(1, ...hari.map((t) => peta.get(t) ?? 0));
+    const NAMA = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+    grafikPenjualan.innerHTML = hari.map((t) => {
+        const nilai = peta.get(t);
+        const tinggi = nilai ? Math.max(3, Math.round((Math.max(nilai, 0) / maks) * 100)) : 2;
+        const namaHari = NAMA[new Date(`${t}T00:00:00Z`).getUTCDay()];
+        return `
+          <a class="batang" href="tutup-hari.html?tanggal=${t}" title="${escapeHtml(formatTanggal(t))}: ${nilai === undefined ? 'belum ditutup' : formatRupiah(nilai)}" style="text-decoration:none">
+            <span class="nilai-batang">${nilai === undefined ? '' : ringkasRupiah(nilai)}</span>
+            <span class="isi-batang${nilai === undefined ? ' kosong' : ''}" style="height:${tinggi}%"></span>
+            <span class="label-batang">${namaHari} ${Number(t.slice(8))}</span>
+          </a>`;
+    }).join('');
 }
 
 function bukaModal() {
@@ -173,6 +210,10 @@ modalAwal.addEventListener('click', (e) => {
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
     teksHariIni.textContent = formatTanggal(hariIni());
+    (document.getElementById('ikonPenjualan') as HTMLElement).innerHTML = ikon('laporan', 22);
+    (document.getElementById('ikonIbu') as HTMLElement).innerHTML = ikon('beranda', 22);
+    (document.getElementById('ikonLaci') as HTMLElement).innerHTML = ikon('toko', 22);
+    (document.getElementById('ikonUtang') as HTMLElement).innerHTML = ikon('supplier', 22);
     loadData();
 });
 

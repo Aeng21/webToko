@@ -2,6 +2,9 @@
 // Fungsi kecil yang dipakai semua halaman
 // ==========================================
 import './umum.css';
+import { pasangLayout } from './layout';
+
+pasangLayout();
 
 // Lewat proxy Vite (vite.config.ts), jadi bisa dibuka dari laptop maupun HP
 export const API_URL = '/api';
