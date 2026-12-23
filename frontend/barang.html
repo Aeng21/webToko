@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barang &amp; Harga</title>
+    <style>
+        .dua-kolom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 12px;
+        }
+
+        .aksi-tabel {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .dua-kolom {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="backLink">← Kembali ke Beranda</a>
+        <h1>📦 Barang &amp; Harga</h1>
+        <p class="keterangan">Harga modal dan harga jual dipakai untuk memperkirakan untung, dan untuk Cetak Harga.</p>
+
+        <div class="kartu">
+            <h2>Tambah barang</h2>
+            <form id="formTambah">
+                <div class="form-group">
+                    <label for="namaTambah">Nama barang</label>
+                    <input type="text" id="namaTambah" maxlength="100" required />
+                </div>
+                <div class="dua-kolom">
+                    <div class="form-group">
+                        <label for="kategoriTambah">Kategori</label>
+                        <input type="text" id="kategoriTambah" list="daftarKategori" maxlength="50" placeholder="misal: Kantong" />
+                    </div>
+                    <div class="form-group">
+                        <label for="satuanTambah">Satuan</label>
+                        <input type="text" id="satuanTambah" maxlength="30" placeholder="pcs / pak / lusin" />
+                    </div>
+                    <div class="form-group">
+                        <label for="modalTambah">Harga modal (beli)</label>
+                        <input type="text" id="modalTambah" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="jualTambah">Harga jual</label>
+                        <input type="text" id="jualTambah" required />
+                    </div>
+                </div>
+                <button type="submit" class="btn-simpan btn-penuh">Tambah Barang</button>
+            </form>
+        </div>
+
+        <div class="kartu">
+            <h2>Daftar barang</h2>
+            <div class="form-group">
+                <label for="cari">Cari barang</label>
+                <input type="search" id="cari" placeholder="ketik nama atau kategori" />
+            </div>
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th class="angka">Modal</th>
+                            <th class="angka">Jual</th>
+                            <th class="angka">Untung</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyBarang"></tbody>
+                </table>
+            </div>
+        </div>
+        <datalist id="daftarKategori"></datalist>
+    </div>
+
+    <!-- MODAL EDIT -->
+    <div class="modal-overlay" id="modalEdit">
+        <div class="modal-card">
+            <button type="button" class="close-btn" id="modalClose" aria-label="Tutup">&times;</button>
+            <h3>Ubah barang</h3>
+            <form id="formEdit">
+                <div class="form-group">
+                    <label for="namaEdit">Nama barang</label>
+                    <input type="text" id="namaEdit" maxlength="100" required />
+                </div>
+                <div class="form-group">
+                    <label for="kategoriEdit">Kategori</label>
+                    <input type="text" id="kategoriEdit" list="daftarKategori" maxlength="50" />
+                </div>
+                <div class="form-group">
+                    <label for="satuanEdit">Satuan</label>
+                    <input type="text" id="satuanEdit" maxlength="30" />
+                </div>
+                <div class="form-group">
+                    <label for="modalEdit2">Harga modal (beli)</label>
+                    <input type="text" id="modalEdit2" required />
+                </div>
+                <div class="form-group">
+                    <label for="jualEdit">Harga jual</label>
+                    <input type="text" id="jualEdit" required />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-biasa" id="btnCancelEdit">Batal</button>
+                    <button type="submit" class="btn-simpan">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RIWAYAT HARGA -->
+    <div class="modal-overlay" id="modalRiwayat">
+        <div class="modal-card">
+            <button type="button" class="close-btn" id="riwayatClose" aria-label="Tutup">&times;</button>
+            <h3 id="judulRiwayat">Riwayat harga</h3>
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th class="angka">Modal</th>
+                            <th class="angka">Jual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyRiwayat"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/barang.ts"></script>
+</body>
+
+</html>

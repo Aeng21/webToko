@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supplier &amp; Utang</title>
+    <style>
+        .item-supplier {
+            border: 2px solid #777;
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .item-supplier.ada-utang {
+            border-color: #b3261e;
+        }
+
+        .item-supplier .atas {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .item-supplier .aksi {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .lewat {
+            color: #b3261e;
+            font-weight: bold;
+        }
+
+        .total-utang {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="backLink">← Kembali ke Beranda</a>
+        <h1>🧾 Supplier &amp; Utang</h1>
+
+        <div class="kartu">
+            <div class="baris-angka"><span class="total-utang">Total utang</span><span class="total-utang" id="totalUtang">-</span></div>
+            <p class="keterangan">Ambil barang utang dan bayar utang dicatat di menu <b>Tutup Hari</b> → Tambah uang keluar.</p>
+        </div>
+
+        <div class="kartu">
+            <h2>Daftar toko / supplier</h2>
+            <div id="daftarSupplier"></div>
+        </div>
+
+        <div class="kartu">
+            <h2>Tambah toko / supplier</h2>
+            <form id="formTambah">
+                <div class="form-group">
+                    <label for="namaTambah">Nama toko</label>
+                    <input type="text" id="namaTambah" maxlength="100" required />
+                </div>
+                <div class="form-group">
+                    <label for="teleponTambah">Nomor HP (tidak wajib)</label>
+                    <input type="tel" id="teleponTambah" maxlength="30" />
+                </div>
+                <div class="form-group">
+                    <label for="utangAwalTambah">Utang yang sudah ada sebelum pakai aplikasi</label>
+                    <input type="text" id="utangAwalTambah" placeholder="0" />
+                </div>
+                <div class="form-group">
+                    <label for="catatanTambah">Catatan (tidak wajib)</label>
+                    <input type="text" id="catatanTambah" maxlength="255" />
+                </div>
+                <button type="submit" class="btn-simpan btn-penuh">Tambah Supplier</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT -->
+    <div class="modal-overlay" id="modalEdit">
+        <div class="modal-card">
+            <button type="button" class="close-btn" id="modalClose" aria-label="Tutup">&times;</button>
+            <h3>Ubah supplier</h3>
+            <form id="formEdit">
+                <div class="form-group">
+                    <label for="namaEdit">Nama toko</label>
+                    <input type="text" id="namaEdit" maxlength="100" required />
+                </div>
+                <div class="form-group">
+                    <label for="teleponEdit">Nomor HP</label>
+                    <input type="tel" id="teleponEdit" maxlength="30" />
+                </div>
+                <div class="form-group">
+                    <label for="utangAwalEdit">Utang sebelum pakai aplikasi</label>
+                    <input type="text" id="utangAwalEdit" />
+                </div>
+                <div class="form-group">
+                    <label for="catatanEdit">Catatan</label>
+                    <input type="text" id="catatanEdit" maxlength="255" />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-biasa" id="btnCancelEdit">Batal</button>
+                    <button type="submit" class="btn-simpan">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RIWAYAT -->
+    <div class="modal-overlay" id="modalRiwayat">
+        <div class="modal-card">
+            <button type="button" class="close-btn" id="riwayatClose" aria-label="Tutup">&times;</button>
+            <h3 id="judulRiwayat">Riwayat utang</h3>
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Keterangan</th>
+                            <th class="angka">Jumlah</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyRiwayat"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/supplier.ts"></script>
+</body>
+
+</html>
