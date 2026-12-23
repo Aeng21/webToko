@@ -1,7 +1,15 @@
 # Rencana Membuat Ulang Aplikasi Toko (Versi Sederhana)
 
-> Status: **USULAN**. Daftar fitur di bagian 3 masih menunggu keputusan pengguna.
+> Status: **PLAN FINAL, menunggu persetujuan mulai**. Rencana kerja ada di bagian 5.
 > Ditulis oleh Claude, 2026-12-23. Dibaca oleh Claude dan Antigravity sebelum mengerjakan versi baru.
+
+## Keputusan Pengguna (2026-12-23)
+| Hal | Keputusan |
+|---|---|
+| Pola | **Gaya template `viteTS/`**. Tetap MVC: Model + Controller + Routes di backend, View = halaman HTML + TS (Vite) |
+| Kasbon | **Tidak masuk sistem**, cukup di buku (jarang dan kecil) |
+| Login | **Tanpa login** |
+| Pengerjaan | **Claude** |
 
 ---
 
@@ -134,3 +142,78 @@ impor QRIS CSV (QRIS jarang, cukup isian angka di Tutup Hari), Pengaturan, mode 
 - Font bawaan perangkat (`Arial, sans-serif`), tanpa font dari internet.
 - Rupiah selalu memakai titik ribuan: `Rp 1.500.000`.
 - Bahasa sehari-hari: "Uang keluar", "Setoran malam", **bukan** "Kantong", "Mutasi", "Prive".
+
+---
+
+## 5. Rencana Kerja Final (dikerjakan Claude)
+
+### 5.1 Halaman (8 halaman)
+
+| # | Halaman | Yang bisa dilakukan Ibu/Anak |
+|---|---|---|
+| 1 | **Beranda** | Tombol besar ke semua menu. Lihat penjualan kemarin, hari yang belum ditutup, utang yang hampir jatuh tempo. Saat pertama kali dibuka: isi "uang awal" (receh di laci, uang yang dipegang Ibu) |
+| 2 | **Tutup Hari** | Pilih tanggal (default hari ini) → isi uang dibawa pagi → tambah uang keluar (Kulakan / Makan-Rokok-Pribadi / Biaya Toko / Bayar Utang / Retur, dari laci atau dari uang di rumah, foto nota opsional, rincian barang kulakan opsional) → isi setoran malam, receh ditinggal, QRIS → lihat **penjualan hari ini** besar-besar + rincian rumusnya → Simpan |
+| 3 | **Laporan** | Pilih minggu / bulan / rentang tanggal. Lihat: penjualan (tunai + QRIS), uang keluar per jenis, uang jadi barang, sisa utang, uang di laci & di Ibu, **perkiraan** untung kotor & bersih, **perkiraan** nilai barang di rak |
+| 4 | **Barang** | Tabel + tambah/edit/hapus: nama, kategori, satuan, harga modal, harga jual, % untung. Riwayat harga tersimpan otomatis |
+| 5 | **Supplier & Utang** | Tabel supplier + sisa utang + jatuh tempo terdekat. Klik supplier: riwayat ambil utang & bayar |
+| 6 | **Stok Opname** | Isi tanggal + nilai barang hasil hitung. Lihat selisih dengan perkiraan |
+| 7 | **Data Lama** | Isi banyak tanggal + setoran sekaligus dari buku Ibu |
+| 8 | **Cetak Harga** | Daftar harga huruf besar per kategori, siap cetak A4 |
+
+Kasbon: tidak ada di sistem. Akibatnya, kalau pembeli melunasi kasbon tunai ke laci, uang itu ikut terhitung sebagai
+penjualan hari pelunasan. Karena kasbon jarang dan kecil, ini bisa diterima.
+
+### 5.2 Database (`toko_plastik_v2`, database baru, yang lama tidak disentuh)
+
+| Tabel | Isi |
+|---|---|
+| `pengaturan_awal` | 1 baris: receh awal laci, uang awal di Ibu, tanggal mulai |
+| `tutup_hari` | per tanggal: bawa pagi, setoran malam, receh ditinggal, QRIS, `data_lama` (ya/tidak) |
+| `kejadian` | uang keluar: tanggal, jenis, dari kantong, ke kantong, jumlah, supplier, jatuh tempo, catatan, foto nota, `sumber` (FORM/SUARA/TEKS), `status` (DRAF/TERKONFIRMASI) |
+| `kulakan_detail` | rincian barang per kulakan (opsional), untuk bobot margin |
+| `supplier` | nama, telepon, catatan |
+| `barang` + `riwayat_harga` | daftar barang dan perubahan harga |
+| `stok_opname` | tanggal, nilai hasil hitung |
+| `log_cerita_ai` | kosong, disiapkan untuk Tahap 2 (AI skripsi) |
+
+### 5.3 Rumus (di `backend/src/models/services/`, wajib unit test)
+- Penjualan tunai (02 bagian 4). Tes: contoh **Rp1.500.000**.
+- Margin rata-rata tertimbang dan perkiraan laba (03). Tes: contoh **24%** dan laba kotor **Rp372.000**.
+  Kalau belum ada rincian kulakan per barang, pakai rata-rata biasa dan diberi keterangan.
+- Saldo laci, uang di Ibu, sisa utang per supplier.
+- Perkiraan nilai barang = stok opname terakhir + kulakan sejak itu - HPP perkiraan sejak itu.
+
+### 5.4 Struktur kode (persis pola `viteTS/`)
+```
+backend/src/
+  server.ts               helmet, cors, rate limit, 404, error handler
+  config/database.ts      pool mysql2
+  routes/xxxRoutes.ts
+  controllers/xxxController.ts   class static + Zod safeParse + parseId
+  models/xxxModel.ts             class static + SQL murni
+  models/services/        rumus
+backend/tests/            vitest
+frontend/
+  index.html, tutup-hari.html, laporan.html, barang.html, supplier.html,
+  stok-opname.html, data-lama.html, cetak-harga.html
+  src/<halaman>.ts        5 bagian berkomentar seperti player.ts
+  src/umum.ts             fungsi kecil yang dipakai semua halaman (format Rupiah, escapeHtml, API_URL)
+  src/umum.css            gaya dasar huruf besar (aturan bagian 4), supaya tidak disalin 8 kali
+```
+Satu-satunya beda dari template: `umum.ts` dan `umum.css`, supaya aturan tampilan sama di semua halaman.
+Gaya khusus tiap halaman tetap di `<style>` halaman itu.
+
+### 5.5 Urutan pengerjaan (tiap langkah di-commit dan dicatat)
+| Langkah | Isi | Bisa dicek pengguna |
+|---|---|---|
+| 0 | Tandai versi lama dengan git tag `v1-antigravity`, kosongkan `backend/` & `frontend/` | Versi lama bisa dikembalikan kapan saja |
+| 1 | Database + backend dasar + rumus + unit test | `npm test` lulus (1,5 juta & 24%) |
+| 2 | Beranda + **Tutup Hari** | **Berhenti di sini, pengguna mencoba dulu** (kalau bisa bersama Ibu) |
+| 3 | Barang + Supplier & Utang | |
+| 4 | Laporan | |
+| 5 | Stok Opname + Data Lama + Cetak Harga | |
+| 6 | Perbarui `README.md`, `MANUAL_BOOK_APLIKASI_TOKO.txt`, `AGENTS.md` | |
+
+### 5.6 Catatan
+- Tanpa login: siapa pun di Wi-Fi yang sama bisa membuka aplikasi. Aman untuk dipakai di rumah, jangan dibuka ke internet.
+- `05_PROMPT_ANTIGRAVITY.md` dan `02_SOLUSI_TOKO.md` bagian 10 (EJS) menjadi tidak sesuai. Akan diberi catatan di langkah 6.

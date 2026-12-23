@@ -20,6 +20,17 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Plan final buat ulang
+**Dikerjakan:**
+- Mencatat keputusan pengguna: gaya viteTS, kasbon tidak masuk sistem, tanpa login, Claude yang mengerjakan.
+- Menulis rencana kerja final di `RENCANA_BUAT_ULANG.md` bagian 5 (8 halaman, database, rumus, struktur kode, urutan langkah).
+
+**File diubah:**
+- `RENCANA_BUAT_ULANG.md`, `CATATAN_KERJA.md`
+
+**Belum selesai / Untuk AI berikutnya:**
+- Menunggu persetujuan pengguna untuk mulai langkah 0.
+
 ### 2026-12-23 — [Claude] — Revisi rencana: dicocokkan dengan diskusi awal
 **Dikerjakan:**
 - Membaca riwayat chat diskusi awal di folder `projeck uRG` (20-21 Desember 2026).
