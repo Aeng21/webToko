@@ -20,6 +20,20 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Tulisan diperbesar, warna pudar digelapkan
+**Dikerjakan:**
+- Pengguna mengeluh tulisan kecil dan pudar lagi setelah rombakan tampilan. Hiasan (breadcrumb, footer, grafik, dll) tetap, sesuai permintaan.
+- Huruf dasar 15px -> 16px. Semua ukuran di bawah 14px (0.75-0.87rem, 26 tempat) dinaikkan ke 0.875rem (14px).
+- Warna digelapkan: `--tinta-2` #3b4842, `--tinta-3` #4e5c54, placeholder #6b7a72, teks sidebar pudar #b4d0c0 / #c4dccd.
+- Dicek lewat screenshot Edge headless (1440px dan 520px). `npm run build` lulus.
+
+**File diubah:**
+- `frontend/src/umum.css`, `frontend/index.html`, `frontend/tutup-hari.html`, `frontend/data-lama.html`, `AGENTS.md`
+
+**Untuk AI berikutnya:**
+- Aturan: tidak ada tulisan di bawah 14px (0.875rem), jangan pakai abu-abu lebih muda dari `--tinta-3`.
+- Screenshot Edge headless di bawah ~500px terlihat terpotong di kanan; itu batas lebar jendela headless, di 520px normal. Belum dicek di HP sungguhan.
+
 ### 2026-12-23 — [Claude] — Rombak tampilan: web modern, sidebar, tema hijau tua, "Berkah Jaya"
 **Dikerjakan:**
 - Permintaan pengguna: tampilan seperti web modern (sidebar buka/tutup, header, footer), ukuran normal (tidak kebesaran),

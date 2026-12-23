@@ -1,7 +1,7 @@
 /* ==========================================================
    Gaya dasar semua halaman - Toko Berkah Jaya
    Tema hijau tua, tata letak aplikasi web: sidebar + header + footer.
-   Ukuran normal (huruf 15px), tanpa CDN, font bawaan perangkat.
+   Ukuran normal (huruf 16px, paling kecil 14px), tanpa CDN, font bawaan perangkat.
    ========================================================== */
 
 :root {
@@ -15,8 +15,8 @@
   --aksen: #4ade80;
 
   --tinta: #1a2620;
-  --tinta-2: #4b5a52;
-  --tinta-3: #6b7a72;
+  --tinta-2: #3b4842;
+  --tinta-3: #4e5c54;
   --kertas: #fff;
   --latar: #f3f5f4;
   --garis: #e2e8e4;
@@ -41,7 +41,7 @@
 }
 
 html {
-  font-size: 15px;
+  font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -139,9 +139,9 @@ a {
 
 .brand-teks small {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 400;
-  color: #9fbfad;
+  color: #c4dccd;
 }
 
 .nav {
@@ -152,9 +152,9 @@ a {
 
 .nav-grup {
   padding: 16px 10px 6px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #7fa08d;
+  color: #b4d0c0;
   white-space: nowrap;
 }
 
@@ -197,8 +197,8 @@ a {
 
 .sidebar-bawah {
   padding: 14px 18px;
-  font-size: 0.8rem;
-  color: #7fa08d;
+  font-size: 0.875rem;
+  color: #b4d0c0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   white-space: nowrap;
 }
@@ -270,7 +270,7 @@ body.sidebar-kecil .brand {
 }
 
 .remah {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--tinta-3);
 }
 
@@ -289,7 +289,7 @@ body.sidebar-kecil .brand {
   border-radius: 999px;
   background: var(--latar);
   border: 1px solid var(--garis);
-  font-size: 0.87rem;
+  font-size: 0.875rem;
   color: var(--tinta-2);
   white-space: nowrap;
 }
@@ -325,7 +325,7 @@ body.sidebar-kecil .brand {
   flex-wrap: wrap;
   gap: 8px;
   padding: 16px 24px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--tinta-3);
   border-top: 1px solid var(--garis);
   background: var(--kertas);
@@ -510,7 +510,7 @@ body.sidebar-kecil .brand {
 }
 
 .statistik .judul-stat {
-  font-size: 0.87rem;
+  font-size: 0.875rem;
   color: var(--tinta-2);
 }
 
@@ -521,7 +521,7 @@ body.sidebar-kecil .brand {
 }
 
 .statistik .sub-stat {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--tinta-3);
 }
 
@@ -530,7 +530,7 @@ body.sidebar-kecil .brand {
 .ikon-bulat.biru { background: var(--biru-50); color: var(--biru); }
 
 .keterangan {
-  font-size: 0.87rem;
+  font-size: 0.875rem;
   color: var(--tinta-2);
 }
 
@@ -609,7 +609,7 @@ button:disabled {
 .btn-kecil {
   min-height: 32px;
   padding: 4px 10px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 /* ==========================================================
@@ -652,7 +652,7 @@ textarea:focus {
 }
 
 input::placeholder {
-  color: #94a39a;
+  color: #6b7a72;
 }
 
 input[type='file'] {
@@ -753,7 +753,7 @@ td {
 
 th {
   background: var(--latar);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--tinta-2);
   white-space: nowrap;
@@ -842,7 +842,7 @@ td.aksi button + button {
 .label-pasti {
   display: inline-block;
   padding: 2px 10px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   border-radius: 999px;
 }
