@@ -108,7 +108,7 @@ function renderLaporan(d: Laporan) {
             <div class="angka-besar">${formatRupiah(l.laba_bersih)}</div>
             <p class="keterangan">Untung bersih (setelah biaya toko)</p>
             ${baris('Penjualan', formatRupiah(l.penjualan))}
-            ${baris(`Modal barang yang terjual (${100 - d.margin.margin_persen}%)`, '− ' + formatRupiah(l.hpp))}
+            ${baris(`Modal barang yang terjual (${Math.round((100 - d.margin.margin_persen) * 10) / 10}%)`, '− ' + formatRupiah(l.hpp))}
             ${baris(`Untung kotor (${d.margin.margin_persen}%)`, formatRupiah(l.laba_kotor), 'baris-total')}
             ${baris('Biaya toko', '− ' + formatRupiah(l.biaya_toko))}
             ${baris('Untung bersih', formatRupiah(l.laba_bersih), 'baris-total')}

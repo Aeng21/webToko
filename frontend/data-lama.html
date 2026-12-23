@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Lama</title>
+    <style>
+        .baris-isi {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .kepala-isi {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .tombol-baris {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="backLink">← Kembali ke Beranda</a>
+        <h1>📒 Data Lama</h1>
+        <p>Untuk memindahkan catatan buku Ibu (setoran malam) sebelum memakai aplikasi.
+            Data ini ditandai <b>"data lama, tanpa rincian pengeluaran"</b> dan tidak dihitung sebagai penjualan.</p>
+
+        <div class="kartu">
+            <h2>Isi banyak tanggal sekaligus</h2>
+            <p class="keterangan">Isi tanggal pertama, tanggal berikutnya terisi otomatis. Baris yang setorannya kosong tidak disimpan.</p>
+            <div class="kepala-isi"><span>Tanggal</span><span>Setoran</span></div>
+            <div id="daftarIsi"></div>
+            <div class="tombol-baris">
+                <button type="button" class="btn-biasa" id="btnTambahBaris">+ Tambah 7 baris</button>
+                <button type="button" class="btn-simpan" id="btnSimpan">Simpan Semua</button>
+            </div>
+        </div>
+
+        <div class="kartu">
+            <h2>Data lama tersimpan</h2>
+            <p id="ringkasan"></p>
+            <div class="tabel-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th class="angka">Setoran</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyDataLama"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/data-lama.ts"></script>
+</body>
+
+</html>

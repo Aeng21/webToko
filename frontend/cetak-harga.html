@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cetak Daftar Harga</title>
+    <style>
+        .lembar {
+            background: #fff;
+            border: 2px solid #9aa0a6;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .lembar h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin: 0 0 16px;
+        }
+
+        .kelompok {
+            break-inside: avoid;
+            margin-bottom: 18px;
+        }
+
+        .kelompok h2 {
+            font-size: 1.5rem;
+            background: #111;
+            color: #fff;
+            padding: 6px 12px;
+            margin: 0 0 6px;
+        }
+
+        .harga-baris {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 1.4rem;
+            padding: 8px 4px;
+            border-bottom: 2px dotted #444;
+        }
+
+        .harga-baris .harga {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .pengaturan-cetak {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .pengaturan-cetak label {
+            margin: 0;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+
+            .container {
+                max-width: none;
+                padding: 0;
+            }
+
+            .lembar {
+                border: none;
+                padding: 0;
+                columns: 2;
+                column-gap: 24px;
+            }
+
+            .lembar h1 {
+                column-span: all;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="backLink no-print">← Kembali ke Beranda</a>
+        <div class="kartu no-print">
+            <h2>🖨️ Cetak daftar harga</h2>
+            <p>Harga diambil dari menu Barang &amp; Harga. Tempel di toko supaya Bapak tidak lupa harga.</p>
+            <div class="pengaturan-cetak">
+                <input type="checkbox" id="pakaiSatuan" checked />
+                <label for="pakaiSatuan">Tampilkan satuan (per pcs, per pak, ...)</label>
+            </div>
+            <button type="button" class="btn-penuh" id="btnCetak">Cetak</button>
+        </div>
+
+        <div class="lembar">
+            <h1>DAFTAR HARGA</h1>
+            <div id="isiHarga"><p>Memuat...</p></div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/cetak-harga.ts"></script>
+</body>
+
+</html>
