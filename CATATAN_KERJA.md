@@ -20,6 +20,26 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Huruf 18px, sidebar tidak bergeser, cek HP & manual book
+**Dikerjakan:**
+- Huruf dasar 16px -> **18px**, paling kecil **16px** (`0.889rem`). Judul di header HP 1.1rem.
+- Sidebar diciutkan: judul grup tidak lagi `display:none` tapi `visibility:hidden`, jadi ikon tetap di posisi yang sama
+  dengan menu saat sidebar dibuka. Di HP (<1024px) judul grup dipaksa tampil.
+- Tombol "Tutup Hari" di header HP sekarang bertulisan (ikonnya yang disembunyikan).
+- Teks yang bergantung letak ("form di kiri", "di bawah") diganti nama form.
+- Semua 8 halaman dicek di lebar 375px dan 360px lewat iframe (cara ini menghindari batas lebar jendela Edge headless).
+- Manual book dicocokkan dengan layar: Laragon (bukan XAMPP), sidebar ikon, label "Utang sebelum pakai aplikasi",
+  letak "Cetak laporan", letak "Daftar barang".
+
+**File diubah:**
+- `frontend/src/umum.css`, semua `frontend/*.html` yang punya ukuran huruf kecil, `frontend/src/barang.ts`,
+  `frontend/src/supplier.ts`, `frontend/src/stok-opname.ts`, `MANUAL_BOOK_APLIKASI_TOKO.txt`, `AGENTS.md`
+
+**Untuk AI berikutnya:**
+- Aturan: huruf dasar 18px, tidak ada tulisan di bawah 16px (0.889rem).
+- Cek tampilan HP: bungkus halaman dalam `<iframe style="width:375px">` lalu screenshot, jangan `--window-size` < 500.
+- Grafik 7 hari di Beranda belum dicek dengan data sungguhan (database kosong); angka memakai format pendek "1,5 jt".
+
 ### 2026-12-23 — [Claude] — Tulisan diperbesar, warna pudar digelapkan
 **Dikerjakan:**
 - Pengguna mengeluh tulisan kecil dan pudar lagi setelah rombakan tampilan. Hiasan (breadcrumb, footer, grafik, dll) tetap, sesuai permintaan.

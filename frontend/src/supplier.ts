@@ -98,7 +98,7 @@ async function loadRiwayat(id: number) {
 function renderData() {
     totalUtang.textContent = formatRupiah(semuaSupplier.reduce((t, s) => t + s.sisa, 0));
     if (semuaSupplier.length === 0) {
-        daftarSupplier.innerHTML = '<p class="keterangan">Belum ada supplier. Tambahkan lewat form di kiri.</p>';
+        daftarSupplier.innerHTML = '<p class="keterangan">Belum ada supplier. Tambahkan lewat form Tambah supplier.</p>';
         return;
     }
     // Yang masih punya utang ditaruh di atas

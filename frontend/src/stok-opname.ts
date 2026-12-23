@@ -53,7 +53,7 @@ async function deleteData(id: string) {
 // ==========================================
 function renderPerkiraan(p: Perkiraan) {
     if (p.nilai_barang === null) {
-        perkiraanSekarang.innerHTML = '<p>Belum bisa dihitung karena belum pernah stok opname. Catat hasil hitung pertama di bawah.</p>';
+        perkiraanSekarang.innerHTML = '<p>Belum bisa dihitung karena belum pernah stok opname. Isi form Catat hasil hitung dulu.</p>';
         return;
     }
     perkiraanSekarang.innerHTML = `

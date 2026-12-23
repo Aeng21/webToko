@@ -65,7 +65,7 @@ Diskusi awal soal masalah & solusi berlangsung dengan Claude di folder `C:\Users
   (5 bagian berkomentar seperti `viteTS/frontend/src/player.ts`). CSS sendiri di `src/umum.css` + `<style>` halaman. **Tanpa Tailwind / CDN.** Port `2000`.
 - **Database**: MySQL `toko_plastik_v2` (skema di `backend/sql/schema.sql`), zona waktu `Asia/Jakarta`. **Semua uang = INT Rupiah, jangan pernah float.**
 - **Tampilan** (keputusan pengguna 2026-12-23, menggantikan aturan huruf besar di `RENCANA_BUAT_ULANG.md` bagian 4):
-  gaya aplikasi web modern, nama toko **Berkah Jaya**, tema **hijau tua**, ukuran normal (huruf dasar 16px, **tidak ada tulisan di bawah 14px**, tanpa abu-abu pudar), sidebar yang bisa
+  gaya aplikasi web modern, nama toko **Berkah Jaya**, tema **hijau tua**, huruf dasar **18px**, **tidak ada tulisan di bawah 16px**, tanpa abu-abu pudar, sidebar yang bisa
   buka/tutup + header + footer (`src/layout.ts`), isi selebar layar. Setiap halaman: `<body data-halaman data-judul>` + `<div class="konten">`.
 - **Test**: Vitest di `backend/tests/`.
 

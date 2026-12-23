@@ -109,7 +109,7 @@ function renderData() {
     daftarKategori.innerHTML = kategori.map((k) => `<option value="${escapeHtml(k)}"></option>`).join('');
 
     if (data.length === 0) {
-        tbody.innerHTML = `<p>${semuaBarang.length ? 'Tidak ada barang yang cocok.' : 'Belum ada barang. Tambahkan lewat form di kiri.'}</p>`;
+        tbody.innerHTML = `<p>${semuaBarang.length ? 'Tidak ada barang yang cocok.' : 'Belum ada barang. Tambahkan lewat form Tambah barang.'}</p>`;
         return;
     }
     tbody.innerHTML = `

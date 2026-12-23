@@ -1,7 +1,7 @@
 /* ==========================================================
    Gaya dasar semua halaman - Toko Berkah Jaya
    Tema hijau tua, tata letak aplikasi web: sidebar + header + footer.
-   Ukuran normal (huruf 16px, paling kecil 14px), tanpa CDN, font bawaan perangkat.
+   Huruf dasar 18px, paling kecil 16px, tanpa CDN, font bawaan perangkat.
    ========================================================== */
 
 :root {
@@ -41,7 +41,7 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 18px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -139,7 +139,7 @@ a {
 
 .brand-teks small {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   font-weight: 400;
   color: #c4dccd;
 }
@@ -152,7 +152,7 @@ a {
 
 .nav-grup {
   padding: 16px 10px 6px;
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   font-weight: 600;
   color: #b4d0c0;
   white-space: nowrap;
@@ -197,7 +197,7 @@ a {
 
 .sidebar-bawah {
   padding: 14px 18px;
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   color: #b4d0c0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   white-space: nowrap;
@@ -222,9 +222,14 @@ body.sidebar-kecil .utama {
 }
 
 body.sidebar-kecil .nav-teks,
-body.sidebar-kecil .brand-teks,
-body.sidebar-kecil .nav-grup {
+body.sidebar-kecil .brand-teks {
   display: none;
+}
+
+/* Judul grup disembunyikan tapi tempatnya tetap,
+   supaya ikon menu tidak bergeser saat sidebar dibuka/ditutup */
+body.sidebar-kecil .nav-grup {
+  visibility: hidden;
 }
 
 body.sidebar-kecil .nav-item {
@@ -270,7 +275,7 @@ body.sidebar-kecil .brand {
 }
 
 .remah {
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   color: var(--tinta-3);
 }
 
@@ -289,7 +294,7 @@ body.sidebar-kecil .brand {
   border-radius: 999px;
   background: var(--latar);
   border: 1px solid var(--garis);
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   color: var(--tinta-2);
   white-space: nowrap;
 }
@@ -325,7 +330,7 @@ body.sidebar-kecil .brand {
   flex-wrap: wrap;
   gap: 8px;
   padding: 16px 24px;
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   color: var(--tinta-3);
   border-top: 1px solid var(--garis);
   background: var(--kertas);
@@ -359,6 +364,7 @@ body.sidebar-kecil .brand {
   body.sidebar-kecil .brand-teks,
   body.sidebar-kecil .nav-grup {
     display: block;
+    visibility: visible;
   }
 
   body.sidebar-kecil .nav-item {
@@ -387,12 +393,21 @@ body.sidebar-kecil .brand {
     display: none;
   }
 
-  .btn-topbar span {
+  /* Di HP tombol Tutup Hari tetap bertulisan (ikon disembunyikan supaya muat) */
+  .btn-topbar .ikon {
     display: none;
   }
 
   .btn-topbar {
     padding: 0 12px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .topbar-judul h1 {
+    font-size: 1.1rem;
   }
 }
 
@@ -510,7 +525,7 @@ body.sidebar-kecil .brand {
 }
 
 .statistik .judul-stat {
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   color: var(--tinta-2);
 }
 
@@ -521,7 +536,7 @@ body.sidebar-kecil .brand {
 }
 
 .statistik .sub-stat {
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   color: var(--tinta-3);
 }
 
@@ -530,7 +545,7 @@ body.sidebar-kecil .brand {
 .ikon-bulat.biru { background: var(--biru-50); color: var(--biru); }
 
 .keterangan {
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   color: var(--tinta-2);
 }
 
@@ -609,7 +624,7 @@ button:disabled {
 .btn-kecil {
   min-height: 32px;
   padding: 4px 10px;
-  font-size: 0.875rem;
+  font-size: 0.889rem;
 }
 
 /* ==========================================================
@@ -753,7 +768,7 @@ td {
 
 th {
   background: var(--latar);
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   font-weight: 600;
   color: var(--tinta-2);
   white-space: nowrap;
@@ -842,7 +857,7 @@ td.aksi button + button {
 .label-pasti {
   display: inline-block;
   padding: 2px 10px;
-  font-size: 0.875rem;
+  font-size: 0.889rem;
   font-weight: 600;
   border-radius: 999px;
 }

@@ -20,7 +20,7 @@ Isi:
 ------------------------------------------------------------
 1. MEMBUKA APLIKASI
 ------------------------------------------------------------
-Laptop : nyalakan MySQL (XAMPP), buka folder aplikasi,
+Laptop : nyalakan MySQL (Laragon), buka folder aplikasi,
          jalankan  npm run dev , lalu buka  http://localhost:2000
 HP     : laptop harus menyala dan aplikasi sudah jalan.
          HP dan laptop pakai Wi-Fi yang sama.
@@ -28,8 +28,10 @@ HP     : laptop harus menyala dan aplikasi sudah jalan.
          Simpan ke layar utama HP supaya tinggal sentuh.
 
 Semua menu ada di SIDEBAR hijau di kiri. Tombol ☰ di kiri atas untuk
-membuka / menutup sidebar (di HP sidebar tersembunyi, tekan ☰ dulu).
-Tombol hijau "Tutup Hari" selalu ada di kanan atas.
+membuka / menutup sidebar. Di laptop, sidebar yang ditutup tetap
+menampilkan ikon menunya. Di HP sidebar tersembunyi, tekan ☰ dulu.
+Tombol hijau "Tutup Hari" ada di kanan atas setiap halaman
+(kecuali saat sedang di halaman Tutup Hari).
 
 
 ------------------------------------------------------------
@@ -123,7 +125,7 @@ Contoh:
 - Menu "Supplier & Utang" untuk MELIHAT: sisa utang tiap toko,
   jatuh tempo, dan "Riwayat" ambil & bayar.
 - Utang yang sudah ada SEBELUM pakai aplikasi: isi di kotak
-  "Utang yang sudah ada sebelum pakai aplikasi" saat menambah toko.
+  "Utang sebelum pakai aplikasi" saat menambah toko.
 - Beranda memberi tanda merah kalau ada utang jatuh tempo
   3 hari lagi atau sudah lewat.
 
@@ -153,14 +155,15 @@ PASTI     = benar selama semua uang keluar dicatat.
 PERKIRAAN = tebakan dari harga barang. Makin lengkap harga di menu
             Barang, makin tepat.
 
-Tombol "Cetak laporan" ada di bawah.
+Tombol "Cetak laporan" ada di atas, di bawah judul tanggal.
 
 
 ------------------------------------------------------------
 7. BARANG & HARGA  (biasanya oleh Anak)
 ------------------------------------------------------------
 - Isi nama, kategori, satuan, harga modal (beli), harga jual.
-  Tekan "Tambah barang". Daftar barang tampil di tabel sebelah kanan.
+  Tekan "Tambah barang". Barang tampil di "Daftar barang"
+  (sebelah kanan di laptop, di bawah form di HP).
 - Harga berubah? Tekan "Ubah". Harga lama tersimpan otomatis
   (lihat "Riwayat").
 - Cukup isi barang yang paling sering dijual dulu.
