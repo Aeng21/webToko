@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toko Plastik - Beranda</title>
+    <style>
+        .judul-toko {
+            margin-bottom: 4px;
+        }
+
+        .btn-tutup-hari {
+            width: 100%;
+            min-height: 88px;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .menu .tombol {
+            min-height: 96px;
+            font-size: 1.05rem;
+            flex-direction: column;
+            background: #fff;
+            color: #111;
+            border: 2px solid #111;
+        }
+
+        .menu .ikon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .daftar-hari {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .daftar-hari .tombol {
+            background: #fff;
+            color: #111;
+            border-color: #8a6100;
+            min-height: 48px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 380px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="judul-toko">🏪 Toko Plastik</h1>
+        <p class="keterangan" id="teksHariIni"></p>
+
+        <div id="pesanMuat" class="pesan pesan-peringatan">Memuat...</div>
+
+        <!-- Saat pertama kali dipakai -->
+        <div id="bagianAwal" class="kartu tersembunyi">
+            <h2>Mulai pakai aplikasi</h2>
+            <p>Isi sekali saja. Hitung dulu uang yang ada sekarang.</p>
+            <form id="formAwal">
+                <div class="form-group">
+                    <label for="recehAwal">Receh di laci toko sekarang</label>
+                    <input type="text" id="recehAwal" placeholder="0" />
+                </div>
+                <div class="form-group">
+                    <label for="uangAwalIbu">Uang toko yang dipegang Ibu sekarang</label>
+                    <input type="text" id="uangAwalIbu" placeholder="0" />
+                </div>
+                <div class="form-group">
+                    <label for="tanggalMulai">Mulai mencatat tanggal</label>
+                    <input type="date" id="tanggalMulai" required />
+                </div>
+                <button type="submit" class="btn-simpan btn-penuh">Simpan dan Mulai</button>
+            </form>
+        </div>
+
+        <!-- Beranda biasa -->
+        <div id="bagianUtama" class="tersembunyi">
+            <a href="tutup-hari.html" class="tombol btn-simpan btn-tutup-hari" id="btnTutupHari">🌙 TUTUP HARI INI</a>
+
+            <div id="kotakUtang"></div>
+            <div id="kotakBelumDitutup"></div>
+
+            <div class="kartu">
+                <h2>Penjualan terakhir</h2>
+                <div id="penjualanTerakhir"></div>
+            </div>
+
+            <div class="kartu">
+                <h2>Menu</h2>
+                <div class="menu">
+                    <a href="laporan.html" class="tombol"><span class="ikon">📊</span>Laporan</a>
+                    <a href="supplier.html" class="tombol"><span class="ikon">🧾</span>Supplier &amp; Utang</a>
+                    <a href="barang.html" class="tombol"><span class="ikon">📦</span>Barang &amp; Harga</a>
+                    <a href="stok-opname.html" class="tombol"><span class="ikon">🔢</span>Stok Opname</a>
+                    <a href="data-lama.html" class="tombol"><span class="ikon">📒</span>Data Lama</a>
+                    <a href="cetak-harga.html" class="tombol"><span class="ikon">🖨️</span>Cetak Harga</a>
+                </div>
+            </div>
+
+            <div class="kartu">
+                <h2>Uang sekarang</h2>
+                <div class="baris-angka"><span>Di laci toko (receh)</span><span class="nilai" id="saldoLaci"></span></div>
+                <div class="baris-angka"><span>Dipegang Ibu</span><span class="nilai" id="saldoIbu"></span></div>
+                <div class="baris-angka"><span>QRIS (di rekening)</span><span class="nilai" id="saldoQris"></span></div>
+                <div class="baris-angka"><span>Utang ke supplier</span><span class="nilai" id="totalUtang"></span></div>
+            </div>
+
+            <button type="button" class="btn-biasa btn-penuh" id="btnUbahAwal">Ubah uang awal</button>
+        </div>
+    </div>
+
+    <!-- MODAL UBAH UANG AWAL -->
+    <div class="modal-overlay" id="modalAwal">
+        <div class="modal-card">
+            <button type="button" class="close-btn" id="modalClose" aria-label="Tutup">&times;</button>
+            <h3>Ubah uang awal</h3>
+            <p class="keterangan">Hanya untuk membetulkan angka saat mulai pakai aplikasi.</p>
+            <form id="formUbahAwal">
+                <div class="form-group">
+                    <label for="recehAwalEdit">Receh di laci saat mulai</label>
+                    <input type="text" id="recehAwalEdit" />
+                </div>
+                <div class="form-group">
+                    <label for="uangAwalIbuEdit">Uang dipegang Ibu saat mulai</label>
+                    <input type="text" id="uangAwalIbuEdit" />
+                </div>
+                <div class="form-group">
+                    <label for="tanggalMulaiEdit">Tanggal mulai</label>
+                    <input type="date" id="tanggalMulaiEdit" required />
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-biasa" id="btnBatalAwal">Batal</button>
+                    <button type="submit" class="btn-simpan">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/src/beranda.ts"></script>
+</body>
+
+</html>
