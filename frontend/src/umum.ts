@@ -1,7 +1,7 @@
 // ==========================================
 // Fungsi kecil yang dipakai semua halaman
 // ==========================================
-import './umum.css';
+// umum.css dipasang lewat <link> di <head> tiap halaman (supaya tidak ada kedipan tanpa CSS)
 import { pasangLayout } from './layout';
 
 pasangLayout();

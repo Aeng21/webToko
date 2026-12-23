@@ -66,7 +66,7 @@ export function pasangLayout(): void {
     const judul = body.dataset.judul ?? NAMA_TOKO;
     const keterangan = body.dataset.keterangan ?? '';
     const konten = document.querySelector('.konten');
-    if (!konten) return;
+    if (!konten) { body.classList.add('layout-siap'); return; }
 
     document.title = `${judul} - ${NAMA_TOKO}`;
     if (localStorage.getItem(KUNCI_SIDEBAR) === '1') body.classList.add('sidebar-kecil');
@@ -138,6 +138,7 @@ export function pasangLayout(): void {
 
     body.prepend(app);
     (app.querySelector('.isi') as HTMLElement).appendChild(konten);
+    body.classList.add('layout-siap');
 
     // Sidebar di laptop: ciutkan / lebarkan, diingat di localStorage
     const btnSidebar = app.querySelector('#btnSidebar') as HTMLButtonElement;

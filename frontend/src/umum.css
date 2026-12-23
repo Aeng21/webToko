@@ -41,6 +41,12 @@
   box-sizing: border-box;
 }
 
+/* Halaman disembunyikan sebentar sampai layout.ts selesai memasang sidebar/header/menu bawah,
+   supaya tidak terlihat "web rusak" sekejap saat refresh */
+body:not(.layout-siap) {
+  visibility: hidden;
+}
+
 html {
   font-size: 18px;
   -webkit-text-size-adjust: 100%;

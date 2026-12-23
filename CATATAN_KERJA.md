@@ -20,6 +20,18 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Hilangkan kedipan "web tanpa CSS" saat refresh
+**Dikerjakan:**
+- Penyebab 1: `umum.css` di-import dari `umum.ts`, jadi di mode dev CSS baru masuk setelah JS jalan. Sekarang dipasang
+  lewat `<link rel="stylesheet" href="/src/umum.css">` di `<head>` tiap halaman (setelah `<style>` halaman, urutan sama
+  seperti sebelumnya). Import di `umum.ts` dihapus.
+- Penyebab 2: sidebar/header/menu bawah dipasang JS. Sekarang `body:not(.layout-siap)` disembunyikan, dan
+  `pasangLayout()` menambah class `layout-siap` setelah kerangka terpasang.
+- **Halaman baru wajib** punya `<link rel="stylesheet" href="/src/umum.css">` di `<head>`.
+
+**File diubah:**
+- 8 file HTML halaman, `frontend/src/umum.ts`, `frontend/src/umum.css`, `frontend/src/layout.ts`, `CATATAN_KERJA.md`
+
 ### 2026-12-23 — [Claude] — Menu bawah 5 tombol, bilah Simpan, ukuran HP
 **Dikerjakan:**
 - Menu bawah HP jadi 5 tombol: Tutup Hari, Laporan, **Beranda (tengah, lingkaran hijau menonjol)**, Barang, Lainnya.
