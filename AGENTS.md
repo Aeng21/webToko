@@ -32,6 +32,13 @@ Antigravity lewat `.agent/rules/kolaborasi.md`. Kalau aturan berubah, ubah DI SI
 
 ---
 
+## Fokus Saat Ini
+1. **Sekarang:** selesaikan pencatatan Ibu dengan metode perhitungan (Tahap 1, tanpa AI).
+   Rencana kerjanya di `RENCANA_BUAT_ULANG.md` bagian 5.
+2. **Nanti:** metode komputasi / AI untuk sisi Ayah (cerita Ayah → catatan, Tahap 2). Jangan dikerjakan sekarang,
+   cukup siapkan tempat datanya (`sumber`, `status`, `log_cerita_ai`).
+3. `01_MASALAH_TOKO.md`, `02_SOLUSI_TOKO.md`, `03_PEGANGAN_METODE_LABA_KOTOR.txt` **jangan diubah** tanpa izin pengguna.
+
 ## Tentang Proyek
 
 Aplikasi pencatatan keuangan **toko plastik di pasar tradisional** (Tahap 1, tanpa AI).
