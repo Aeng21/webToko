@@ -131,11 +131,19 @@ a {
   display: grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
+  padding: 4px;
   border-radius: 10px;
-  background: var(--aksen);
-  color: var(--hijau-900);
+  background: #fff;
+  overflow: hidden;
+}
+
+.logo-gambar {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-teks b {
@@ -385,9 +393,11 @@ body.sidebar-kecil .brand {
     flex-shrink: 0;
     width: 38px;
     height: 38px;
+    padding: 4px;
     border-radius: 10px;
-    background: var(--hijau-700);
-    color: #fff;
+    background: #fff;
+    border: 1px solid var(--garis);
+    overflow: hidden;
   }
 
   .isi {

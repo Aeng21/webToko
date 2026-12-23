@@ -102,7 +102,7 @@ export function pasangLayout(): void {
     app.innerHTML = `
       <aside class="sidebar no-print" id="sidebar">
         <a href="index.html" class="brand">
-          <span class="brand-logo">${ikon('toko', 22)}</span>
+          <span class="brand-logo"><img src="/logo.png" alt="Logo ${NAMA_TOKO}" class="logo-gambar" /></span>
           <span class="brand-teks"><b>${NAMA_TOKO}</b><small>Toko Plastik</small></span>
         </a>
         <nav class="nav">${menuHtml}</nav>
@@ -111,7 +111,7 @@ export function pasangLayout(): void {
       <div class="utama">
         <header class="topbar no-print">
           <button type="button" class="btn-ikon" id="btnSidebar" aria-label="Buka / tutup menu">${ikon('menu', 22)}</button>
-          <a href="index.html" class="topbar-logo" aria-label="${NAMA_TOKO}">${ikon('toko', 20)}</a>
+          <a href="index.html" class="topbar-logo" aria-label="${NAMA_TOKO}"><img src="/logo.png" alt="Logo ${NAMA_TOKO}" class="logo-gambar" /></a>
           <div class="topbar-judul">
             <div class="remah">${NAMA_TOKO} / ${judul}</div>
             <h1>${judul}</h1>

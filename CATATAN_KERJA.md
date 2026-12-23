@@ -20,6 +20,19 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Antigravity] — Ganti icon website (favicon) dan logo dengan logo BJ
+**Dikerjakan:**
+- Menyiapkan `frontend/public/logo.png` (latar transparan, rapi tanpa titik sisa di tepi bawah) dan `frontend/public/favicon.png` (persegi 256×256 berlatar putih bulat agar jelas di tab terang maupun gelap) dari gambar logo BJ yang dikirim pengguna.
+- Memasang `<link rel="icon">` dan `<link rel="apple-touch-icon">` ke `/favicon.png` di semua 8 file HTML halaman.
+- Mengganti ikon toko bawaan pada logo sidebar (`.brand-logo`) dan logo header HP (`.topbar-logo`) di `frontend/src/layout.ts` agar menampilkan `/logo.png`, serta menyesuaikan gaya wadah logo di `frontend/src/umum.css` (latar putih rapi).
+- `npm run build` lulus tanpa error, `logo.png` dan `favicon.png` ikut masuk ke `frontend/dist/`.
+
+**File diubah:**
+- `frontend/public/logo.png` (baru), `frontend/public/favicon.png` (baru), `frontend/src/layout.ts`, `frontend/src/umum.css`, 8 file `frontend/*.html`, `CATATAN_KERJA.md`
+
+**Belum selesai / Untuk AI berikutnya:**
+- Halaman baru wajib menyertakan `<link rel="icon" type="image/png" href="/favicon.png" />` dan `<link rel="apple-touch-icon" href="/favicon.png" />` di `<head>`.
+
 ### 2026-12-23 — [Claude] — Hilangkan kedipan "web tanpa CSS" saat refresh
 **Dikerjakan:**
 - Penyebab 1: `umum.css` di-import dari `umum.ts`, jadi di mode dev CSS baru masuk setelah JS jalan. Sekarang dipasang
