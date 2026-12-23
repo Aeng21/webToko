@@ -38,7 +38,9 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 **Untuk AI berikutnya:**
 - Halaman baru: `<body data-halaman="id" data-judul="..." data-keterangan="...">` + `<div class="konten">`, lalu tambahkan
-  menunya di array `MENU` di `layout.ts`. Catatan soal urutan CSS (umum.css dimuat setelah `<style>` halaman) masih berlaku.
+  menunya di array `MENU` di `layout.ts`.
+  Jangan gabungkan `&amp;` di atribut `<body>` dengan blok `<style>` di halaman yang sama: `vite build` gagal
+  ("No matching HTML proxy module"). Di barang.html gaya dipindah ke atribut style. Catatan soal urutan CSS (umum.css dimuat setelah `<style>` halaman) masih berlaku.
 - Dicek lewat screenshot Edge headless (1440px dan 520px) memakai data yang ada; tidak ada data uji yang ditambahkan.
 
 ### 2026-12-23 — [Claude] — Tampilan lebih modern (tema warna barang plastik)
