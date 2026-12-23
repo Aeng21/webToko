@@ -20,6 +20,18 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Analisis versi sekarang + rencana buat ulang
+**Dikerjakan:**
+- Menganalisis web buatan Antigravity (fitur, ukuran kode, ukuran huruf, warna) dan template `viteTS/`.
+- Menulis hasilnya di `RENCANA_BUAT_ULANG.md`: penilaian tiap fitur, gaya kode template, usulan 5 halaman, aturan tampilan untuk orang tua.
+
+**File diubah:**
+- `RENCANA_BUAT_ULANG.md` (baru), `CATATAN_KERJA.md`
+
+**Belum selesai / Untuk AI berikutnya:**
+- Pengguna belum memutuskan daftar fitur final (bagian 3 di `RENCANA_BUAT_ULANG.md`). **Jangan mulai membuat ulang sebelum diputuskan.**
+- Pengguna sempat memberi prompt ke Antigravity soal tulisan kecil. Prompt itu BELUM diterapkan dan tidak perlu diterapkan ke versi lama, karena akan dibuat ulang.
+
 ### 2026-12-23 — [Antigravity] — Konfirmasi aturan kolaborasi
 **Dikerjakan:**
 - Membaca `AGENTS.md` dan `CATATAN_KERJA.md`, serta memeriksa `git status` dan `git log`.
