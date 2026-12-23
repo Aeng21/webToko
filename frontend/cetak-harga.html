@@ -8,8 +8,8 @@
     <style>
         .lembar {
             background: #fff;
-            border: 2px solid #9aa0a6;
-            border-radius: 10px;
+            border: 1px solid var(--garis);
+            border-radius: var(--sudut-besar);
             padding: 20px;
         }
 
@@ -42,7 +42,7 @@
         }
 
         .harga-baris .harga {
-            font-weight: bold;
+            font-weight: 800;
             white-space: nowrap;
         }
 
@@ -83,8 +83,13 @@
 </head>
 
 <body>
+    <header class="appbar no-print">
+        <div class="appbar-isi">
+            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
+            <h1>Cetak Harga</h1>
+        </div>
+    </header>
     <div class="container">
-        <a href="index.html" class="backLink no-print">← Kembali ke Beranda</a>
         <div class="kartu no-print">
             <h2>🖨️ Cetak daftar harga</h2>
             <p>Harga diambil dari menu Barang &amp; Harga. Tempel di toko supaya Bapak tidak lupa harga.</p>

@@ -7,14 +7,14 @@
     <title>Supplier &amp; Utang</title>
     <style>
         .item-supplier {
-            border: 2px solid #777;
-            border-radius: 8px;
+            border: 1px solid var(--garis);
+            border-radius: var(--sudut);
             padding: 14px;
             margin-bottom: 12px;
         }
 
         .item-supplier.ada-utang {
-            border-color: #b3261e;
+            border-left: 8px solid var(--merah);
         }
 
         .item-supplier .atas {
@@ -22,7 +22,7 @@
             justify-content: space-between;
             gap: 10px;
             font-size: 1.1rem;
-            font-weight: bold;
+            font-weight: 800;
         }
 
         .item-supplier .aksi {
@@ -33,21 +33,25 @@
         }
 
         .lewat {
-            color: #b3261e;
-            font-weight: bold;
+            color: var(--merah);
+            font-weight: 800;
         }
 
         .total-utang {
             font-size: 1.3rem;
-            font-weight: bold;
+            font-weight: 800;
         }
     </style>
 </head>
 
 <body>
+    <header class="appbar ">
+        <div class="appbar-isi">
+            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
+            <h1>Supplier &amp; Utang</h1>
+        </div>
+    </header>
     <div class="container">
-        <a href="index.html" class="backLink">← Kembali ke Beranda</a>
-        <h1>🧾 Supplier &amp; Utang</h1>
 
         <div class="kartu">
             <div class="baris-angka"><span class="total-utang">Total utang</span><span class="total-utang" id="totalUtang">-</span></div>

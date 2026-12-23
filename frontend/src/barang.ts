@@ -16,7 +16,7 @@ const satuanTambah = document.getElementById('satuanTambah') as HTMLInputElement
 const modalTambah = document.getElementById('modalTambah') as HTMLInputElement;
 const jualTambah = document.getElementById('jualTambah') as HTMLInputElement;
 const cari = document.getElementById('cari') as HTMLInputElement;
-const tbody = document.getElementById('tbodyBarang') as HTMLTableSectionElement;
+const tbody = document.getElementById('tbodyBarang') as HTMLDivElement;
 const daftarKategori = document.getElementById('daftarKategori') as HTMLDataListElement;
 
 const modalOverlay = document.getElementById('modalEdit') as HTMLDivElement;
@@ -109,23 +109,24 @@ function renderData() {
     daftarKategori.innerHTML = kategori.map((k) => `<option value="${escapeHtml(k)}"></option>`).join('');
 
     if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">${semuaBarang.length ? 'Tidak ada yang cocok' : 'Belum ada barang'}</td></tr>`;
+        tbody.innerHTML = `<p>${semuaBarang.length ? 'Tidak ada barang yang cocok.' : 'Belum ada barang. Tambahkan lewat form di atas.'}</p>`;
         return;
     }
     tbody.innerHTML = data.map((b) => `
-      <tr>
-        <td><b>${escapeHtml(b.nama)}</b><br /><span class="keterangan">${escapeHtml(b.kategori)} · ${escapeHtml(b.satuan)}</span></td>
-        <td class="angka">${formatRupiah(b.harga_modal)}</td>
-        <td class="angka">${formatRupiah(b.harga_jual)}</td>
-        <td class="angka">${persenUntung(b)}</td>
-        <td>
-          <div class="aksi-tabel">
-            <button class="btn-kecil edit-btn" data-id="${b.id}">Ubah</button>
-            <button class="btn-kecil btn-biasa riwayat-btn" data-id="${b.id}">Riwayat</button>
-            <button class="btn-kecil btn-hapus delete-btn" data-id="${b.id}">Hapus</button>
-          </div>
-        </td>
-      </tr>`).join('');
+      <div class="item-barang">
+        <div class="atas"><span>${escapeHtml(b.nama)}</span><span>${persenUntung(b)}</span></div>
+        <div class="keterangan">${escapeHtml(b.kategori)} · per ${escapeHtml(b.satuan)}</div>
+        <div class="harga">
+          <div>Modal<b>${formatRupiah(b.harga_modal)}</b></div>
+          <div>Jual<b>${formatRupiah(b.harga_jual)}</b></div>
+          <div>Untung<b>${formatRupiah(b.harga_jual - b.harga_modal)}</b></div>
+        </div>
+        <div class="aksi">
+          <button class="btn-kecil edit-btn" data-id="${b.id}">Ubah</button>
+          <button class="btn-kecil btn-biasa riwayat-btn" data-id="${b.id}">Riwayat</button>
+          <button class="btn-kecil btn-hapus delete-btn" data-id="${b.id}">Hapus</button>
+        </div>
+      </div>`).join('');
 
     document.querySelectorAll('.edit-btn').forEach((btn) => {
         btn.addEventListener('click', () => openEditModal(Number((btn as HTMLButtonElement).dataset.id)));

@@ -78,7 +78,7 @@ async function simpanPengaturan(data: Pengaturan) {
 // 3. FUNGSI UI & TAMPILAN
 // ==========================================
 function renderData(d: DataBeranda) {
-    teksHariIni.textContent = 'Hari ini: ' + formatTanggal(d.hari_ini);
+    teksHariIni.textContent = formatTanggal(d.hari_ini);
 
     if (!d.sudah_diatur) {
         bagianAwal.classList.remove('tersembunyi');
@@ -90,7 +90,9 @@ function renderData(d: DataBeranda) {
     bagianUtama.classList.remove('tersembunyi');
     pengaturanSekarang = d.pengaturan ?? null;
 
-    btnTutupHari.textContent = d.hari_ini_sudah_ditutup ? '✅ HARI INI SUDAH DITUTUP (lihat / ubah)' : '🌙 TUTUP HARI INI';
+    btnTutupHari.classList.remove('tersembunyi');
+    btnTutupHari.classList.toggle('sudah', Boolean(d.hari_ini_sudah_ditutup));
+    btnTutupHari.textContent = d.hari_ini_sudah_ditutup ? '✅ Hari ini sudah ditutup (lihat / ubah)' : '🌙 Tutup hari ini';
 
     // Utang yang jatuh tempo (3 hari lagi atau sudah lewat)
     const utang = d.utang_jatuh_tempo ?? [];
@@ -170,7 +172,7 @@ modalAwal.addEventListener('click', (e) => {
 // 5. INISIALISASI (Dijalankan Saat Halaman Dimuat)
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    teksHariIni.textContent = 'Hari ini: ' + formatTanggal(hariIni());
+    teksHariIni.textContent = formatTanggal(hariIni());
     loadData();
 });
 

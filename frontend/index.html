@@ -6,35 +6,110 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Toko Plastik - Beranda</title>
     <style>
-        .judul-toko {
-            margin-bottom: 4px;
+        .sambutan {
+            background: var(--biru-tua);
+            color: #fff;
+            padding: 26px 0 30px;
+            border-radius: 0 0 32px 32px;
         }
 
-        .btn-tutup-hari {
+        .sambutan-isi {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .nama-toko {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.7rem;
+            color: #fff;
+        }
+
+        .logo {
+            display: grid;
+            place-items: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--kuning);
+            font-size: 1.7rem;
+        }
+
+        .tanggal-hari-ini {
+            margin: 10px 0 20px;
+            font-size: 1.05rem;
+        }
+
+        .sambutan .btn-tutup-hari {
             width: 100%;
-            min-height: 88px;
-            font-size: 1.4rem;
-            margin-bottom: 18px;
+            min-height: 92px;
+            font-size: 1.35rem;
+            color: var(--tinta);
+            background: var(--kuning);
+            border-radius: var(--sudut-besar);
+        }
+
+        .sambutan .btn-tutup-hari.sudah {
+            background: #fff;
+        }
+
+        .bagian-bawah {
+            margin-top: 18px;
         }
 
         .menu {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
+            margin-bottom: 16px;
         }
 
         .menu .tombol {
-            min-height: 96px;
-            font-size: 1.05rem;
             flex-direction: column;
-            background: #fff;
-            color: #111;
-            border: 2px solid #111;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 132px;
+            padding: 16px;
+            font-size: 1.05rem;
+            text-align: left;
+            border-radius: var(--sudut-besar);
         }
 
         .menu .ikon {
-            font-size: 2rem;
-            line-height: 1;
+            display: grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #fff;
+            font-size: 1.6rem;
+        }
+
+        .menu .w-biru { background: var(--biru); }
+        .menu .w-merah { background: var(--merah); }
+        .menu .w-hijau { background: var(--hijau); }
+        .menu .w-tosca { background: #0a5c5c; }
+        .menu .w-kuning { background: var(--kuning); color: var(--tinta); }
+        .menu .w-oranye { background: #ff9f1c; color: var(--tinta); }
+
+        .uang-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .uang-grid > div {
+            padding: 14px;
+            border-radius: var(--sudut);
+            background: var(--latar);
+        }
+
+        .uang-grid .nilai {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 800;
         }
 
         .daftar-hari {
@@ -46,14 +121,14 @@
 
         .daftar-hari .tombol {
             background: #fff;
-            color: #111;
-            border-color: #8a6100;
+            color: var(--tinta);
+            border-color: #c99400;
             min-height: 48px;
             font-size: 18px;
         }
 
         @media (max-width: 380px) {
-            .menu {
+            .menu, .uang-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -61,10 +136,15 @@
 </head>
 
 <body>
-    <div class="container">
-        <h1 class="judul-toko">🏪 Toko Plastik</h1>
-        <p class="keterangan" id="teksHariIni"></p>
+    <div class="sambutan">
+        <div class="sambutan-isi">
+            <h1 class="nama-toko"><span class="logo" aria-hidden="true">🏪</span>Toko Plastik</h1>
+            <p class="tanggal-hari-ini" id="teksHariIni"></p>
+            <a href="tutup-hari.html" class="tombol btn-tutup-hari tersembunyi" id="btnTutupHari">🌙 Tutup hari ini</a>
+        </div>
+    </div>
 
+    <div class="container bagian-bawah">
         <div id="pesanMuat" class="pesan pesan-peringatan">Memuat...</div>
 
         <!-- Saat pertama kali dipakai -->
@@ -84,14 +164,12 @@
                     <label for="tanggalMulai">Mulai mencatat tanggal</label>
                     <input type="date" id="tanggalMulai" required />
                 </div>
-                <button type="submit" class="btn-simpan btn-penuh">Simpan dan Mulai</button>
+                <button type="submit" class="btn-simpan btn-penuh">Simpan dan mulai</button>
             </form>
         </div>
 
         <!-- Beranda biasa -->
         <div id="bagianUtama" class="tersembunyi">
-            <a href="tutup-hari.html" class="tombol btn-simpan btn-tutup-hari" id="btnTutupHari">🌙 TUTUP HARI INI</a>
-
             <div id="kotakUtang"></div>
             <div id="kotakBelumDitutup"></div>
 
@@ -100,24 +178,23 @@
                 <div id="penjualanTerakhir"></div>
             </div>
 
-            <div class="kartu">
-                <h2>Menu</h2>
-                <div class="menu">
-                    <a href="laporan.html" class="tombol"><span class="ikon">📊</span>Laporan</a>
-                    <a href="supplier.html" class="tombol"><span class="ikon">🧾</span>Supplier &amp; Utang</a>
-                    <a href="barang.html" class="tombol"><span class="ikon">📦</span>Barang &amp; Harga</a>
-                    <a href="stok-opname.html" class="tombol"><span class="ikon">🔢</span>Stok Opname</a>
-                    <a href="data-lama.html" class="tombol"><span class="ikon">📒</span>Data Lama</a>
-                    <a href="cetak-harga.html" class="tombol"><span class="ikon">🖨️</span>Cetak Harga</a>
-                </div>
+            <div class="menu">
+                <a href="laporan.html" class="tombol w-biru"><span class="ikon">📊</span>Laporan</a>
+                <a href="supplier.html" class="tombol w-merah"><span class="ikon">🧾</span>Supplier &amp; utang</a>
+                <a href="barang.html" class="tombol w-hijau"><span class="ikon">📦</span>Barang &amp; harga</a>
+                <a href="stok-opname.html" class="tombol w-kuning"><span class="ikon">🔢</span>Stok opname</a>
+                <a href="data-lama.html" class="tombol w-tosca"><span class="ikon">📒</span>Data lama</a>
+                <a href="cetak-harga.html" class="tombol w-oranye"><span class="ikon">🖨️</span>Cetak harga</a>
             </div>
 
             <div class="kartu">
                 <h2>Uang sekarang</h2>
-                <div class="baris-angka"><span>Di laci toko (receh)</span><span class="nilai" id="saldoLaci"></span></div>
-                <div class="baris-angka"><span>Dipegang Ibu</span><span class="nilai" id="saldoIbu"></span></div>
-                <div class="baris-angka"><span>QRIS (di rekening)</span><span class="nilai" id="saldoQris"></span></div>
-                <div class="baris-angka"><span>Utang ke supplier</span><span class="nilai" id="totalUtang"></span></div>
+                <div class="uang-grid">
+                    <div>Di laci toko<span class="nilai" id="saldoLaci"></span></div>
+                    <div>Dipegang Ibu<span class="nilai" id="saldoIbu"></span></div>
+                    <div>QRIS (rekening)<span class="nilai" id="saldoQris"></span></div>
+                    <div>Utang supplier<span class="nilai" id="totalUtang"></span></div>
+                </div>
             </div>
 
             <button type="button" class="btn-biasa btn-penuh" id="btnUbahAwal">Ubah uang awal</button>

@@ -30,20 +30,10 @@
             margin: 0;
         }
 
-        .label-pasti {
-            display: inline-block;
-            padding: 2px 10px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #0b3d1b;
-            background: #e3f4e8;
-            border: 2px solid #1b7f3b;
-            border-radius: 6px;
-        }
-
-        .baris-total {
-            font-weight: bold;
-            border-top: 2px solid #111;
+        .baris-angka.baris-total {
+            font-weight: 800;
+            border-top: 2px solid var(--tinta);
+            border-bottom-style: solid;
         }
 
         @media print {
@@ -56,9 +46,13 @@
 </head>
 
 <body>
+    <header class="appbar no-print">
+        <div class="appbar-isi">
+            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
+            <h1>Laporan</h1>
+        </div>
+    </header>
     <div class="container">
-        <a href="index.html" class="backLink no-print">← Kembali ke Beranda</a>
-        <h1>📊 Laporan</h1>
 
         <div class="kartu no-print">
             <div class="pilihan pilihan-periode" id="pilihanPeriode">

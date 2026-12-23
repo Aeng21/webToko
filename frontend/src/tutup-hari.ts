@@ -39,6 +39,7 @@ const kotakPeringatan = document.getElementById('kotakPeringatan') as HTMLDivEle
 const angkaPenjualan = document.getElementById('angkaPenjualan') as HTMLDivElement;
 const rincianHitung = document.getElementById('rincianHitung') as HTMLDivElement;
 const btnSimpan = document.getElementById('btnSimpan') as HTMLButtonElement;
+const bilahPenjualan = document.getElementById('bilahPenjualan') as HTMLElement;
 
 const modalKeluar = document.getElementById('modalKeluar') as HTMLDivElement;
 const modalClose = document.getElementById('modalClose') as HTMLButtonElement;
@@ -108,6 +109,7 @@ async function loadPilihan() {
 async function hitungPratinjau() {
     if (!sudahDiisiSetoran) {
         angkaPenjualan.textContent = '-';
+        bilahPenjualan.textContent = 'isi setoran dulu';
         kotakPeringatan.innerHTML = '<p>Isi setoran malam dulu, nanti penjualan langsung muncul di sini.</p>';
         rincianHitung.innerHTML = '';
         return;
@@ -248,7 +250,7 @@ function renderUangKeluar(daftar: UangKeluar[]) {
             ? `<div class="keterangan">Rincian: ${k.rincian.map((r) => `${escapeHtml(r.barang_nama)} ${formatRupiah(r.subtotal)}`).join(', ')}</div>`
             : '';
         return `
-          <div class="item-keluar">
+          <div class="item-keluar j-${escapeHtml(k.jenis)}">
             <div class="atas"><span>${escapeHtml(NAMA_JENIS[k.jenis] ?? k.jenis)}</span><span>${formatRupiah(k.jumlah)}</span></div>
             <div>${escapeHtml(NAMA_DARI[k.dari_kantong] ?? '')}${k.supplier_nama ? ' · ' + escapeHtml(k.supplier_nama) : ''}${k.jatuh_tempo ? ' · bayar paling lambat ' + escapeHtml(formatTanggal(k.jatuh_tempo, false)) : ''}</div>
             ${k.catatan ? `<div class="keterangan">${escapeHtml(k.catatan)}</div>` : ''}
@@ -270,6 +272,7 @@ function renderUangKeluar(daftar: UangKeluar[]) {
 
 function renderHasil(h: HasilHitung) {
     angkaPenjualan.textContent = formatRupiah(h.penjualan_total);
+    bilahPenjualan.textContent = formatRupiah(h.penjualan_total);
     kotakPeringatan.innerHTML = h.peringatan ? `<div class="pesan pesan-bahaya">⚠️ ${escapeHtml(h.peringatan)}</div>` : '';
     rincianHitung.innerHTML = `
       <div class="baris-angka"><span>Laci pagi (receh kemarin ${formatRupiah(h.receh_kemarin)} + dibawa pagi)</span><span class="nilai">${formatRupiah(h.laci_awal)}</span></div>

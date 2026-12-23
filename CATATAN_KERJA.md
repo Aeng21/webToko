@@ -20,6 +20,25 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Tampilan lebih modern (tema warna barang plastik)
+**Dikerjakan:**
+- `frontend/src/umum.css` ditulis ulang: variabel warna (biru ember, hijau, merah, kuning), bilah judul atas (`.appbar`)
+  dengan tombol "‹ Beranda", kartu bersudut besar, kotak uang dengan "Rp" di depan, modal muncul dari bawah di HP.
+  Aturan untuk orang tua tetap: huruf >=18px, kontras tiap pasangan warna >=7:1, tombol >=56px, tanpa CDN.
+- Beranda: bidang biru + tombol kuning "Tutup hari ini", menu ubin warna-warni, "Uang sekarang" berbentuk kotak 2x2.
+- Tutup Hari: langkah 1-4 disambung garis, hasil berwarna hijau, bilah bawah menempel (penjualan + tombol Simpan).
+- Barang: tabel diganti daftar kartu (tabel terpotong di HP). `pasangInputUang` di `umum.ts` sekarang membungkus input.
+- Dicek lewat screenshot Edge headless (lebar 520px).
+
+**File diubah:**
+- `frontend/src/umum.css`, `frontend/src/umum.ts`, semua `frontend/*.html`, `frontend/src/beranda.ts`,
+  `frontend/src/tutup-hari.ts`, `frontend/src/barang.ts`, `CATATAN_KERJA.md`
+
+**Untuk AI berikutnya:**
+- PENTING: CSS dari `umum.css` dimuat Vite SETELAH `<style>` halaman. Gaya halaman yang menimpa kelas di `umum.css`
+  harus lebih spesifik (contoh `.kartu.kotak-hasil`, `.sambutan .btn-tutup-hari`), kalau tidak akan kalah.
+- MySQL yang dipakai adalah MySQL 8.4 dari Laragon (port 3306), bukan MariaDB XAMPP (port 3307).
+
 ### 2026-12-23 — [Claude] — Buat ulang versi sederhana (langkah 0-6) + manual book
 **Dikerjakan:**
 - Langkah 0: versi lama ditandai git tag `v1-antigravity`, kode lama di `backend/` & `frontend/` dihapus.

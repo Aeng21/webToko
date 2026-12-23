@@ -69,6 +69,14 @@ export function pasangInputUang(input: HTMLInputElement): void {
   input.inputMode = 'numeric';
   input.autocomplete = 'off';
   input.classList.add('input-uang');
+  if (input.placeholder === 'Rp') input.placeholder = '0';
+  // Bungkus supaya ada tulisan "Rp" di depan kotak (lihat .uang-wrap di umum.css)
+  if (!input.parentElement?.classList.contains('uang-wrap')) {
+    const wrap = document.createElement('span');
+    wrap.className = 'uang-wrap';
+    input.replaceWith(wrap);
+    wrap.appendChild(input);
+  }
   input.addEventListener('input', () => {
     const angka = ambilAngka(input.value);
     input.value = input.value.trim() === '' ? '' : angka.toLocaleString('id-ID');

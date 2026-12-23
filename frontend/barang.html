@@ -12,10 +12,46 @@
             gap: 0 12px;
         }
 
-        .aksi-tabel {
+        .item-barang {
+            border: 1px solid var(--garis);
+            border-radius: var(--sudut);
+            padding: 14px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+        }
+
+        .item-barang .atas {
             display: flex;
-            flex-direction: column;
-            gap: 6px;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .item-barang .harga {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .item-barang .harga div {
+            padding: 8px 10px;
+            border-radius: var(--sudut-kecil);
+            background: #fff;
+            border: 1px solid var(--garis);
+            font-size: 18px;
+        }
+
+        .item-barang .harga b {
+            display: block;
+            font-size: 1rem;
+        }
+
+        .item-barang .aksi {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
         }
 
         @media (max-width: 480px) {
@@ -27,9 +63,13 @@
 </head>
 
 <body>
+    <header class="appbar ">
+        <div class="appbar-isi">
+            <a href="index.html" class="btn-kembali" aria-label="Kembali ke Beranda">‹ Beranda</a>
+            <h1>Barang &amp; Harga</h1>
+        </div>
+    </header>
     <div class="container">
-        <a href="index.html" class="backLink">← Kembali ke Beranda</a>
-        <h1>📦 Barang &amp; Harga</h1>
         <p class="keterangan">Harga modal dan harga jual dipakai untuk memperkirakan untung, dan untuk Cetak Harga.</p>
 
         <div class="kartu">
@@ -67,20 +107,7 @@
                 <label for="cari">Cari barang</label>
                 <input type="search" id="cari" placeholder="ketik nama atau kategori" />
             </div>
-            <div class="tabel-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Nama</th>
-                            <th class="angka">Modal</th>
-                            <th class="angka">Jual</th>
-                            <th class="angka">Untung</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbodyBarang"></tbody>
-                </table>
-            </div>
+            <div id="tbodyBarang"></div>
         </div>
         <datalist id="daftarKategori"></datalist>
     </div>
