@@ -1,7 +1,7 @@
 {
   "name": "toko-plastik-backend",
   "version": "1.0.0",
-  "description": "Backend Express + TypeScript + MySQL untuk Aplikasi Keuangan Toko Plastik",
+  "description": "Backend Express + TypeScript + MySQL untuk aplikasi toko plastik (versi sederhana)",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
@@ -13,25 +13,18 @@
     "db:seed": "tsx src/scripts/seed.ts"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
     "cors": "^2.8.6",
-    "csv-parse": "^5.6.0",
     "dotenv": "^16.4.7",
-    "exceljs": "^4.4.0",
     "express": "^5.1.0",
-    "express-mysql-session": "^3.0.3",
     "express-rate-limit": "^7.5.0",
-    "express-session": "^1.18.1",
     "helmet": "^8.1.0",
     "multer": "^1.4.5-lts.2",
     "mysql2": "^3.14.0",
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.1",
-    "@types/express-session": "^1.18.1",
     "@types/multer": "^1.4.12",
     "@types/node": "^22.13.0",
     "tsx": "^4.19.3",
