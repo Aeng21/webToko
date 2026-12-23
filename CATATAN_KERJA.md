@@ -20,6 +20,27 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Buat ulang versi sederhana (langkah 0-6) + manual book
+**Dikerjakan:**
+- Langkah 0: versi lama ditandai git tag `v1-antigravity`, kode lama di `backend/` & `frontend/` dihapus.
+- Langkah 1: database baru `toko_plastik_v2` (`backend/sql/schema.sql`), backend MVC gaya `viteTS/`, rumus di
+  `models/services/` + 21 unit test (contoh 1,5 juta, 24%, 372 ribu lulus). API dicoba manual dengan curl, angka cocok.
+- Langkah 2-5: 8 halaman (Beranda, Tutup Hari, Laporan, Barang, Supplier & Utang, Stok Opname, Data Lama, Cetak Harga),
+  huruf besar sesuai aturan bagian 4, tanpa CDN. `npm run build` lulus. Tampilan dicek lewat screenshot Edge headless.
+- Langkah 6: `README.md`, `MANUAL_BOOK_APLIKASI_TOKO.txt` (ditulis ulang, ringkas), `AGENTS.md`, `database.sql`,
+  catatan "tidak dipakai" di `05_PROMPT_ANTIGRAVITY.md`, status di `RENCANA_BUAT_ULANG.md` (bagian 5.7).
+- `backend/.env` (lokal, tidak di-commit): `DB_NAME` diganti ke `toko_plastik_v2`, `SESSION_SECRET` dihapus.
+  Database lama `toko_plastik` tidak disentuh. Database v2 dikosongkan lagi setelah uji coba.
+
+**File diubah:**
+- `backend/` (semua), `frontend/` (semua), `README.md`, `MANUAL_BOOK_APLIKASI_TOKO.txt`, `AGENTS.md`,
+  `database.sql`, `05_PROMPT_ANTIGRAVITY.md`, `RENCANA_BUAT_ULANG.md`, `CATATAN_KERJA.md`
+
+**Belum selesai / Untuk AI berikutnya:**
+- Belum dicoba langsung oleh Ibu di HP. Perbaikan berikutnya sebaiknya berdasarkan masukan dari percobaan itu.
+- Form uang keluar (modal di Tutup Hari) belum dicek dengan klik sungguhan di browser; logikanya sudah dicek lewat API.
+- Tahap 2 (AI cerita Ayah): tabel `log_cerita_ai` dan kolom `sumber`/`status`/`log_cerita_id` di `kejadian` sudah siap.
+
 ### 2026-12-23 — [Claude] — Plan final buat ulang
 **Dikerjakan:**
 - Mencatat keputusan pengguna: gaya viteTS, kasbon tidak masuk sistem, tanpa login, Claude yang mengerjakan.

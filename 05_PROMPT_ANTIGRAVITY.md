@@ -1,5 +1,8 @@
 # Prompt untuk Antigravity
 
+> **SUDAH TIDAK DIPAKAI (2026-12-23).** Aplikasi dibuat ulang memakai gaya template `viteTS/`.
+> Lihat `README.md` dan `RENCANA_BUAT_ULANG.md` bagian 5. File ini disimpan hanya sebagai arsip.
+
 > Cara pakai: buka folder proyek ini di Antigravity, lalu salin **seluruh isi di dalam kotak di bawah** ke agent.
 > Prompt ini hanya untuk **Tahap 1 (aplikasi inti, tanpa AI)**. Tahap AI dibuat terpisah nanti.
 > Saran: minta agent membuat rencana dulu (Planning mode), cek rencananya, baru izinkan mulai menulis kode.

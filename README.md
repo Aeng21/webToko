@@ -1,122 +1,100 @@
-# Aplikasi Pencatatan Keuangan Toko Plastik (Tahap 1)
+# Aplikasi Pencatatan Keuangan Toko Plastik (versi sederhana)
 
-Aplikasi web pencatatan keuangan untuk toko plastik di pasar tradisional berbasis konsep **Kantong & Mutasi** serta **Metode Laba Kotor** (mengacu pada `01_MASALAH_TOKO.md`, `02_SOLUSI_TOKO.md`, dan `03_PEGANGAN_METODE_LABA_KOTOR.txt`).
+Aplikasi web untuk mencatat uang toko plastik di pasar tradisional (Tahap 1, tanpa AI).
+Konsep: **Kantong & Mutasi** dan **Metode Laba Kotor** (`02_SOLUSI_TOKO.md`, `03_PEGANGAN_METODE_LABA_KOTOR.txt`).
+
+- Panduan untuk pengguna toko: **`MANUAL_BOOK_APLIKASI_TOKO.txt`**
+- Versi lama buatan Antigravity tersimpan di git tag `v1-antigravity` (`git checkout v1-antigravity`).
 
 ## Teknologi
-- **Backend (`backend/`)**: Node.js + Express 5 + TypeScript + MySQL (`mysql2/promise`, SQL murni) + Zod + `express-session` (`express-mysql-session`).
-- **Frontend (`frontend/`)**: Vite Multi-Page App (HTML + Vanilla TypeScript per halaman, auto-reload) + Tailwind CSS (CDN) + Chart.js.
-- **Database**: MySQL (zona waktu `Asia/Jakarta`, semua uang disimpan sebagai `INT` Rupiah tanpa float).
-- **Pengujian**: Vitest (`backend/tests/`).
+- **Backend** `backend/`: Node.js + Express 5 + TypeScript + MySQL (`mysql2/promise`, SQL murni) + Zod. Port `3001`.
+- **Frontend** `frontend/`: Vite Multi-Page App, satu HTML per halaman + Vanilla TypeScript, CSS sendiri (tanpa CDN). Port `2000`.
+- **Database**: MySQL `toko_plastik_v2`, zona waktu Asia/Jakarta, semua uang `INT` Rupiah.
+- **Test**: Vitest (`backend/tests/`).
+- Tanpa login. Jangan dibuka ke internet, cukup di Wi-Fi rumah/toko.
 
----
-
-## 1. Prasyarat
-- **Node.js** v20+ (teruji pada v24)
-- **MySQL / MariaDB** (bisa dari **Laragon** atau **XAMPP**)
-
----
-
-## 2. Cara Instalasi
-
-1. Jalankan MySQL dari **Laragon** atau **XAMPP** (pastikan port `3306` aktif).
-2. Salin konfigurasi lingkungan backend (jika belum ada):
+## Cara install (sekali saja)
+1. Jalankan MySQL (XAMPP / Laragon), port `3306`.
+2. Buat file pengaturan backend:
    ```powershell
    Copy-Item backend\.env.example backend\.env
    ```
-   Sesuaikan isi `backend/.env` dengan MySQL lokal kamu:
-   ```env
-   DB_HOST=localhost
-   DB_PORT=3306
-   DB_USER=root
-   DB_PASSWORD=
-   DB_NAME=toko_plastik
-   PORT=3001
-   FRONTEND_URL=http://localhost:2000
-   SESSION_SECRET=ganti_dengan_rahasia_acak
-   TZ=Asia/Jakarta
-   ```
-3. Pasang seluruh dependensi (root, backend, frontend):
+   Isi `DB_PASSWORD` kalau MySQL memakai password.
+3. Pasang dependensi:
    ```powershell
    npm install
    npm install --prefix backend
    npm install --prefix frontend
    ```
-4. Buat database & jalankan migrasi tabel:
+4. Buat tabel:
    ```powershell
    npm run db:migrate
    ```
-   *(Alternatif: impor langsung file `database.sql` lewat phpMyAdmin / HeidiSQL.)*
-5. Isi akun login dan data contoh **2 minggu** agar laporan langsung bisa dicoba:
-   ```powershell
-   npm run db:seed
-   ```
-   *(Jika ingin mengosongkan dan mengisi ulang data contoh: `npm run db:seed --prefix backend -- --force`)*
+   (Atau impor `database.sql` lewat phpMyAdmin.)
+5. *(Tidak wajib)* isi 3 contoh barang + 2 contoh supplier untuk mencoba: `npm run db:seed`
 
----
-
-## 3. Akun Login Default
-Hanya ada 2 akun sesuai kebutuhan toko (Ayah tidak memakai aplikasi):
-- **Ibu**: username `ibu` | password `ibu123`
-- **Anak (Admin)**: username `anak` | password `anak123`
-
----
-
-## 4. Menjalankan Aplikasi
-
-Jalankan frontend (Vite port `2000`, auto-reload) dan backend (Express port `3001`, `tsx watch`) bersamaan:
+## Menjalankan
 ```powershell
 npm run dev
 ```
-Lalu buka browser di: **http://localhost:2000** (atau akses lewat HP dalam satu jaringan Wi-Fi yang sama menggunakan IP laptop).
+- Di laptop: buka **http://localhost:2000**
+- Di HP (Wi-Fi yang sama): buka **http://IP-LAPTOP:2000**. Lihat IP laptop dengan `ipconfig` (IPv4 Address, mis. `192.168.1.5`).
+  Kalau tidak bisa dibuka, izinkan Node.js di Windows Firewall (jaringan Private).
 
-### Perintah Penting Lainnya
-- Jalankan semua **unit test** (rumus penjualan, saldo kantong, perkiraan laba, stok opname, CSV/Rupiah):
-  ```powershell
-  npm test
-  ```
-- Cek TypeScript & build produksi:
-  ```powershell
-  npm run build
-  ```
-
----
-
-## 5. Daftar Fitur Tahap 1
-1. **Beranda**: ringkasan hari ini, tombol besar Tutup Hari, pengingat utang jatuh tempo ≤ 7 hari, daftar hari belum ditutup.
-2. **Tutup Hari**: uang dibawa pagi, setoran malam, receh ditinggal (default kemarin), rincian rumus penjualan dalam bahasa sederhana, peringatan otomatis bila penjualan negatif, serta daftar & form cepat kejadian hari itu.
-3. **Catat Kejadian**: pilihan "dari kantong" menyesuaikan otomatis per jenis, unggah foto nota, rincian barang opsional untuk kulakan, ubah/hapus.
-4. **Supplier & Utang**: total & sisa utang per supplier, riwayat kulakan utang & bayar, jatuh tempo.
-5. **Kasbon Pembeli**: daftar pembeli, tambah kasbon/pelunasan (bisa disembunyikan di menu Pengaturan).
-6. **Daftar Barang**: modal, jual, % margin, otomatis catat riwayat perubahan harga, dan impor massal dari CSV.
-7. **Laporan** (harian / mingguan / bulanan / rentang tanggal): pemisahan jelas **Angka PASTI** vs **Angka PERKIRAAN**, grafik penjualan harian, ekspor ke **CSV** & **Excel (.xlsx)**.
-8. **Stok Opname**: hitung perkiraan nilai barang di rak dan selisihnya dengan hasil hitung fisik.
-9. **Data Lama**: input cepat banyak tanggal sekaligus dari buku tulis ibu (ditandai "data lama", tidak masuk penjualan pasti).
-10. **Impor QRIS CSV**: unggah CSV merchant dengan pemetaan kolom tanggal & jumlah yang fleksibel.
-11. **Cetak Daftar Harga**: tampilan siap cetak A4 huruf besar per kategori (hanya nama barang & harga jual).
-12. **Persiapan Tahap 2 (AI)**: kolom `sumber` (`FORM`/`SUARA`/`TEKS`), `status` (`DRAF`/`TERKONFIRMASI`), tabel `log_cerita_ai`, dan endpoint stub `POST /api/parse-cerita`.
-
----
-
-## 6. Backup & Restore Database MySQL
-
-Disarankan melakukan backup rutin seminggu sekali (misalnya hari Minggu oleh Anak).
-
-### Cara 1: Lewat Terminal (`mysqldump`)
-Sesuaikan lokasi `mysqldump.exe` (XAMPP biasanya `C:\xampp\mysql\bin\mysqldump.exe`, Laragon di `C:\laragon\bin\mysql\mysql-...\bin\mysqldump.exe`):
-
-**Backup:**
+## Perintah lain
 ```powershell
-$tanggal = Get-Date -Format "yyyy-MM-dd"
-C:\xampp\mysql\bin\mysqldump.exe -u root toko_plastik > "backup_toko_plastik_$tanggal.sql"
+npm test           # unit test rumus (penjualan 1,5 juta, margin 24%, laba 372 ribu, dll)
+npm run build      # cek TypeScript + build frontend
 ```
 
-**Restore:**
-```powershell
-Get-Content "backup_toko_plastik_2026-12-21.sql" | C:\xampp\mysql\bin\mysql.exe -u root toko_plastik
+## Halaman
+| Halaman | File | Untuk |
+|---|---|---|
+| Beranda | `index.html` | Menu, penjualan terakhir, hari belum ditutup, utang jatuh tempo, uang sekarang |
+| Tutup Hari | `tutup-hari.html` | Setiap malam: uang pagi, uang keluar, setoran, QRIS → penjualan |
+| Laporan | `laporan.html` | Mingguan/bulanan: uang masuk, keluar, jadi barang, perkiraan untung & nilai barang |
+| Barang & Harga | `barang.html` | Harga modal & jual, riwayat harga |
+| Supplier & Utang | `supplier.html` | Sisa utang, jatuh tempo, riwayat |
+| Stok Opname | `stok-opname.html` | Nilai barang hasil hitung, selisih dengan perkiraan |
+| Data Lama | `data-lama.html` | Setoran dari buku Ibu |
+| Cetak Harga | `cetak-harga.html` | Daftar harga A4 untuk ditempel |
+
+## Struktur kode (pola template `viteTS/`)
+```
+backend/
+  sql/schema.sql                 semua tabel
+  src/server.ts                  helmet, cors, rate limit, 404, error handler
+  src/config/database.ts         pool mysql2
+  src/routes/xxxRoutes.ts        alamat URL -> controller
+  src/controllers/xxxController.ts  class static + validasi Zod
+  src/models/xxxModel.ts         class static + SQL murni
+  src/models/ringkasanModel.ts   ambil data lalu hitung pakai rumus
+  src/models/services/           RUMUS (fungsi murni, ada unit test)
+  tests/rumus.test.ts
+frontend/
+  <halaman>.html                 tampilan + <style> khusus halaman
+  src/<halaman>.ts               5 bagian: DOM, API, UI, event, inisialisasi
+  src/umum.ts, src/umum.css      fungsi & gaya dasar yang dipakai semua halaman
 ```
 
-### Cara 2: Lewat phpMyAdmin / HeidiSQL
-- **Backup**: Buka database `toko_plastik` → klik tab **Export** → pilih format **SQL** → klik **Go / Ekspor** → simpan file `.sql` ke Google Drive atau flashdisk.
-- **Restore**: Buat database `toko_plastik` → klik tab **Import** → pilih file `.sql` backup → klik **Go / Impor**.
+## Rumus (di `backend/src/models/services/`)
+| File | Rumus |
+|---|---|
+| `penjualanService.ts` | penjualan tunai = (setoran + receh malam) − (receh kemarin + bawa pagi) + uang keluar dari laci (selain retur); total = tunai + QRIS |
+| `labaService.ts` | margin tertimbang bobot kulakan (3 bulan terakhir); HPP = penjualan × (1 − margin); laba kotor/bersih |
+| `saldoService.ts` | uang di Ibu = awal + setoran − bawa pagi − keluar dari uang di rumah; laci = receh terakhir |
+| `utangService.ts` | sisa utang per supplier; jatuh tempo terdekat (bayar melunasi utang paling lama dulu) |
+| `stokService.ts` | nilai barang = stok opname terakhir + kulakan sejak itu − HPP sejak itu |
 
-> **Catatan**: Jangan lupa ikut menyalin folder `backend/uploads/nota/` saat backup penuh agar foto-foto nota tetap aman.
+## Database (`backend/sql/schema.sql`)
+`pengaturan_awal`, `tutup_hari` (kolom `data_lama`), `kejadian` (uang keluar: jenis, dari/ke kantong, `sumber`, `status`),
+`kulakan_detail`, `supplier`, `barang`, `riwayat_harga`, `stok_opname`, `log_cerita_ai` (kosong, untuk Tahap 2 AI).
+
+Jenis kejadian: `KULAKAN_TUNAI`, `KULAKAN_UTANG`, `BAYAR_UTANG`, `BIAYA_TOKO`, `PRIVE`, `RETUR`.
+Kantong: `LACI`, `KAS_IBU` (uang di rumah), `UTANG_SUPPLIER`, `BARANG`, `BIAYA_TOKO`, `PRIVE`, `PEMBELI`.
+Uang dibawa pagi & setoran malam disimpan di `tutup_hari`, bukan di `kejadian`.
+
+## Batasan
+- Kasbon pembeli tidak dicatat (keputusan pengguna). Pelunasan kasbon tunai ikut terhitung sebagai penjualan hari itu.
+- Untung dan nilai barang adalah **perkiraan**. Penjualan pasti **selama semua uang keluar tercatat**.
+- Nilai barang baru bisa dihitung setelah stok opname pertama.

@@ -1,6 +1,6 @@
 # Rencana Membuat Ulang Aplikasi Toko (Versi Sederhana)
 
-> Status: **PLAN FINAL, menunggu persetujuan mulai**. Rencana kerja ada di bagian 5.
+> Status: **SUDAH DIKERJAKAN (2026-12-23)**, langkah 0-6 selesai. Catatan hasil di bagian 5.7.
 > Ditulis oleh Claude, 2026-12-23. Dibaca oleh Claude dan Antigravity sebelum mengerjakan versi baru.
 
 ## Keputusan Pengguna (2026-12-23)
@@ -217,3 +217,12 @@ Gaya khusus tiap halaman tetap di `<style>` halaman itu.
 ### 5.6 Catatan
 - Tanpa login: siapa pun di Wi-Fi yang sama bisa membuka aplikasi. Aman untuk dipakai di rumah, jangan dibuka ke internet.
 - `05_PROMPT_ANTIGRAVITY.md` dan `02_SOLUSI_TOKO.md` bagian 10 (EJS) menjadi tidak sesuai. Akan diberi catatan di langkah 6.
+
+### 5.7 Hasil pengerjaan (2026-12-23)
+- Langkah 0-6 dikerjakan sekaligus atas permintaan pengguna (titik berhenti di langkah 2 dilewati).
+  **Belum dicoba bersama Ibu**; masukan dari percobaan itu adalah pekerjaan berikutnya.
+- Tambahan kecil di luar rencana: kolom `utang_awal` di `supplier` (utang sebelum pakai aplikasi),
+  kolom `perkiraan_saat_itu` di `stok_opname` (untuk selisih), tombol "+ Baru" supplier di form uang keluar.
+- Uang keluar tidak bisa diedit, hanya dihapus lalu ditambah lagi (lebih sederhana untuk Ibu).
+- Perkiraan nilai barang baru muncul setelah stok opname pertama (tanpa titik awal angkanya tidak bermakna).
+- Bobot margin memakai rincian kulakan 3 bulan terakhir; kalau belum ada rincian, rata-rata biasa + keterangan.

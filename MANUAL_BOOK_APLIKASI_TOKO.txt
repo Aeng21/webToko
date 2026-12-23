@@ -1,332 +1,233 @@
-========================================================================
-                    BUKU PANDUAN PENGGUNAAN (MANUAL BOOK)
-                 APLIKASI PENCATATAN KEUANGAN TOKO PLASTIK
-========================================================================
-
-Panduan ini ditulis dengan bahasa sederhana untuk membantu:
-  - IBU  : pengguna utama yang mencatat uang toko setiap malam.
-  - ANAK : admin yang membantu pekerjaan mingguan (daftar barang,
-           impor QRIS, stok opname, dan backup data).
-
-Catatan: AYAH tidak perlu memakai aplikasi ini. Ayah tetap berjualan
-seperti biasa, cukup menyimpan nota belanja di kotak nota dan bercerita
-kepada Ibu setiap malam tentang uang yang keluar hari itu.
-
-
-========================================================================
-1. CARA MEMBUKA APLIKASI DAN MASUK (LOGIN)
-========================================================================
-
-1. Pastikan komputer/laptop server sudah menyalakan MySQL (Laragon/XAMPP)
-   dan menjalankan aplikasi (`npm run dev`).
-2. Buka browser (Chrome / Edge / Safari) di HP atau laptop, lalu ketik
-   alamat:
-       http://localhost:2000
-   (Jika dibuka dari HP di Wi-Fi yang sama, gunakan IP laptop diikuti
-   :2000, misalnya http://192.168.1.10:2000).
-3. Masukkan Username dan Password:
-   - Akun Ibu  -> Username: ibu   | Password: ibu123
-   - Akun Anak -> Username: anak  | Password: anak123
-4. Klik tombol hijau "Masuk ke Aplikasi".
-
-Tips: Login bertahan sampai 7 hari agar Ibu tidak perlu sering mengetik
-password ulang di HP. Jika ingin keluar, klik tombol ikon Keluar.
-
-
-========================================================================
-2. MENGATUR KENYAMANAN TAMPILAN (HURUF BESAR & MODE GELAP)
-========================================================================
-
-Di bagian atas layar (pojok kanan atas), ada beberapa tombol bantu:
-
-  [ A+ Lebih Besar ] : Klik untuk memperbesar ukuran semua tulisan di
-                       layar jika dirasa masih kurang besar. Klik lagi
-                       untuk kembali ke ukuran sebelumnya.
-
-  [ Gelap / Terang ] : Klik untuk mengganti ke Mode Gelap (nyaman di
-                       mata saat dipakai malam hari) atau Mode Terang.
-
-  [ Tombol ☰ ]       : Di laptop/komputer, klik tombol garis tiga di
-                       pojok kiri atas untuk membuka atau menutup menu
-                       samping (sidebar) supaya layar lebih lega.
-
-Di HP, menu utama ada di bagian paling bawah layar:
-  Beranda | Tutup Hari | Kejadian | Laporan | Menu (untuk menu lainnya)
-
-
-========================================================================
-3. MENGENAL KONSEP DASAR: KANTONG UANG & PASTI vs PERKIRAAN
-========================================================================
-
-Di aplikasi ini, semua uang toko dianggap berada di "kantong":
-  1. Laci Toko      : uang tunai di laci toko, termasuk receh kembalian.
-  2. Kas Ibu        : uang setoran yang sudah dipegang Ibu di rumah.
-  3. QRIS           : uang pembayaran pembeli yang masuk ke QRIS.
-  4. Stok Barang    : uang yang sudah berubah menjadi barang dagangan.
-  5. Utang Supplier : belanja kulakan yang belum dibayar ke agen/toko.
-  6. Kasbon Pembeli : pembeli yang bawa barang tapi belum bayar.
-
-Pengeluaran yang benar-benar keluar dari toko dipisah menjadi dua:
-  - Biaya Toko (Operasional) : retribusi pasar, sewa los, lakban,
-                               plastik bungkus, listrik/kebersihan.
-  - Uang Pribadi (Prive)     : makan, rokok, kebutuhan rumah tangga.
-                               TIDAK dicampur dengan biaya toko!
-
-Bedakan dua label warna di seluruh aplikasi:
-  [ ✓ PASTI ]      (Hijau)  : Dihitung pasti dari isi laci dan nota
-                              (penjualan, uang keluar, utang, saldo).
-  [ ≈ PERKIRAAN ]  (Kuning) : Hasil tebakan/estimasi (untung/laba dan
-                              nilai barang di rak).
-
-
-========================================================================
-4. HALAMAN BERANDA
-========================================================================
-
-Begitu masuk, Ibu langsung melihat halaman Beranda yang berisi:
-  1. Ringkasan Hari Ini: penjualan hari ini, setoran malam, jumlah
-     kejadian yang dicatat, dan total uang keluar hari ini.
-  2. Tombol Besar "Tutup Hari": pintasan langsung ke menu paling utama.
-  3. Pintasan Cepat: Catat Kejadian, Utang Supplier, Lihat Laporan, dan
-     Daftar Barang.
-  4. Utang Hampir Jatuh Tempo (7 Hari): pengingat otomatis nota utang
-     supplier yang akan jatuh tempo dalam 7 hari atau sudah lewat.
-  5. Hari Belum Ditutup: daftar tanggal yang belum sempat Tutup Hari.
-     Tinggal klik tanggalnya untuk melengkapi.
-
-
-========================================================================
-5. RUTINITAS HARIAN IBU: TUTUP HARI (PALING PENTING)
-========================================================================
-
-Dilakukan setiap malam setelah Ayah pulang dari pasar (± 5-10 menit).
-Buka menu "Tutup Hari".
-
-LANGKAH 1 - Cek Tanggal
-  Pastikan tanggal di kanan atas sudah sesuai (default hari ini).
-  Bisa pindah ke hari kemarin dengan tombol panah kiri (◀).
-
-LANGKAH 2 - Catat Semua Kejadian Uang Keluar / Masuk Hari Ini
-  Tanya Ayah: "Tadi keluar uang buat apa saja, Pak?" sambil cek nota.
-  Klik tombol "+ Tambah Kejadian Hari Ini", lalu masukkan satu per satu:
-  - Kulakan Tunai        : belanja stok bayar langsung (dari Laci / Kas Ibu)
-  - Kulakan Utang        : ambil stok bayar nanti (pilih Supplier & jatuh tempo)
-  - Bayar Utang Supplier : bayar/cicil utang ke supplier (dari Laci / Kas Ibu)
-  - Biaya Toko           : retribusi, plastik bungkus, sewa, dll
-  - Uang Pribadi (Prive) : makan siang, rokok, kebutuhan rumah
-                           * Jika Ayah/Ibu ambil uang malam hari dari uang
-                             yang sudah disetor, pilih dari "Kas Ibu".
-  - Retur ke Pembeli     : uang laci dikembalikan karena pembeli retur
-  - Penjualan QRIS       : pembayaran pembeli via QRIS (jika tidak diimpor CSV)
-  - Kasbon / Bayar Kasbon: jika ada pembeli yang ngebon atau melunasi
-
-  Tips mengetik angka:
-  Boleh ketik langsung "1380000" — aplikasi otomatis memberi titik
-  menjadi "1.380.000" agar tidak salah nol.
-  Untuk nota kulakan/biaya, bisa sekalian foto & unggah foto notanya.
-
-LANGKAH 3 - Isi 3 Angka Uang Laci
-  Di kotak "1. Isi Uang Laci Hari Ini":
-  - Receh ditinggal kemarin : otomatis terisi dari hari sebelumnya.
-  - Uang dibawa pagi        : uang yang dibawa Ayah pagi tadi untuk kembalian.
-  - Setoran malam           : total uang yang diserahkan Ayah ke Ibu malam ini.
-  - Receh ditinggal malam   : otomatis sama dengan kemarin. Ubah hanya
-                              jika receh di laci memang dihitung ulang.
-
-LANGKAH 4 - Cek Hasil Hitungan Penjualan & Simpan
-  Di kotak kanan, aplikasi langsung menampilkan:
-  - Penjualan Tunai (Laci)
-  - Total Penjualan (Tunai + QRIS + Kasbon baru)
-  - Penjelasan langkah demi langkah dari mana angka penjualan berasal.
-
-  PERHATIAN:
-  Jika muncul kotak merah "Kemungkinan ada uang keluar yang belum dicatat",
-  artinya hasil penjualan tunai minus. Cek lagi apakah ada belanja kulakan
-  atau makan/rokok dari laci yang lupa diceritakan Ayah, atau salah ketik
-  angka setoran/uang pagi.
-
-  Jika sudah cocok:
-  - Klik "✓ Simpan & Tutup Hari" -> hari selesai dicatat & masuk laporan.
-  - Atau klik "Simpan Sementara" jika masih menunggu nota yang belum lengkap.
-
-
-========================================================================
-6. MENU CATAT KEJADIAN (RIWAYAT & RINCIAN BARANG KULAKAN)
-========================================================================
-
-Buka menu "Catat Kejadian" jika ingin:
-  - Mencatat kejadian pada tanggal mana saja (tidak harus hari ini).
-  - Mencari atau menyaring riwayat kejadian berdasarkan rentang tanggal
-    atau jenis kejadian.
-  - Mengubah atau menghapus kejadian yang salah ketik.
-  - Mengisi "Rincian Barang Kulakan (Opsional)" saat mencatat Kulakan
-    Tunai atau Kulakan Utang.
-
-Kenapa Rincian Barang Kulakan berguna?
-  Karena aplikasi memakai nilai kulakan per barang untuk mengetahui barang
-  apa yang paling laku, sehingga angka PERKIRAAN UNTUNG jadi jauh lebih
-  akurat. Jika Ibu sedang buru-buru malam hari, bagian rincian barang ini
-  BOLEH DIKOSONGKAN (bisa diisi belakangan oleh Anak di hari Minggu).
-
-
-========================================================================
-7. MENU UTANG SUPPLIER
-========================================================================
-
-Buka menu "Utang Supplier" untuk melihat:
-  - Total sisa utang ke seluruh supplier (kotak kanan atas).
-  - Daftar tiap supplier lengkap dengan sisa utang dan jatuh tempo terdekat.
-
-Yang bisa dilakukan di sini:
-  - "+ Tambah Supplier Baru": isi nama toko/agen, no HP, alamat, dan
-    "Utang Awal" (jika sebelum pakai aplikasi memang sudah punya utang).
-  - Tombol "Bayar Utang": cara cepat mencatat pembayaran/cicilan utang
-    (pilih uangnya diambil dari Laci Toko atau Kas Ibu).
-  - Tombol "+ Utang": cara cepat mencatat kulakan utang baru + jatuh tempo.
-  - Tombol "Riwayat": melihat semua catatan utang dan pembayaran supplier tsb.
-
-
-========================================================================
-8. MENU KASBON PEMBELI (OPSIONAL)
-========================================================================
-
-Buka menu "Kasbon Pembeli" untuk mencatat pembeli langganan yang membawa
-barang dulu dan bayar belakangan:
-  - Tambah nama pembeli (+ kasbon awal jika sudah ada sebelumnya).
-  - Klik "+ Kasbon" saat pembeli mengambil barang belum bayar.
-  - Klik "Bayar Kasbon" saat pembeli melunasi (uang otomatis masuk Laci
-    dan TIDAK salah terhitung sebagai penjualan baru hari itu).
-
-Catatan: Jika toko tidak memakai kasbon, menu ini bisa disembunyikan di
-menu "Pengaturan" -> matikan centang "Aktifkan Fitur Kasbon Pembeli".
-
-
-========================================================================
-9. MENU LAPORAN KEUANGAN & EKSPOR EXCEL/CSV
-========================================================================
-
-Buka menu "Laporan" untuk mengecek kesehatan uang toko.
-
-1. Pilih periode: Harian, Mingguan, Bulanan, atau Rentang Tanggal bebas,
-   lalu klik "Tampilkan Laporan".
-2. Perhatikan info kelengkapan di atas: jika ada hari bertanda
-   "Belum lengkap", klik tanggalnya di tabel bawah untuk melengkapi Tutup Hari.
-3. Bagian Angka PASTI (kotak berbingkai hijau):
-   - Uang Masuk (Penjualan): Tunai, QRIS, Kasbon baru, dan Total.
-   - Uang Keluar per Jenis: Kulakan Tunai, Bayar Utang, Biaya Toko,
-     Uang Pribadi (Prive — terpisah), dan Retur (info).
-   - Belanja Stok & Saldo: Total belanja barang (tunai + utang), Saldo
-     Laci, Saldo Kas Ibu, Saldo QRIS, Sisa Utang Supplier, dan Sisa Kasbon.
-4. Bagian Perkiraan Untung (kotak kuning berlabel PERKIRAAN):
-   - Margin rata-rata (otomatis tertimbang dari nota kulakan, atau rata-rata
-     biasa jika belum ada rincian barang, atau angka manual dari Pengaturan).
-   - Modal Barang Terjual / HPP (Perkiraan).
-   - Laba Kotor (Perkiraan) = Penjualan - HPP.
-   - Laba Bersih (Perkiraan) = Laba Kotor - Biaya Toko.
-   - Uang Pribadi (Prive) ditampilkan terpisah di bawahnya supaya jelas
-     berapa bagian dari untung yang terpakai untuk kebutuhan pribadi.
-5. Grafik Penjualan Per Hari: menampilkan naik-turunnya penjualan harian.
-6. Tombol Ekspor:
-   - "Ekspor CSV" atau "Ekspor Excel (.xlsx)" untuk mengunduh laporan
-     ke file Excel agar bisa disimpan atau dicetak.
-
-
-========================================================================
-10. TUGAS MINGGUAN ANAK (ADMIN)
-========================================================================
-
-Biasanya dikerjakan saat libur (misalnya hari Minggu):
-
-A. DAFTAR BARANG & IMPOR CSV (Menu: Daftar Barang)
-   - Tambah/ubah barang: nama, kategori, satuan, harga modal, harga jual.
-   - Setiap kali harga modal atau harga jual diubah, aplikasi OTOMATIS
-     menyimpan catatan lama di tombol "Riwayat".
-   - Bisa impor banyak barang sekaligus lewat tombol "Impor CSV" dengan
-     format kolom: nama,kategori,satuan,harga_modal,harga_jual.
-
-B. CETAK DAFTAR HARGA UNTUK AYAH (Menu: Cetak Harga)
-   - Menampilkan daftar barang per kategori dengan huruf BESAR dan jelas.
-   - Hanya menampilkan Nama Barang (Satuan) dan Harga Jual (harga modal
-     disembunyikan agar aman ditempel di dinding toko).
-   - Klik "Cetak Sekarang (A4)" untuk mencetak di kertas A4.
-
-C. IMPOR QRIS DARI CSV (Menu: Impor QRIS)
-   - Unduh riwayat transaksi QRIS (format .csv) dari aplikasi merchant.
-   - Unggah file CSV -> klik "1. Baca & Preview CSV".
-   - Pilih kolom mana yang berisi Tanggal, Jumlah Uang, Catatan, dan ID
-     Transaksi (supaya transaksi yang sama tidak terimpor dua kali).
-   - Klik "3. Impor Semua ke Penjualan QRIS".
-
-D. STOK OPNAME (Menu: Stok Opname)
-   - Dilakukan berkala (misalnya sebulan sekali) dengan menghitung total
-     nilai modal seluruh barang yang ada di rak toko.
-   - Masukkan tanggal dan nilai hasil hitung fisik -> klik "Simpan".
-   - Aplikasi menampilkan perbandingan antara "Perkiraan Nilai Barang"
-     dan "Hasil Hitung Fisik" beserta selisihnya, lalu mengoreksi acuan
-     nilai barang ke angka sebenarnya.
-
-E. INPUT DATA LAMA DARI BUKU TULIS IBU (Menu: Data Lama)
-   - Jika ingin memasukkan riwayat setoran malam bulan-bulan sebelumnya
-     dari buku tulis lama Ibu.
-   - Pilih tanggal mulai -> klik "+ 5 Baris Berurutan" -> isi angka
-     setoran malamnya -> klik "Simpan Semua Baris Data Lama".
-   - Data lama ditandai khusus dan TIDAK dicampur ke hitungan penjualan pasti.
-
-F. PENGATURAN TOKO (Menu: Pengaturan)
-   - Ubah Nama Toko (ikut muncul di header dan cetakan daftar harga).
-   - Aktifkan/matikan menu Kasbon Pembeli.
-   - Atur Periode Hitung Bobot Kulakan (default 3 bulan terakhir).
-   - Isi Margin Manual (%) jika Ibu ingin memakai persentase untung
-     tetap sendiri (kosongkan agar dihitung otomatis dari daftar barang).
-   - Isi Saldo Awal (Receh Awal Laci, Saldo Awal Kas Ibu, Saldo Awal QRIS)
-     saat pertama kali mulai memakai aplikasi.
-
-
-========================================================================
-11. BACKUP DATABASE (PENTING — LAKUKAN SEMINGGU SEKALI)
-========================================================================
-
-Agar catatan keuangan toko aman meskipun laptop rusak:
-
-Cara Mudah (via phpMyAdmin / HeidiSQL):
-  1. Buka phpMyAdmin -> pilih database "toko_plastik".
-  2. Klik tab "Export" -> format SQL -> klik "Go".
-  3. Simpan file .sql hasil unduhan ke Google Drive atau flashdisk.
-
-Cara Terminal (PowerShell):
-  $tgl = Get-Date -Format "yyyy-MM-dd"
-  C:\xampp\mysql\bin\mysqldump.exe -u root toko_plastik > "backup_toko_$tgl.sql"
-
-Jangan lupa sesekali menyalin juga folder "backend/uploads/nota/" agar
-foto-foto nota belanja ikut tercadangkan.
-
-
-========================================================================
-12. TANYA JAWAB & SOLUSI CEPAT
-========================================================================
-
-T: Kemarin lupa Tutup Hari, gimana?
-J: Tidak apa-apa. Buka Beranda -> lihat kotak "Hari Belum Ditutup" ->
-   klik tanggal kemarin -> lengkapi kejadian & setoran malamnya -> klik
-   "Simpan & Tutup Hari".
-
-T: Kenapa angka penjualan hari ini minus (ada peringatan merah)?
-J: Artinya uang setoran malam lebih kecil dari uang pagi + receh, padahal
-   tidak ada uang keluar yang dicatat. Biasanya ada belanja kulakan,
-   makan, rokok, atau bayar utang dari laci yang lupa dimasukkan.
-   Tambahkan kejadian yang lupa itu, maka penjualan otomatis membaik.
-
-T: Ayah beli rokok malam hari dari uang yang sudah diserahkan ke Ibu.
-   Dicatatnya bagaimana?
-J: Catat sebagai "Uang untuk Pribadi (Makan, Rokok, Rumah)" dengan
-   pilihan Uang Dari Kantong = "Kas Ibu (di rumah)". Jangan pilih Laci,
-   supaya tidak mengubah hitungan penjualan laci.
-
-T: Halaman tidak bisa dibuka / muncul error koneksi server?
-J: Pastikan dua hal ini sudah menyala di laptop:
-   1. MySQL di Laragon / XAMPP statusnya sudah Start (hijau).
-   2. Terminal di folder proyek sudah menjalankan: npm run dev
-
-========================================================================
-                           SELESAI — SEMOGA BERKAH!
-========================================================================
+============================================================
+MANUAL BOOK - APLIKASI CATATAN UANG TOKO PLASTIK
+============================================================
+
+Isi:
+  1. Membuka aplikasi
+  2. Pertama kali pakai
+  3. SETIAP MALAM: Tutup Hari
+  4. Kalau salah isi
+  5. Utang ke supplier
+  6. Setiap minggu: Laporan
+  7. Barang & Harga
+  8. Sebulan sekali: Stok Opname
+  9. Data Lama (sekali saja)
+ 10. Cetak Harga
+ 11. Aturan penting
+ 12. Kalau ada masalah
+
+
+------------------------------------------------------------
+1. MEMBUKA APLIKASI
+------------------------------------------------------------
+Laptop : nyalakan MySQL (XAMPP), buka folder aplikasi,
+         jalankan  npm run dev , lalu buka  http://localhost:2000
+HP     : laptop harus menyala dan aplikasi sudah jalan.
+         HP dan laptop pakai Wi-Fi yang sama.
+         Buka  http://IP-LAPTOP:2000  (minta Anak mengatur sekali).
+         Simpan ke layar utama HP supaya tinggal sentuh.
+
+Semua halaman punya tombol "← Kembali ke Beranda" di atas.
+
+
+------------------------------------------------------------
+2. PERTAMA KALI PAKAI (sekali saja)
+------------------------------------------------------------
+Beranda akan meminta 3 hal. Hitung uangnya dulu:
+  - Receh di laci toko sekarang
+  - Uang toko yang dipegang Ibu sekarang
+  - Mulai mencatat tanggal (biasanya hari ini)
+Tekan "Simpan dan Mulai".
+
+Kalau salah, bisa dibetulkan di Beranda > "Ubah uang awal".
+
+
+------------------------------------------------------------
+3. SETIAP MALAM: TUTUP HARI  (5-10 menit)
+------------------------------------------------------------
+Siapkan: uang setoran dari Bapak + nota-nota hari ini.
+Beranda > tombol hijau "TUTUP HARI INI".
+
+LANGKAH 1 - PAGI
+  Isi "Uang yang dibawa ke toko pagi ini" (uang kembalian).
+  Receh kemarin sudah terisi sendiri.
+
+LANGKAH 2 - UANG KELUAR
+  Tanya Bapak: "Tadi keluar uang untuk apa saja?"
+  Untuk SETIAP pengeluaran, tekan "+ Tambah uang keluar":
+    a. Pilih untuk apa (lihat tabel di bawah)
+    b. Isi jumlah uang
+    c. Pilih diambil dari "Laci toko" atau "Uang di rumah"
+    d. Kalau ada, pilih tokonya, foto notanya
+    e. Tekan "Simpan"  -> langsung tersimpan
+  Kalau tidak ada uang keluar, lewati langkah ini.
+
+  Pilihan             | Contoh                            | Isi juga
+  --------------------+-----------------------------------+-----------------
+  Kulakan bayar tunai | beli kresek 300rb, bayar langsung | toko (boleh kosong)
+  Kulakan utang       | ambil barang, bayar minggu depan  | toko (WAJIB),
+                      |                                   | tanggal bayar
+  Makan/rokok/pribadi | makan 20rb, rokok, belanja rumah  | -
+  Biaya toko          | retribusi, sewa los, isolasi      | -
+  Bayar utang         | bayar Toko Jaya 200rb             | toko (WAJIB)
+  Retur/uang kembali  | uang pembeli dikembalikan 20rb    | -
+
+  Toko belum ada di daftar? Tekan "+ Baru" di sebelahnya.
+
+  PENTING soal "diambil dari":
+    Laci toko    = uang diambil dari laci saat jualan (oleh Bapak)
+    Uang di rumah = uang yang sudah diserahkan ke Ibu
+                    (misal malam hari Ibu belikan rokok dari uang setoran)
+
+LANGKAH 3 - MALAM
+  - Uang yang diserahkan Bapak (setoran)  -> hitung lalu isi
+  - Receh yang ditinggal di laci          -> sudah terisi sama dengan
+                                             kemarin, ubah kalau beda
+  - Uang masuk QRIS hari ini              -> kosongkan kalau tidak ada
+
+LANGKAH 4 - LIHAT HASIL
+  Angka besar hijau = PENJUALAN HARI INI. Muncul sendiri.
+  Tekan "Lihat cara hitungnya" kalau ingin tahu asalnya.
+  Kalau muncul tulisan merah "Penjualan minus": biasanya ada
+  uang keluar yang lupa dicatat atau salah ketik setoran.
+
+LANGKAH 5 - SIMPAN
+  Tekan "SIMPAN TUTUP HARI". Selesai.
+
+Contoh:
+  Receh kemarin 50.000, pagi dibawa 200.000
+  Siang kulakan dari laci 300.000, makan dari laci 20.000
+  Malam setoran 1.380.000, receh ditinggal 50.000
+  -> Penjualan hari ini = Rp 1.500.000
+
+
+------------------------------------------------------------
+4. KALAU SALAH ISI / LUPA MENUTUP
+------------------------------------------------------------
+- Uang keluar salah  : tekan "Hapus" pada barisnya, lalu tambah lagi.
+- Angka setoran salah: ubah angkanya, tekan "SIMPAN TUTUP HARI" lagi.
+- Hari lain          : di Tutup Hari, ganti kotak "Tanggal".
+- Lupa menutup       : Beranda menampilkan "Ada hari yang belum
+                       ditutup". Tekan tanggalnya untuk mengisi.
+                       Kalau toko memang libur, abaikan saja.
+
+
+------------------------------------------------------------
+5. UTANG KE SUPPLIER
+------------------------------------------------------------
+- Ambil barang utang dan bayar utang DICATAT DI TUTUP HARI
+  (uang keluar: "Kulakan utang" / "Bayar utang").
+- Menu "Supplier & Utang" untuk MELIHAT: sisa utang tiap toko,
+  jatuh tempo, dan "Riwayat" ambil & bayar.
+- Utang yang sudah ada SEBELUM pakai aplikasi: isi di kotak
+  "Utang yang sudah ada sebelum pakai aplikasi" saat menambah toko.
+- Beranda memberi tanda merah kalau ada utang jatuh tempo
+  3 hari lagi atau sudah lewat.
+
+
+------------------------------------------------------------
+6. SETIAP MINGGU: LAPORAN
+------------------------------------------------------------
+Beranda > Laporan > pilih "Minggu ini" / "Bulan ini" / tanggal sendiri.
+
+  Bagian                   | Artinya
+  -------------------------+---------------------------------------
+  Uang masuk (PASTI)       | total penjualan, tunai + QRIS
+  Uang keluar (PASTI)      | dipisah: kulakan, bayar utang, biaya
+                           | toko, pribadi, retur
+  Uang yang jadi barang    | total kulakan (tunai + utang).
+                           | Ini BUKAN rugi, uangnya jadi barang.
+  Untung (PERKIRAAN)       | untung kotor, untung bersih (setelah
+                           | biaya toko), dan sisa setelah dipakai
+                           | pribadi
+  Nilai barang (PERKIRAAN) | kira-kira nilai barang di toko
+                           | (perlu Stok Opname dulu)
+  Uang pada tanggal ...    | uang di laci, di Ibu, QRIS
+  Sisa utang               | utang tiap toko sekarang
+  Penjualan per hari       | tekan tanggal untuk membuka Tutup Hari
+
+PASTI     = benar selama semua uang keluar dicatat.
+PERKIRAAN = tebakan dari harga barang. Makin lengkap harga di menu
+            Barang, makin tepat.
+
+Tombol "Cetak laporan" ada di bawah.
+
+
+------------------------------------------------------------
+7. BARANG & HARGA  (biasanya oleh Anak)
+------------------------------------------------------------
+- Isi nama, kategori, satuan, harga modal (beli), harga jual.
+  Tekan "Tambah Barang".
+- Harga berubah? Tekan "Ubah". Harga lama tersimpan otomatis
+  (lihat "Riwayat").
+- Cukup isi barang yang paling sering dijual dulu.
+- Supaya perkiraan untung lebih tepat: saat mencatat kulakan di
+  Tutup Hari, buka "Rincian barang yang dikulak" dan isi harga
+  total tiap barang. Tidak wajib.
+
+
+------------------------------------------------------------
+8. SEBULAN SEKALI: STOK OPNAME  (saat toko libur)
+------------------------------------------------------------
+1. Hitung semua barang di toko: jumlah barang x harga modal.
+2. Jumlahkan semuanya.
+3. Menu Stok Opname > isi tanggal + total nilai > Simpan.
+
+Pertama kali: hanya jadi titik awal.
+Berikutnya  : muncul "Selisih" dengan perkiraan aplikasi.
+  Selisih kecil = perkiraan untung sudah tepat.
+  Selisih besar = ada uang keluar yang lupa dicatat, barang rusak/
+                  hilang, atau harga di menu Barang belum diperbarui.
+
+
+------------------------------------------------------------
+9. DATA LAMA  (sekali saja, dari buku Ibu)
+------------------------------------------------------------
+Untuk memindahkan setoran dari buku catatan sebelum pakai aplikasi.
+1. Menu Data Lama.
+2. Isi tanggal di baris pertama, baris berikutnya terisi otomatis.
+3. Isi setoran tiap tanggal. Hari libur: kosongkan setorannya.
+4. Perlu lebih banyak baris: "+ Tambah 7 baris".
+5. Tekan "Simpan Semua".
+Data lama tidak dihitung sebagai penjualan (tidak ada rincian
+uang keluar), tapi tersimpan untuk dilihat dan dianalisis.
+
+
+------------------------------------------------------------
+10. CETAK HARGA
+------------------------------------------------------------
+Menu Cetak Harga > tekan "Cetak". Daftar harga besar per kategori,
+diambil dari menu Barang. Tempel di toko supaya Bapak tidak lupa harga.
+Cetak ulang setiap kali harga berubah.
+
+
+------------------------------------------------------------
+11. ATURAN PENTING
+------------------------------------------------------------
+LAKUKAN:
+  - Tutup Hari SETIAP malam, jangan ditumpuk.
+  - Catat SEMUA uang yang keluar dari laci, sekecil apa pun.
+    Lupa 20rb = penjualan terhitung kurang 20rb.
+  - Bapak: nota jangan dibuang, masukkan kotak/amplop NOTA.
+  - Pilih "Uang di rumah" kalau uangnya dari uang yang sudah
+    dipegang Ibu.
+
+JANGAN:
+  - Jangan mencatat uang dibawa pagi / setoran sebagai uang keluar.
+    Tempatnya di Langkah 1 dan Langkah 3.
+  - Jangan mencatat kulakan utang sebagai "Kulakan bayar tunai".
+  - Jangan menghapus supplier atau barang yang masih dipakai.
+
+
+------------------------------------------------------------
+12. KALAU ADA MASALAH
+------------------------------------------------------------
+"Tidak tersambung ke server"
+   -> aplikasi belum dijalankan. Di laptop: nyalakan MySQL, lalu
+      npm run dev . Di HP: pastikan laptop menyala & Wi-Fi sama.
+Halaman tidak berubah setelah menyimpan
+   -> tarik layar ke bawah / tekan F5.
+Penjualan minus atau aneh
+   -> cek lagi uang keluar dan angka setoran hari itu.
+Hal lain -> hubungi Anak.
+============================================================
