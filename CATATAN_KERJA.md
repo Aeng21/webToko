@@ -20,6 +20,22 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Menu bawah 5 tombol, bilah Simpan, ukuran HP
+**Dikerjakan:**
+- Menu bawah HP jadi 5 tombol: Tutup Hari, Laporan, **Beranda (tengah, lingkaran hijau menonjol)**, Barang, Lainnya.
+  "Lainnya" sekarang berisi Supplier & Utang, Stok Opname, Data Lama, Cetak Harga. Tinggi menu 64px (`--tinggi-navb`).
+- Tutup Hari: bilah "Penjualan hari ini / Simpan" menutupi menu bawah. Sekarang duduk tepat di atas menu bawah.
+- Di HP (≤640px) ukuran dikecilkan: huruf dasar 16px, kartu padding 16px, angka ringkas 1.3rem, kotak sapaan Beranda
+  lebih pendek, 4 kartu angka Beranda jadi 2 kolom (ikon di atas). Aturan ini ada di blok paling akhir `umum.css`.
+  Laptop tidak berubah. Aturan ukuran di `AGENTS.md` ikut diperbarui (permintaan pengguna).
+
+**File diubah:**
+- `frontend/src/layout.ts`, `frontend/src/umum.css`, `frontend/index.html`, `frontend/tutup-hari.html`,
+  `AGENTS.md`, `MANUAL_BOOK_APLIKASI_TOKO.txt`, `CATATAN_KERJA.md`
+
+**Belum selesai / Untuk AI berikutnya:**
+- Belum dicoba di HP asli.
+
 ### 2026-12-23 — [Claude] — Navigasi bawah untuk HP
 **Dikerjakan:**
 - Di layar < 1024px sidebar tidak dipakai lagi. Diganti navigasi bawah tetap: Beranda, Tutup Hari, Laporan, Lainnya.

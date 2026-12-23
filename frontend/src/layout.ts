@@ -48,8 +48,9 @@ const MENU = [
     ] },
 ];
 
-// Navigasi bawah di HP: menu yang dipakai tiap hari, sisanya di "Lainnya"
-const NAV_BAWAH = ['beranda', 'tutup-hari', 'laporan'];
+// Navigasi bawah di HP (urutan kiri ke kanan, Beranda di tengah), sisanya di "Lainnya"
+const NAV_BAWAH = ['tutup-hari', 'laporan', 'beranda', 'barang'];
+const LABEL_PENDEK: Record<string, string> = { barang: 'Barang' };
 
 const KUNCI_SIDEBAR = 'sidebar-kecil';
 
@@ -79,13 +80,13 @@ export function pasangLayout(): void {
           </a>`).join('')}`).join('');
 
     const semuaMenu = MENU.flatMap((g) => g.item);
-    const menuUtama = semuaMenu.filter((m) => NAV_BAWAH.includes(m.id));
+    const menuUtama = NAV_BAWAH.map((id) => semuaMenu.find((m) => m.id === id)!);
     const menuLain = semuaMenu.filter((m) => !NAV_BAWAH.includes(m.id));
     const diLainnya = menuLain.some((m) => m.id === halaman);
 
     const navBawahHtml = menuUtama.map((m) => `
-        <a href="${m.href}" class="navb-item${m.id === halaman ? ' aktif' : ''}" ${m.id === halaman ? 'aria-current="page"' : ''}>
-          ${ikon(m.ikon, 24)}<span>${m.label}</span>
+        <a href="${m.href}" class="navb-item${m.id === 'beranda' ? ' navb-tengah' : ''}${m.id === halaman ? ' aktif' : ''}" ${m.id === halaman ? 'aria-current="page"' : ''}>
+          ${ikon(m.ikon, 24)}<span>${LABEL_PENDEK[m.id] ?? m.label}</span>
         </a>`).join('') + `
         <button type="button" class="navb-item${diLainnya ? ' aktif' : ''}" id="btnLainnya" aria-expanded="false" aria-controls="lembarLainnya">
           ${ikon('lainnya', 24)}<span>Lainnya</span>

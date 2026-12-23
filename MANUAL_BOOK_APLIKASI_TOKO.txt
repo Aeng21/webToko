@@ -32,9 +32,9 @@ atas untuk melebarkan / menciutkan sidebar (yang diciutkan tetap
 menampilkan ikon menunya). Tombol hijau "Tutup Hari" ada di kanan atas
 setiap halaman (kecuali saat sedang di halaman Tutup Hari).
 
-DI HP: menu ada di BAWAH layar: Beranda, Tutup Hari, Laporan, Lainnya.
-Tekan "Lainnya" untuk membuka menu Barang & Harga, Supplier & Utang,
-Stok Opname, Data Lama, dan Cetak Harga. Tekan bagian gelap di luar
+DI HP: menu ada di BAWAH layar: Tutup Hari, Laporan, Beranda (tombol
+bulat hijau di tengah), Barang, Lainnya. Tekan "Lainnya" untuk membuka
+Supplier & Utang, Stok Opname, Data Lama, dan Cetak Harga. Tekan bagian gelap di luar
 menu untuk menutupnya.
 
 
