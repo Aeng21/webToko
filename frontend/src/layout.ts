@@ -1,5 +1,6 @@
 // ==========================================
 // Kerangka halaman: sidebar (bisa buka/tutup), header, footer.
+// Di HP/tablet (< 1024px) sidebar diganti navigasi bawah + lembar "Lainnya".
 // Dipasang otomatis oleh umum.ts. Setiap halaman cukup punya:
 //   <body data-halaman="barang" data-judul="Barang & Harga" data-keterangan="...">
 //     <div class="konten"> ...isi halaman... </div>
@@ -17,6 +18,7 @@ const IKON: Record<string, string> = {
     opname: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>',
     dataLama: '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8"/><path d="M8 12h6"/>',
     cetak: '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+    lainnya: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
     menu: '<path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/>',
     kalender: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
     toko: '<path d="M3 9 5 4h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/>',
@@ -46,11 +48,10 @@ const MENU = [
     ] },
 ];
 
-const KUNCI_SIDEBAR = 'sidebar-kecil';
+// Navigasi bawah di HP: menu yang dipakai tiap hari, sisanya di "Lainnya"
+const NAV_BAWAH = ['beranda', 'tutup-hari', 'laporan'];
 
-function isLayarKecil(): boolean {
-    return window.matchMedia('(max-width: 1023px)').matches;
-}
+const KUNCI_SIDEBAR = 'sidebar-kecil';
 
 function tanggalHariIniPendek(): string {
     return new Intl.DateTimeFormat('id-ID', {
@@ -77,6 +78,24 @@ export function pasangLayout(): void {
             ${ikon(m.ikon)}<span class="nav-teks">${m.label}</span>
           </a>`).join('')}`).join('');
 
+    const semuaMenu = MENU.flatMap((g) => g.item);
+    const menuUtama = semuaMenu.filter((m) => NAV_BAWAH.includes(m.id));
+    const menuLain = semuaMenu.filter((m) => !NAV_BAWAH.includes(m.id));
+    const diLainnya = menuLain.some((m) => m.id === halaman);
+
+    const navBawahHtml = menuUtama.map((m) => `
+        <a href="${m.href}" class="navb-item${m.id === halaman ? ' aktif' : ''}" ${m.id === halaman ? 'aria-current="page"' : ''}>
+          ${ikon(m.ikon, 24)}<span>${m.label}</span>
+        </a>`).join('') + `
+        <button type="button" class="navb-item${diLainnya ? ' aktif' : ''}" id="btnLainnya" aria-expanded="false" aria-controls="lembarLainnya">
+          ${ikon('lainnya', 24)}<span>Lainnya</span>
+        </button>`;
+
+    const lembarHtml = menuLain.map((m) => `
+        <a href="${m.href}" class="lembar-item${m.id === halaman ? ' aktif' : ''}" ${m.id === halaman ? 'aria-current="page"' : ''}>
+          <span class="lembar-ikon">${ikon(m.ikon, 22)}</span><span>${m.label}</span>
+        </a>`).join('');
+
     const app = document.createElement('div');
     app.className = 'app';
     app.innerHTML = `
@@ -88,10 +107,10 @@ export function pasangLayout(): void {
         <nav class="nav">${menuHtml}</nav>
         <div class="sidebar-bawah nav-teks">Catatan keuangan toko</div>
       </aside>
-      <div class="sidebar-overlay no-print" id="sidebarOverlay"></div>
       <div class="utama">
         <header class="topbar no-print">
           <button type="button" class="btn-ikon" id="btnSidebar" aria-label="Buka / tutup menu">${ikon('menu', 22)}</button>
+          <a href="index.html" class="topbar-logo" aria-label="${NAMA_TOKO}">${ikon('toko', 20)}</a>
           <div class="topbar-judul">
             <div class="remah">${NAMA_TOKO} / ${judul}</div>
             <h1>${judul}</h1>
@@ -108,24 +127,34 @@ export function pasangLayout(): void {
           <span>© ${new Date().getFullYear()} Toko ${NAMA_TOKO}</span>
           <span>Catatan keuangan toko plastik, versi 1.0</span>
         </footer>
-      </div>`;
+      </div>
+      <div class="lembar-latar no-print" id="lembarLatar"></div>
+      <div class="lembar no-print" id="lembarLainnya" role="dialog" aria-label="Menu lainnya">
+        <div class="lembar-judul">Menu lainnya</div>
+        ${lembarHtml}
+      </div>
+      <nav class="nav-bawah no-print" aria-label="Menu utama">${navBawahHtml}</nav>`;
 
     body.prepend(app);
     (app.querySelector('.isi') as HTMLElement).appendChild(konten);
 
+    // Sidebar di laptop: ciutkan / lebarkan, diingat di localStorage
     const btnSidebar = app.querySelector('#btnSidebar') as HTMLButtonElement;
-    const overlay = app.querySelector('#sidebarOverlay') as HTMLDivElement;
-
     btnSidebar.addEventListener('click', () => {
-        if (isLayarKecil()) {
-            body.classList.toggle('sidebar-buka');
-        } else {
-            body.classList.toggle('sidebar-kecil');
-            localStorage.setItem(KUNCI_SIDEBAR, body.classList.contains('sidebar-kecil') ? '1' : '0');
-        }
+        body.classList.toggle('sidebar-kecil');
+        localStorage.setItem(KUNCI_SIDEBAR, body.classList.contains('sidebar-kecil') ? '1' : '0');
     });
-    overlay.addEventListener('click', () => body.classList.remove('sidebar-buka'));
+
+    // Lembar "Lainnya" di HP
+    const btnLainnya = app.querySelector('#btnLainnya') as HTMLButtonElement;
+    const latar = app.querySelector('#lembarLatar') as HTMLDivElement;
+    const aturLembar = (buka: boolean): void => {
+        body.classList.toggle('lembar-buka', buka);
+        btnLainnya.setAttribute('aria-expanded', String(buka));
+    };
+    btnLainnya.addEventListener('click', () => aturLembar(!body.classList.contains('lembar-buka')));
+    latar.addEventListener('click', () => aturLembar(false));
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') body.classList.remove('sidebar-buka');
+        if (e.key === 'Escape') aturLembar(false);
     });
 }

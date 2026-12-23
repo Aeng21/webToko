@@ -27,11 +27,15 @@ HP     : laptop harus menyala dan aplikasi sudah jalan.
          Buka  http://IP-LAPTOP:2000  (minta Anak mengatur sekali).
          Simpan ke layar utama HP supaya tinggal sentuh.
 
-Semua menu ada di SIDEBAR hijau di kiri. Tombol ☰ di kiri atas untuk
-membuka / menutup sidebar. Di laptop, sidebar yang ditutup tetap
-menampilkan ikon menunya. Di HP sidebar tersembunyi, tekan ☰ dulu.
-Tombol hijau "Tutup Hari" ada di kanan atas setiap halaman
-(kecuali saat sedang di halaman Tutup Hari).
+DI LAPTOP: semua menu ada di SIDEBAR hijau di kiri. Tombol ☰ di kiri
+atas untuk melebarkan / menciutkan sidebar (yang diciutkan tetap
+menampilkan ikon menunya). Tombol hijau "Tutup Hari" ada di kanan atas
+setiap halaman (kecuali saat sedang di halaman Tutup Hari).
+
+DI HP: menu ada di BAWAH layar: Beranda, Tutup Hari, Laporan, Lainnya.
+Tekan "Lainnya" untuk membuka menu Barang & Harga, Supplier & Utang,
+Stok Opname, Data Lama, dan Cetak Harga. Tekan bagian gelap di luar
+menu untuk menutupnya.
 
 
 ------------------------------------------------------------
@@ -50,7 +54,8 @@ Kalau salah, bisa dibetulkan di Beranda > kotak "Perlu perhatian" > "Ubah uang a
 3. SETIAP MALAM: TUTUP HARI  (5-10 menit)
 ------------------------------------------------------------
 Siapkan: uang setoran dari Bapak + nota-nota hari ini.
-Tekan "Tutup Hari" (sidebar atau tombol hijau kanan atas).
+Tekan "Tutup Hari" (di laptop: sidebar atau tombol hijau kanan atas;
+di HP: menu bawah).
 
 LANGKAH 1 - PAGI
   Isi "Uang dibawa pagi ini" (uang kembalian).

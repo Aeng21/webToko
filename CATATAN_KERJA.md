@@ -20,6 +20,22 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Navigasi bawah untuk HP
+**Dikerjakan:**
+- Di layar < 1024px sidebar tidak dipakai lagi. Diganti navigasi bawah tetap: Beranda, Tutup Hari, Laporan, Lainnya.
+  "Lainnya" membuka lembar dari bawah berisi Barang & Harga, Supplier & Utang, Stok Opname, Data Lama, Cetak Harga.
+  Kalau sedang di salah satu halaman itu, tombol "Lainnya" ikut aktif.
+- Di HP: tombol ☰ dan tombol Tutup Hari di header disembunyikan (sudah ada di menu bawah), diganti logo toko kecil.
+- Laptop tidak berubah (sidebar + tombol ☰ untuk menciutkan). Kode menu geser HP lama (`sidebar-buka`, overlay) dihapus.
+- Daftar menu bawah diatur lewat `NAV_BAWAH` di `layout.ts`. Manual book bagian menu ikut diperbarui.
+- Dicek lewat screenshot 375px & 360px (iframe) dan 1440px.
+
+**File diubah:**
+- `frontend/src/layout.ts`, `frontend/src/umum.css`, `MANUAL_BOOK_APLIKASI_TOKO.txt`, `CATATAN_KERJA.md`
+
+**Belum selesai / Untuk AI berikutnya:**
+- Belum dicoba di HP asli.
+
 ### 2026-12-23 — [Claude] — Garis pemisah di sidebar yang diciutkan
 **Dikerjakan:**
 - Ruang judul grup di sidebar yang diciutkan terlihat kosong. Sekarang diisi garis pemisah tipis (28px, putih 25%)
