@@ -20,6 +20,15 @@ Entri terbaru selalu ditaruh **paling atas**.
 
 ## Riwayat
 
+### 2026-12-23 — [Claude] — Garis pemisah di sidebar yang diciutkan
+**Dikerjakan:**
+- Ruang judul grup di sidebar yang diciutkan terlihat kosong. Sekarang diisi garis pemisah tipis (28px, putih 25%)
+  lewat `.nav-grup::after`, teksnya dibuat transparan. Posisi ikon tetap sama dengan saat sidebar dibuka.
+- Di HP (<1024px) garis disembunyikan dan judul grup tampil seperti biasa.
+
+**File diubah:**
+- `frontend/src/umum.css`, `CATATAN_KERJA.md`
+
 ### 2026-12-23 — [Claude] — Huruf 18px, sidebar tidak bergeser, cek HP & manual book
 **Dikerjakan:**
 - Huruf dasar 16px -> **18px**, paling kecil **16px** (`0.889rem`). Judul di header HP 1.1rem.

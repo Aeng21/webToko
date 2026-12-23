@@ -229,7 +229,22 @@ body.sidebar-kecil .brand-teks {
 /* Judul grup disembunyikan tapi tempatnya tetap,
    supaya ikon menu tidak bergeser saat sidebar dibuka/ditutup */
 body.sidebar-kecil .nav-grup {
-  visibility: hidden;
+  position: relative;
+  color: transparent;
+  overflow: hidden;
+}
+
+/* Diganti garis pemisah tipis di tengah ruang judul grup */
+body.sidebar-kecil .nav-grup::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 2px;
+  margin-left: -14px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 body.sidebar-kecil .nav-item {
@@ -364,7 +379,11 @@ body.sidebar-kecil .brand {
   body.sidebar-kecil .brand-teks,
   body.sidebar-kecil .nav-grup {
     display: block;
-    visibility: visible;
+    color: #b4d0c0;
+  }
+
+  body.sidebar-kecil .nav-grup::after {
+    display: none;
   }
 
   body.sidebar-kecil .nav-item {
