@@ -1,0 +1,64 @@
+OMZET, LABA, LABA KOTOR, DAN LABA BERSIH
+
+1.  OMZET (PENDAPATAN PENJUALAN) Omzet adalah total uang yang diperoleh
+    dari penjualan sebelum dikurangi biaya apa pun.
+
+Contoh: - Menjual 100 kaus. - Harga satu kaus Rp50.000. - Omzet = 100 x
+Rp50.000 = Rp5.000.000.
+
+Jadi, omzet adalah Rp5.000.000. Namun, omzet bukan berarti seluruhnya
+merupakan keuntungan.
+
+2.  LABA (KEUNTUNGAN) Laba adalah selisih positif antara pendapatan dan
+    biaya.
+
+Contoh: - Omzet: Rp5.000.000. - Modal dan biaya: Rp3.000.000. - Laba:
+Rp5.000.000 - Rp3.000.000 = Rp2.000.000.
+
+3.  LABA KOTOR (GROSS PROFIT) Laba kotor adalah keuntungan setelah omzet
+    dikurangi harga pokok penjualan (HPP), yaitu biaya langsung untuk
+    membeli atau menghasilkan barang yang dijual.
+
+Rumus: Laba Kotor = Omzet - HPP
+
+Contoh: - Omzet: Rp5.000.000. - HPP/modal pembelian kaus: Rp2.500.000. -
+Laba kotor: Rp2.500.000.
+
+4.  LABA BERSIH (NET PROFIT) Laba bersih adalah keuntungan setelah HPP
+    serta seluruh biaya operasional dan biaya lain yang relevan
+    diperhitungkan.
+
+Contoh: - Omzet: Rp5.000.000. - HPP: Rp2.500.000. - Laba kotor:
+Rp2.500.000. - Biaya listrik: Rp100.000. - Gaji karyawan: Rp500.000. -
+Biaya sewa: Rp300.000. - Biaya lainnya: Rp100.000. - Total biaya selain
+HPP: Rp1.000.000. - Laba bersih: Rp2.500.000 - Rp1.000.000 =
+Rp1.500.000.
+
+Rumus sederhana: Laba Bersih = Laba Kotor - Biaya Lainnya
+
+5.  PERBEDAAN SINGKAT
+
+Omzet: Total hasil penjualan sebelum dikurangi biaya.
+
+Laba: Keuntungan, yaitu pendapatan dikurangi biaya.
+
+Laba kotor: Omzet dikurangi HPP.
+
+Laba bersih: Keuntungan setelah seluruh biaya diperhitungkan.
+
+6.  SIMULASI BISNIS KAUS
+
+Omzet Rp5.000.000 HPP Rp2.500.000 Laba kotor Rp2.500.000 Biaya
+operasional lainnya Rp1.000.000 Laba bersih Rp1.500.000
+
+KESIMPULAN - Omzet = seluruh hasil penjualan. - Laba kotor = keuntungan
+sebelum biaya operasional lainnya. - Laba bersih = keuntungan setelah
+seluruh biaya diperhitungkan.
+
+Ingat: bisnis dengan omzet besar belum tentu memiliki laba bersih yang
+besar. Untuk mengetahui seberapa menguntungkan bisnis, perhatikan juga
+laba bersihnya.
+
+Catatan: Dalam laporan keuangan sebenarnya, perhitungan laba bersih
+dapat mencakup biaya bunga, pajak, dan pos pendapatan atau beban
+lainnya, sesuai jenis usaha dan standar pencatatan yang digunakan.
